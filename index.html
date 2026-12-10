@@ -305,6 +305,53 @@
       .actions { flex-direction:column; }
       .action { width:100%; }
     }
+
+    .rsvp-dialog {
+      width:min( calc(100% - 28px), 480px );
+      max-width:480px;
+      padding:0;
+      border:4px solid var(--navy);
+      border-radius:26px;
+      color:var(--ink);
+      background:#fff;
+      box-shadow:0 12px 0 var(--navy),0 24px 60px #03102f55;
+    }
+    .rsvp-dialog::backdrop { background:#03102fc9; backdrop-filter:blur(4px); }
+    .rsvp-form { padding:25px; }
+    .rsvp-form h2 {
+      margin:0 0 7px;
+      color:var(--navy);
+      font:800 30px 'Baloo 2',sans-serif;
+      text-align:center;
+    }
+    .rsvp-form .form-intro { margin:0 0 20px; color:#536984; text-align:center; font-weight:800; }
+    .rsvp-field { display:block; margin:0 0 14px; color:var(--navy); font-size:14px; font-weight:900; }
+    .rsvp-field input {
+      display:block;
+      width:100%;
+      margin-top:6px;
+      padding:13px 14px;
+      border:2px solid #9bdcf2;
+      border-radius:12px;
+      background:#f5fcff;
+      color:var(--ink);
+      font:700 16px 'Nunito',sans-serif;
+    }
+    .rsvp-field input:focus { outline:3px solid #45c6f466; border-color:var(--blue); }
+    .rsvp-form-actions { display:flex; gap:10px; margin-top:20px; }
+    .rsvp-form-actions button {
+      flex:1; min-height:48px; padding:10px 12px; border:2px solid var(--navy);
+      border-radius:13px; font:900 14px 'Nunito',sans-serif; cursor:pointer;
+    }
+    .rsvp-cancel { background:#fff; color:var(--navy); }
+    .rsvp-submit { background:var(--yellow); color:var(--navy); box-shadow:0 4px 0 var(--navy); }
+    .rsvp-submit:disabled { opacity:.6; cursor:wait; }
+    .rsvp-status { min-height:20px; margin:12px 0 0; color:#536984; text-align:center; font-size:13px; font-weight:800; }
+    @media(max-width:700px) {
+      .rsvp-form { padding:20px 17px; }
+      .rsvp-form-actions { flex-direction:column-reverse; }
+    }
+
     @media(prefers-reduced-motion:reduce) {
       .video-background { display:none; }
       body { background:linear-gradient(145deg,#dff8ff 0%,#8bdcf8 48%,#168edb 100%); }
@@ -396,15 +443,93 @@
       <p>Confirme sua presença e venha fazer parte dessa aventura!</p>
       <p class="rsvp-note">Sua presença é muito importante para nós! 💙</p>
       <nav class="actions" aria-label="Ações do convite">
-        <a class="action rsvp" href="https://wa.me/5521980394147?text=Ol%C3%A1%21%20Confirmo%20minha%20presen%C3%A7a%20no%20anivers%C3%A1rio%20do%20Benjamin." target="_blank" rel="noopener">💬 CONFIRMAR PRESENÇA</a>
+        <button class="action rsvp" id="openRsvp" type="button">💬 CONFIRMAR PRESENÇA</button>
         <a class="action maps" href="https://www.google.com/maps/search/?api=1&amp;query=80+Pool+Club%2C+Rua+Irani%2C+80%2C+Penha%2C+Rio+de+Janeiro" target="_blank" rel="noopener">🗺️ COMO CHEGAR</a>
       </nav>
       <button class="music-button" id="musicToggle" type="button" aria-pressed="false"><span id="musicIcon">🎵</span><span id="musicLabel">ATIVAR MÚSICA</span></button>
       <audio id="inviteMusic" src="audio_extraido.mp3" preload="none" loop></audio>
     </section>
+
+  <dialog class="rsvp-dialog" id="rsvpDialog" aria-labelledby="rsvpTitle">
+    <form class="rsvp-form" id="rsvpForm">
+      <h2 id="rsvpTitle">Confirme sua presença! 🕷️</h2>
+      <p class="form-intro">Preencha os dados para confirmar com a gente.</p>
+      <label class="rsvp-field">Nome de quem está confirmando
+        <input name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Seu nome">
+      </label>
+      <label class="rsvp-field">Quantidade de adultos
+        <input name="adults" type="number" inputmode="numeric" min="0" max="30" value="1" required>
+      </label>
+      <label class="rsvp-field">Quantidade de crianças
+        <input name="children" type="number" inputmode="numeric" min="0" max="30" value="0" required>
+      </label>
+      <div class="rsvp-form-actions">
+        <button class="rsvp-cancel" id="closeRsvp" type="button">VOLTAR</button>
+        <button class="rsvp-submit" id="submitRsvp" type="submit">ENVIAR CONFIRMAÇÃO</button>
+      </div>
+      <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
     <p class="footer">Esperamos você para essa missão especial! <span>♥</span></p>
   </main>
   <script>
+
+    // Configure this URL after publishing the Google Apps Script as a Web App.
+    const RSVP_ENDPOINT = 'COLE_AQUI_A_URL_DO_WEB_APP_GOOGLE_APPS_SCRIPT';
+    const rsvpDialog = document.getElementById('rsvpDialog');
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpStatus = document.getElementById('rsvpStatus');
+    const rsvpSubmit = document.getElementById('submitRsvp');
+    document.getElementById('openRsvp').addEventListener('click', () => {
+      rsvpStatus.textContent = '';
+      rsvpDialog.showModal();
+    });
+    document.getElementById('closeRsvp').addEventListener('click', () => rsvpDialog.close());
+    rsvpDialog.addEventListener('click', event => {
+      if (event.target === rsvpDialog) rsvpDialog.close();
+    });
+    rsvpForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(rsvpForm);
+      const name = String(data.get('name') || '').trim();
+      const adults = Number(data.get('adults'));
+      const children = Number(data.get('children'));
+      if (!name || !Number.isInteger(adults) || !Number.isInteger(children) || adults < 0 || children < 0 || adults + children < 1) {
+        rsvpStatus.textContent = 'Informe seu nome e pelo menos 1 pessoa na confirmação.';
+        return;
+      }
+      if (RSVP_ENDPOINT.startsWith('COLE_AQUI')) {
+        rsvpStatus.textContent = 'O formulário está em configuração. Tente novamente em breve.';
+        return;
+      }
+      rsvpSubmit.disabled = true;
+      rsvpStatus.textContent = 'Registrando sua confirmação...';
+      const payload = { name, adults, children, submittedAt: new Date().toISOString() };
+      try {
+        await fetch(RSVP_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const message = [
+          'Olá! Acabei de confirmar presença no aniversário do Benjamin.',
+          '',
+          'Nome: ' + name,
+          'Adultos: ' + adults,
+          'Crianças: ' + children,
+          'Total de pessoas: ' + (adults + children)
+        ].join('\n');
+        rsvpStatus.textContent = 'Confirmação enviada! Abrindo o WhatsApp...';
+        window.location.href = 'https://wa.me/5521980394147?text=' + encodeURIComponent(message);
+        rsvpDialog.close();
+      } catch (error) {
+        rsvpStatus.textContent = 'Não foi possível registrar. Verifique sua conexão e tente novamente.';
+        rsvpSubmit.disabled = false;
+      }
+    });
+
     const countdownTarget = new Date('2027-02-20T16:00:00Z').getTime();
     const countdownFields = {
       days: document.getElementById('countDays'),
