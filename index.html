@@ -133,6 +133,103 @@
     .footer { margin:25px 0 0; text-align:center; color:#fff; font-weight:900; font-size:15px; }
     .footer span { color:var(--red); }
 
+    .countdown {
+      margin:30px 0 0;
+      padding:22px 18px 25px;
+      border:3px solid var(--navy);
+      border-radius:24px;
+      background:linear-gradient(135deg,#fff 0%,#eaf9ff 100%);
+      box-shadow:0 7px 0 var(--navy);
+      text-align:center;
+    }
+    .countdown h2 {
+      margin:0 0 15px;
+      color:var(--navy);
+      font:800 clamp(23px,4vw,32px) 'Baloo 2',sans-serif;
+    }
+    .countdown-grid {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px;
+      max-width:560px;
+      margin:0 auto;
+    }
+    .count-unit {
+      padding:12px 6px 10px;
+      border:2px solid #8bd8f3;
+      border-radius:15px;
+      background:#f5fcff;
+    }
+    .count-unit strong {
+      display:block;
+      color:var(--red);
+      font:800 clamp(25px,5vw,38px) 'Baloo 2',sans-serif;
+      line-height:1;
+      font-variant-numeric:tabular-nums;
+    }
+    .count-unit span {
+      display:block;
+      margin-top:5px;
+      color:#536984;
+      font-size:11px;
+      font-weight:1000;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .map-panel {
+      margin-top:28px;
+      padding:20px;
+      border:3px solid var(--navy);
+      border-radius:24px;
+      background:linear-gradient(135deg,#fff 0%,#eaf9ff 100%);
+      box-shadow:0 7px 0 var(--navy);
+      text-align:center;
+    }
+    .map-panel h2 {
+      margin:0 0 5px;
+      color:var(--navy);
+      font:800 clamp(25px,4vw,34px) 'Baloo 2',sans-serif;
+    }
+    .map-panel p {
+      margin:0 0 15px;
+      color:#536984;
+      font-weight:800;
+    }
+    .map-panel iframe {
+      display:block;
+      width:100%;
+      height:260px;
+      border:3px solid var(--navy);
+      border-radius:16px;
+      background:#dff6ff;
+    }
+    .map-link {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin-top:15px;
+      min-height:48px;
+      padding:10px 20px;
+      border:3px solid #03102f;
+      border-radius:14px;
+      background:var(--yellow);
+      color:var(--navy);
+      font-weight:1000;
+      text-decoration:none;
+      box-shadow:0 4px 0 #03102f;
+    }
+    .cta-panel .rsvp-note {
+      margin:0 0 18px;
+      color:#fff;
+      font-size:14px;
+      font-weight:900;
+    }
+    .rsvp { animation:rsvp-pulse 2.8s ease-in-out infinite; }
+    @keyframes rsvp-pulse {
+      0%,100% { box-shadow:0 5px 0 #03102f,0 0 0 0 #ffdc3560; }
+      50% { box-shadow:0 5px 0 #03102f,0 0 0 7px #ffdc3500; }
+    }
+
     .spidey-video {
       margin: 30px auto 34px;
       padding: clamp(16px,3vw,26px);
@@ -166,19 +263,28 @@
       box-shadow: 0 5px 0 var(--navy);
     }
     @media(max-width:700px) {
-      .page { width:min(100% - 22px,520px); padding-top:18px; }
-      .hero { grid-template-columns:1fr; gap:26px; padding:25px 26px 30px; border-radius:27px; }
+      .page { width:min(100% - 34px,520px); padding-top:14px; }
+      .video-background video { object-position:center; filter:brightness(.68) saturate(1); }
+      .video-background:after { background:linear-gradient(145deg,#071c5030,#063c6925); }
+      .hero { grid-template-columns:1fr; gap:22px; padding:22px 24px 26px; border-radius:25px; background:linear-gradient(135deg,#ffffffed 0%,#f1fbffed 100%); }
       .copy { text-align:center; }
       .subtitle { margin-left:auto; margin-right:auto; }
       .art-wrap { width:min(calc(100% - 18px),360px); margin:0 auto; }
       .art-wrap:before { inset:6% -1% -3% 3%; }
       .burst { top:-27px; right:-9px; width:64px; height:64px; font-size:12px; }
       .poster { max-height:none; }
-      .details { grid-template-columns:1fr; gap:12px; margin-top:30px; }
-      .detail { min-height:0; padding:15px; display:grid; grid-template-columns:45px 1fr; column-gap:10px; text-align:left; align-items:center; }
+      .details { grid-template-columns:1fr; gap:10px; margin-top:24px; }
+      .detail { min-height:0; padding:12px 14px; display:grid; grid-template-columns:42px 1fr; column-gap:9px; text-align:left; align-items:center; background:#ffffffed; border-radius:19px; box-shadow:0 5px 0 var(--navy); }
       .detail .emoji { grid-row:1/4; margin:0; font-size:27px; text-align:center; }
       .detail .label,.detail strong,.detail small { margin:0; }
-      .detail strong { font-size:22px; }
+      .detail strong { font-size:21px; }
+      .countdown { margin-top:22px; padding:18px 12px 20px; }
+      .countdown-grid { gap:6px; }
+      .count-unit { padding:10px 3px 8px; border-radius:12px; }
+      .count-unit span { font-size:9px; letter-spacing:.04em; }
+      .map-panel { margin-top:22px; padding:15px; }
+      .map-panel iframe { height:190px; }
+      .cta-panel { margin-top:24px; padding:22px 17px; }
       .actions { flex-direction:column; }
       .action { width:100%; }
     }
@@ -235,9 +341,33 @@
       </article>
     </section>
 
+    <section class="countdown" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">A contagem regressiva começou! 🕷️</h2>
+      <div class="countdown-grid" id="countdown" aria-live="polite">
+        <div class="count-unit"><strong id="countDays">--</strong><span>Dias</span></div>
+        <div class="count-unit"><strong id="countHours">--</strong><span>Horas</span></div>
+        <div class="count-unit"><strong id="countMinutes">--</strong><span>Minutos</span></div>
+        <div class="count-unit"><strong id="countSeconds">--</strong><span>Segundos</span></div>
+      </div>
+    </section>
+
+    <section class="map-panel" aria-labelledby="map-title">
+      <h2 id="map-title">Onde será essa aventura? 📍</h2>
+      <p>80 Pool Club · Rua Irani, 80 · Penha, Rio de Janeiro</p>
+      <iframe
+        title="Mapa de localização do 80 Pool Club"
+        src="https://www.google.com/maps?q=80%20Pool%20Club%2C%20Rua%20Irani%2C%2080%2C%20Penha%2C%20Rio%20de%20Janeiro&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=80+Pool+Club%2C+Rua+Irani%2C+80%2C+Penha%2C+Rio+de+Janeiro" target="_blank" rel="noopener">🗺️ ABRIR NO GOOGLE MAPS</a>
+    </section>
+
     <section class="cta-panel">
       <h2>Partiu comemorar?</h2>
       <p>Confirme sua presença e venha fazer parte dessa aventura!</p>
+      <p class="rsvp-note">Sua presença é muito importante para nós! 💙</p>
       <nav class="actions" aria-label="Ações do convite">
         <a class="action rsvp" href="https://wa.me/5521980394147?text=Ol%C3%A1%21%20Confirmo%20minha%20presen%C3%A7a%20no%20anivers%C3%A1rio%20do%20Benjamin." target="_blank" rel="noopener">💬 CONFIRMAR PRESENÇA</a>
         <a class="action maps" href="https://www.google.com/maps/search/?api=1&amp;query=80+Pool+Club%2C+Rua+Irani%2C+80%2C+Penha%2C+Rio+de+Janeiro" target="_blank" rel="noopener">🗺️ COMO CHEGAR</a>
@@ -248,6 +378,28 @@
     <p class="footer">Esperamos você para essa missão especial! <span>♥</span></p>
   </main>
   <script>
+    const countdownTarget = new Date('2027-02-20T16:00:00Z').getTime();
+    const countdownFields = {
+      days: document.getElementById('countDays'),
+      hours: document.getElementById('countHours'),
+      minutes: document.getElementById('countMinutes'),
+      seconds: document.getElementById('countSeconds')
+    };
+    function updateCountdown() {
+      const remaining = Math.max(0, countdownTarget - Date.now());
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      countdownFields.days.textContent = String(days).padStart(2,'0');
+      countdownFields.hours.textContent = String(hours).padStart(2,'0');
+      countdownFields.minutes.textContent = String(minutes).padStart(2,'0');
+      countdownFields.seconds.textContent = String(seconds).padStart(2,'0');
+      if (remaining === 0) document.getElementById('countdown-title').textContent = 'Chegou o grande dia! 🎉';
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+
     const audio = document.getElementById('inviteMusic');
     const button = document.getElementById('musicToggle');
     const label = document.getElementById('musicLabel');
