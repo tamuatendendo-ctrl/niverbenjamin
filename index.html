@@ -230,48 +230,6 @@
       letter-spacing:.08em;
       text-transform:uppercase;
     }
-    .map-panel {
-      margin-top:28px;
-      padding:20px;
-      border:3px solid var(--navy);
-      border-radius:24px;
-      background:linear-gradient(135deg,#fff 0%,#eaf9ff 100%);
-      box-shadow:0 7px 0 var(--navy);
-      text-align:center;
-    }
-    .map-panel h2 {
-      margin:0 0 5px;
-      color:var(--navy);
-      font:800 clamp(25px,4vw,34px) 'Baloo 2',sans-serif;
-    }
-    .map-panel p {
-      margin:0 0 15px;
-      color:#536984;
-      font-weight:800;
-    }
-    .map-panel iframe {
-      display:block;
-      width:100%;
-      height:260px;
-      border:3px solid var(--navy);
-      border-radius:16px;
-      background:#dff6ff;
-    }
-    .map-link {
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      margin-top:15px;
-      min-height:48px;
-      padding:10px 20px;
-      border:3px solid #03102f;
-      border-radius:14px;
-      background:var(--yellow);
-      color:var(--navy);
-      font-weight:1000;
-      text-decoration:none;
-      box-shadow:0 4px 0 #03102f;
-    }
     .cta-panel .rsvp-note {
       margin:0 0 18px;
       color:#fff;
@@ -343,8 +301,6 @@
       .countdown-grid { gap:6px; }
       .count-unit { padding:10px 3px 8px; border-radius:12px; }
       .count-unit span { font-size:9px; letter-spacing:.04em; }
-      .map-panel { margin-top:22px; padding:15px; }
-      .map-panel iframe { height:190px; }
       .cta-panel { margin-top:24px; padding:22px 17px; }
       .actions { flex-direction:column; }
       .action { width:100%; }
@@ -433,19 +389,6 @@
         <div class="count-unit"><strong id="countMinutes">--</strong><span>Minutos</span></div>
         <div class="count-unit"><strong id="countSeconds">--</strong><span>Segundos</span></div>
       </div>
-    </section>
-
-    <section class="map-panel" aria-labelledby="map-title">
-      <h2 id="map-title">Onde será essa aventura? 📍</h2>
-      <p>80 Pool Club · Rua Irani, 80 · Penha, Rio de Janeiro</p>
-      <iframe
-        title="Mapa de localização do 80 Pool Club"
-        src="https://www.google.com/maps?q=80%20Pool%20Club%2C%20Rua%20Irani%2C%2080%2C%20Penha%2C%20Rio%20de%20Janeiro&output=embed"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen>
-      </iframe>
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=80+Pool+Club%2C+Rua+Irani%2C+80%2C+Penha%2C+Rio+de+Janeiro" target="_blank" rel="noopener">🗺️ ABRIR NO GOOGLE MAPS</a>
     </section>
 
     <section class="cta-panel">
