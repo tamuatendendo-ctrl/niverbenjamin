@@ -133,6 +133,60 @@
     .footer { margin:25px 0 0; text-align:center; color:#fff; font-weight:900; font-size:15px; }
     .footer span { color:var(--red); }
 
+    .gift-guide {
+      margin:28px 0 0;
+      padding:clamp(20px,4vw,30px);
+      border:3px solid var(--navy);
+      border-radius:26px;
+      background:linear-gradient(135deg,#fff 0%,#f1fbff 100%);
+      box-shadow:0 8px 0 var(--navy);
+      text-align:center;
+    }
+    .gift-guide h2 {
+      margin:0;
+      color:var(--navy);
+      font:800 clamp(26px,4.5vw,36px) 'Baloo 2',sans-serif;
+    }
+    .gift-guide .gift-intro {
+      margin:7px 0 19px;
+      color:#315174;
+      font-weight:800;
+    }
+    .gift-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+    }
+    .gift-item {
+      min-width:0;
+      padding:17px 10px 15px;
+      border:2px solid #9bdcf2;
+      border-radius:18px;
+      background:#f5fcff;
+    }
+    .gift-item:nth-child(2) { background:#fff5ed; border-color:#ffd0ad; }
+    .gift-item:nth-child(3) { background:#fffbe6; border-color:#f4df82; }
+    .gift-icon { display:block; margin-bottom:6px; font-size:34px; }
+    .gift-item strong {
+      display:block;
+      color:var(--navy);
+      font:800 21px 'Baloo 2',sans-serif;
+    }
+    .gift-item small {
+      display:block;
+      margin-top:4px;
+      color:#536984;
+      font-size:13px;
+      font-weight:800;
+      line-height:1.35;
+    }
+    .gift-note {
+      margin:18px 0 0;
+      color:#315174;
+      font-size:14px;
+      font-weight:900;
+    }
+
     .countdown {
       margin:30px 0 0;
       padding:22px 18px 25px;
@@ -278,6 +332,13 @@
       .detail .emoji { grid-row:1/4; margin:0; font-size:27px; text-align:center; }
       .detail .label,.detail strong,.detail small { margin:0; }
       .detail strong { font-size:21px; }
+      .gift-guide { margin-top:22px; padding:18px 12px 20px; }
+      .gift-grid { gap:7px; }
+      .gift-item { padding:13px 5px 12px; border-radius:14px; }
+      .gift-icon { font-size:29px; }
+      .gift-item strong { font-size:17px; }
+      .gift-item small { font-size:11px; }
+      .gift-note { font-size:12px; }
       .countdown { margin-top:22px; padding:18px 12px 20px; }
       .countdown-grid { gap:6px; }
       .count-unit { padding:10px 3px 8px; border-radius:12px; }
@@ -339,6 +400,29 @@
         <strong>80 Pool Club</strong>
         <small>Rua Irani, 80 · Penha · Rio de Janeiro</small>
       </article>
+    </section>
+
+    <section class="gift-guide" aria-labelledby="gift-title">
+      <h2 id="gift-title">🎁 Dicas para escolher seu presente</h2>
+      <p class="gift-intro">Se quiser presentear o Benjamin, aqui vão algumas sugestões:</p>
+      <div class="gift-grid">
+        <article class="gift-item">
+          <span class="gift-icon" aria-hidden="true">🧸</span>
+          <strong>Brinquedos</strong>
+          <small>Toda diversão é bem-vinda!</small>
+        </article>
+        <article class="gift-item">
+          <span class="gift-icon" aria-hidden="true">👕</span>
+          <strong>Roupas</strong>
+          <small>Tamanho 4 anos ou mais</small>
+        </article>
+        <article class="gift-item">
+          <span class="gift-icon" aria-hidden="true">👟</span>
+          <strong>Calçados</strong>
+          <small>Número 24 ou maior</small>
+        </article>
+      </div>
+      <p class="gift-note">O mais importante é comemorar esse dia com você! ❤️</p>
     </section>
 
     <section class="countdown" aria-labelledby="countdown-title">
