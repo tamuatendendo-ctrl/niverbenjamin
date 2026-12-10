@@ -198,14 +198,24 @@
       background:linear-gradient(110deg,#fff 0%,#eaf9ff 100%);
       box-shadow:0 7px 0 var(--navy);
     }
-    .pool-kit-heading { flex:0 0 235px; text-align:left; }
+    .pool-kit-heading {
+      flex:0 0 220px;
+      align-self:stretch;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      text-align:center;
+      padding:4px 12px 4px 0;
+      border-right:2px dashed #9bdcf2;
+    }
     .pool-kit h2 {
       margin:0;
       color:var(--navy);
-      font:800 clamp(21px,3vw,27px)/1.05 'Baloo 2',sans-serif;
+      font:800 clamp(19px,2.5vw,24px)/1.08 'Baloo 2',sans-serif;
+      white-space:nowrap;
     }
     .pool-kit p {
-      margin:5px 0 0;
+      margin:6px 0 0;
       color:#315174;
       font-size:13px;
       font-weight:800;
@@ -232,6 +242,7 @@
       white-space:nowrap;
     }
     .pool-kit-item span { font-size:23px; }
+    .flipflop-icon { width:27px; height:27px; flex:0 0 27px; }
     .countdown {
       margin:30px 0 0;
       padding:22px 18px 25px;
@@ -341,7 +352,13 @@
         padding:16px 12px;
         text-align:center;
       }
-      .pool-kit-heading { text-align:center; margin-bottom:12px; }
+      .pool-kit-heading {
+        align-self:auto;
+        padding:0 0 10px;
+        margin-bottom:12px;
+        border-right:0;
+        border-bottom:2px dashed #9bdcf2;
+      }
       .pool-kit-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
       .pool-kit-item { padding:8px 4px; font-size:12px; }
       .pool-kit-item span { font-size:21px; }
@@ -423,7 +440,7 @@
         <div class="pool-kit-item"><span aria-hidden="true">🩳</span> Roupa de banho</div>
         <div class="pool-kit-item"><span aria-hidden="true">🏖️</span> Toalha</div>
         <div class="pool-kit-item"><span aria-hidden="true">🧴</span> Protetor solar</div>
-        <div class="pool-kit-item"><span aria-hidden="true">🩴</span> Chinelo</div>
+        <div class="pool-kit-item"><svg class="flipflop-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 5C7 7 5 18 7 31c1 8 5 12 10 10 6-2 8-11 7-22C23 8 19 3 13 5Z" fill="#ffdc35" stroke="#071c50" stroke-width="2.5"/><path d="M35 5c-6-2-10 3-11 14-1 11 1 20 7 22 5 2 9-2 10-10 2-13 0-24-6-26Z" fill="#45c6f4" stroke="#071c50" stroke-width="2.5"/><path d="M14 7 17 19 23 24M34 7 31 19 25 24" fill="none" stroke="#071c50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Chinelo</div>
       </div>
     </section>
 
