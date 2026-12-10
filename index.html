@@ -114,6 +114,39 @@
     .music-button { margin-top:18px; background:#d9f5ff; color:var(--navy); }
     .footer { margin:25px 0 0; text-align:center; color:#07335c; font-weight:900; font-size:15px; }
     .footer span { color:var(--red); }
+
+    .spidey-video {
+      margin: 30px auto 34px;
+      padding: clamp(16px,3vw,26px);
+      border: 4px solid var(--navy);
+      border-radius: 28px;
+      background: linear-gradient(135deg,#fff 0%,#eaf9ff 100%);
+      box-shadow: 0 9px 0 var(--navy),0 18px 35px #06345b25;
+      text-align: center;
+    }
+    .spidey-video h2 {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-family: 'Baloo 2',sans-serif;
+      font-size: clamp(25px,4vw,36px);
+      line-height: 1.1;
+    }
+    .spidey-video p {
+      margin: 0 0 17px;
+      color: #315174;
+      font-weight: 800;
+    }
+    .spidey-video video {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      border: 3px solid var(--navy);
+      border-radius: 18px;
+      background: #071c50;
+      box-shadow: 0 5px 0 var(--navy);
+    }
     @media(max-width:700px) {
       .page { width:min(100% - 22px,520px); padding-top:18px; }
       .hero { grid-template-columns:1fr; gap:26px; padding:25px 22px 30px; border-radius:27px; }
@@ -138,6 +171,15 @@
 <body>
   <main class="page">
     <div class="topline"><span>🕸️ CONVITE ESPECIAL 🕸️</span></div>
+
+    <section class="spidey-video" aria-label="Vídeo de abertura do Spidey">
+      <h2>🕷️ Uma aventura do Spidey!</h2>
+      <p>Entre no clima da festa e curta essa aventura com a gente!</p>
+      <video controls playsinline preload="metadata">
+        <source src="abertura-spidey-benjamin-web.mp4" type="video/mp4">
+        Seu navegador não suporta a reprodução deste vídeo.
+      </video>
+    </section>
     <section class="hero" aria-labelledby="title">
       <div class="copy">
         <p class="eyebrow">Atenção, heróis!</p>
