@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0789d8">
+  <meta name="description" content="Convite para o aniversário de 3 anos do Benjamin! 20 de fevereiro de 2027, às 13h.">
+  <title>Benjamin faz 3 anos! 🕷️</title>
+  <style>
+    :root { --blue:#087bd0; --navy:#071c50; --red:#e92724; --yellow:#ffdf16; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; padding:22px 14px 36px;
+      background: radial-gradient(circle at top, #c9f1ff 0, #76d0f5 42%, #087bd0 100%);
+      color:var(--navy); font-family:Arial, Helvetica, sans-serif;
+    }
+    main { width:min(100%, 560px); margin:0 auto; }
+    .poster {
+      display:block; width:100%; height:auto; border-radius:18px;
+      box-shadow:0 12px 34px #063d6c55;
+    }
+    .actions { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0 0; }
+    a.action {
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      min-height:64px; padding:14px 18px; border:3px solid var(--navy);
+      border-radius:16px; color:#fff; text-decoration:none; text-align:center;
+      font-weight:900; font-size:clamp(16px,4.5vw,20px);
+      box-shadow:0 5px 0 var(--navy); transition:transform .12s, box-shadow .12s;
+    }
+    a.action:active { transform:translateY(4px); box-shadow:0 1px 0 var(--navy); }
+    .rsvp { background:linear-gradient(#ffed42,#ffc900); color:var(--navy)!important; }
+    .maps { background:linear-gradient(#168ff0,#0756b7); }
+    .icon { font-size:25px; }
+    .hint { text-align:center; color:#062d5a; font-size:13px; font-weight:700; margin:18px 8px 0; }
+    @media (min-width:520px) { .actions { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="poster" src="convite-benjamin.png" alt="Convite do aniversário de 3 anos do Benjamin, tema Homem-Aranha infantil. Festa em 20 de fevereiro de 2027, às 13h, no 80 Pool Club, Penha, Rio de Janeiro.">
+    <nav class="actions" aria-label="Ações do convite">
+      <a class="action rsvp" href="https://wa.me/5521980394147?text=Ol%C3%A1%21%20Confirmo%20minha%20presen%C3%A7a%20no%20anivers%C3%A1rio%20do%20Benjamin." target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">💬</span> CLIQUE AQUI PARA CONFIRMAR
+      </a>
+      <a class="action maps" href="https://www.google.com/maps/search/?api=1&amp;query=80+Pool+Club%2C+Rua+Irani%2C+80%2C+Penha%2C+Rio+de+Janeiro" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">📍</span> CLIQUE AQUI PARA VER A LOCALIZAÇÃO
+      </a>
+    </nav>
+    <p class="hint">Esperamos você para comemorar com a gente! 🕷️</p>
+  </main>
+</body>
+</html>
