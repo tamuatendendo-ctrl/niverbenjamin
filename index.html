@@ -187,6 +187,51 @@
       font-weight:900;
     }
 
+    .pool-kit {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      margin:26px 0 0;
+      padding:17px 24px;
+      border:3px solid var(--navy);
+      border-radius:22px;
+      background:linear-gradient(110deg,#fff 0%,#eaf9ff 100%);
+      box-shadow:0 7px 0 var(--navy);
+    }
+    .pool-kit-heading { flex:0 0 235px; text-align:left; }
+    .pool-kit h2 {
+      margin:0;
+      color:var(--navy);
+      font:800 clamp(21px,3vw,27px)/1.05 'Baloo 2',sans-serif;
+    }
+    .pool-kit p {
+      margin:5px 0 0;
+      color:#315174;
+      font-size:13px;
+      font-weight:800;
+    }
+    .pool-kit-list {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:9px;
+      flex:1;
+    }
+    .pool-kit-item {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      min-width:0;
+      padding:10px 7px;
+      border:2px solid #9bdcf2;
+      border-radius:14px;
+      background:#f5fcff;
+      color:var(--navy);
+      font-size:13px;
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .pool-kit-item span { font-size:23px; }
     .countdown {
       margin:30px 0 0;
       padding:22px 18px 25px;
@@ -290,6 +335,16 @@
       .detail .emoji { grid-row:1/4; margin:0; font-size:27px; text-align:center; }
       .detail .label,.detail strong,.detail small { margin:0; }
       .detail strong { font-size:21px; }
+      .pool-kit {
+        display:block;
+        margin-top:20px;
+        padding:16px 12px;
+        text-align:center;
+      }
+      .pool-kit-heading { text-align:center; margin-bottom:12px; }
+      .pool-kit-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+      .pool-kit-item { padding:8px 4px; font-size:12px; }
+      .pool-kit-item span { font-size:21px; }
       .gift-guide { margin-top:22px; padding:18px 12px 20px; }
       .gift-grid { gap:7px; }
       .gift-item { padding:13px 5px 12px; border-radius:14px; }
@@ -357,6 +412,19 @@
         <strong>80 Pool Club</strong>
         <small>Rua Irani, 80 · Penha · Rio de Janeiro</small>
       </article>
+    </section>
+
+    <section class="pool-kit" aria-labelledby="pool-kit-title">
+      <div class="pool-kit-heading">
+        <h2 id="pool-kit-title">🏊 MISSÃO PISCINA!</h2>
+        <p>Não esqueça de trazer:</p>
+      </div>
+      <div class="pool-kit-list">
+        <div class="pool-kit-item"><span aria-hidden="true">🩳</span> Roupa de banho</div>
+        <div class="pool-kit-item"><span aria-hidden="true">🏖️</span> Toalha</div>
+        <div class="pool-kit-item"><span aria-hidden="true">🧴</span> Protetor solar</div>
+        <div class="pool-kit-item"><span aria-hidden="true">🩴</span> Chinelo</div>
+      </div>
     </section>
 
     <section class="gift-guide" aria-labelledby="gift-title">
