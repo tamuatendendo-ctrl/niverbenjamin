@@ -17,11 +17,7 @@
     body {
       margin:0; min-height:100vh; color:var(--ink);
       font-family:'Nunito',Arial,sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%,#ffffffb8 0 2px,transparent 3px),
-        radial-gradient(circle at 82% 20%,#ffffffa8 0 3px,transparent 4px),
-        linear-gradient(145deg,#dff8ff 0%,#8bdcf8 48%,#168edb 100%);
-      background-size:38px 38px,56px 56px,auto;
+      background: transparent;
       overflow-x:hidden;
     }
     body:before,body:after {
@@ -30,7 +26,29 @@
     }
     body:before { top:-240px; left:-180px; box-shadow:0 0 0 28px #ffffff12,0 0 0 58px #ffffff12,0 0 0 88px #ffffff12; }
     body:after { right:-260px; bottom:-260px; box-shadow:0 0 0 30px #ffffff15,0 0 0 62px #ffffff15; }
-    .page { width:min(100% - 28px,1000px); margin:0 auto; padding:28px 0 48px; }
+    .video-background {
+      position:fixed;
+      inset:0;
+      z-index:0;
+      overflow:hidden;
+      pointer-events:none;
+      background:#071c50;
+    }
+    .video-background video {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      filter:brightness(.48) saturate(.88);
+    }
+    .video-background:after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(145deg,#071c5060,#063c6950);
+    }
+    .page { position:relative; z-index:1; width:min(100% - 28px,1000px); margin:0 auto; padding:28px 0 48px; }
     .topline { display:flex; justify-content:center; margin-bottom:16px; }
     .topline span {
       display:inline-flex; align-items:center; gap:8px; padding:8px 17px;
@@ -162,6 +180,10 @@
       .actions { flex-direction:column; }
       .action { width:100%; }
     }
+    @media(prefers-reduced-motion:reduce) {
+      .video-background { display:none; }
+      body { background:linear-gradient(145deg,#dff8ff 0%,#8bdcf8 48%,#168edb 100%); }
+    }
     @media(prefers-reduced-motion:no-preference) {
       .burst { animation:pop 3s ease-in-out infinite; }
       @keyframes pop { 0%,100% { transform:rotate(9deg) scale(1); } 50% { transform:rotate(13deg) scale(1.06); } }
@@ -169,17 +191,14 @@
   </style>
 </head>
 <body>
+  <div class="video-background" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" tabindex="-1">
+      <source src="abertura-spidey-benjamin-web.mp4" type="video/mp4">
+    </video>
+  </div>
   <main class="page">
     <div class="topline"><span>🕸️ CONVITE ESPECIAL 🕸️</span></div>
 
-    <section class="spidey-video" aria-label="Vídeo de abertura do Spidey">
-      <h2>🕷️ Uma aventura do Spidey!</h2>
-      <p>Entre no clima da festa e curta essa aventura com a gente!</p>
-      <video controls playsinline preload="metadata">
-        <source src="abertura-spidey-benjamin-web.mp4" type="video/mp4">
-        Seu navegador não suporta a reprodução deste vídeo.
-      </video>
-    </section>
     <section class="hero" aria-labelledby="title">
       <div class="copy">
         <p class="eyebrow">Atenção, heróis!</p>
