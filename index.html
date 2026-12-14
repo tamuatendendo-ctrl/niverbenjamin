@@ -372,7 +372,9 @@
       display:flex; flex-direction:column; justify-content:center; align-items:center;
       padding:14px; border:3px solid #071c50; border-radius:9px;
       color:#071c50; background:linear-gradient(160deg,#fff 0%,#eaf9ff 100%);
-      box-shadow:0 3px 0 #071c50; transform:translateY(0); transition:transform 1s cubic-bezier(.2,.8,.2,1);
+      box-shadow:0 5px 12px #03102f35,0 3px 0 #071c50;
+      transform:translateY(0);
+      transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index 0s linear 1s;
     }
     .envelope-letter .mini-web { color:#ef2945; font-size:29px; line-height:1; }
     .envelope-letter strong { margin-top:5px; font:800 25px 'Baloo 2',sans-serif; }
@@ -398,8 +400,17 @@
       box-shadow:0 4px 0 #071c50;
       transition:opacity .25s ease,transform .25s ease;
     }
-    .envelope-scene.is-opening .envelope-flap { transform:rotateX(180deg); }
-    .envelope-scene.is-opening .envelope-letter { transform:translateY(-112px); }
+    /* Ao abrir, a aba recua para trás e a carta passa para a frente
+       do bolso. Assim, a carta não fica cortada nem parece atravessar o envelope. */
+    .envelope-scene.is-opening .envelope-flap {
+      z-index:2;
+      transform:rotateX(180deg);
+    }
+    .envelope-scene.is-opening .envelope-letter {
+      z-index:6;
+      transform:translateY(-125px);
+      transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index 0s;
+    }
     .envelope-scene.is-opening .envelope-seal { opacity:0; transform:translate(-50%,-50%) scale(.5); }
     .open-invite {
       min-height:56px; padding:13px 27px; border:3px solid #03102f; border-radius:16px;
