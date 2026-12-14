@@ -368,13 +368,14 @@
       content:""; position:absolute; inset:9px; border:2px dashed #ffffff80; border-radius:9px; z-index:5; pointer-events:none;
     }
     .envelope-letter {
+      /* A carta começa atrás da frente do envelope, como um objeto dentro do bolso. */
       position:absolute; z-index:2; left:9%; right:9%; bottom:12px; height:158px;
       display:flex; flex-direction:column; justify-content:center; align-items:center;
       padding:14px; border:3px solid #071c50; border-radius:9px;
       color:#071c50; background:linear-gradient(160deg,#fff 0%,#eaf9ff 100%);
       box-shadow:0 5px 12px #03102f35,0 3px 0 #071c50;
       transform:translateY(0);
-      transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index 0s linear 1s;
+      transition:transform 1s cubic-bezier(.2,.8,.2,1) .16s;
     }
     .envelope-letter .mini-web { color:#ef2945; font-size:29px; line-height:1; }
     .envelope-letter strong { margin-top:5px; font:800 25px 'Baloo 2',sans-serif; }
@@ -400,16 +401,15 @@
       box-shadow:0 4px 0 #071c50;
       transition:opacity .25s ease,transform .25s ease;
     }
-    /* Ao abrir, a aba recua para trás e a carta passa para a frente
-       do bolso. Assim, a carta não fica cortada nem parece atravessar o envelope. */
+    /* A aba abre primeiro. A carta então desliza de dentro do bolso,
+       permanecendo atrás da parede frontal vermelha do envelope. */
     .envelope-scene.is-opening .envelope-flap {
-      z-index:2;
+      z-index:1;
       transform:rotateX(180deg);
     }
     .envelope-scene.is-opening .envelope-letter {
-      z-index:6;
-      transform:translateY(-125px);
-      transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index 0s;
+      z-index:2;
+      transform:translateY(-72px);
     }
     .envelope-scene.is-opening .envelope-seal { opacity:0; transform:translate(-50%,-50%) scale(.5); }
     .open-invite {
