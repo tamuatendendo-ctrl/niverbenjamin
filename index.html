@@ -330,6 +330,93 @@
       background: #071c50;
       box-shadow: 0 5px 0 var(--navy);
     }
+
+    /* Tela de abertura do convite */
+    .envelope-intro {
+      position:fixed; inset:0; z-index:20; display:grid; place-items:center;
+      padding:24px; overflow:hidden; text-align:center;
+      background:
+        radial-gradient(circle at 18% 18%,#45c6f455 0 2px,transparent 3px),
+        radial-gradient(circle at 82% 72%,#ffffff35 0 2px,transparent 3px),
+        linear-gradient(145deg,#06163f 0%,#07518a 55%,#071c50 100%);
+      transition:opacity .65s ease,visibility .65s ease;
+    }
+    .envelope-intro:before,.envelope-intro:after {
+      content:""; position:absolute; width:330px; height:330px; border:2px solid #ffffff20;
+      border-radius:50%; pointer-events:none;
+    }
+    .envelope-intro:before { top:-210px; left:-120px; box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff0c; }
+    .envelope-intro:after { bottom:-230px; right:-120px; box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff0c; }
+    .intro-content { position:relative; z-index:1; width:min(100%,430px); }
+    .intro-kicker {
+      margin:0 0 9px; color:#ffdc35; font-size:13px; font-weight:1000;
+      letter-spacing:.18em; text-transform:uppercase;
+    }
+    .intro-title {
+      margin:0 0 9px; color:#fff; font:800 clamp(30px,7vw,43px)/1.05 'Baloo 2',sans-serif;
+      text-shadow:0 3px 0 #03102f;
+    }
+    .intro-copy { margin:0 0 22px; color:#d9f3ff; font-size:16px; font-weight:800; }
+    .envelope-scene { position:relative; width:min(100%,330px); height:225px; margin:0 auto 30px; perspective:1000px; }
+    .envelope {
+      position:absolute; inset:24px 0 0; border:4px solid #03102f; border-radius:17px;
+      background:#087fd1; box-shadow:0 11px 0 #03102f,0 20px 38px #0005;
+      isolation:isolate;
+    }
+    .envelope:before {
+      content:""; position:absolute; inset:9px; border:2px dashed #ffffff80; border-radius:9px; z-index:5; pointer-events:none;
+    }
+    .envelope-letter {
+      position:absolute; z-index:2; left:9%; right:9%; bottom:12px; height:158px;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      padding:14px; border:3px solid #071c50; border-radius:9px;
+      color:#071c50; background:linear-gradient(160deg,#fff 0%,#eaf9ff 100%);
+      box-shadow:0 3px 0 #071c50; transform:translateY(0); transition:transform 1s cubic-bezier(.2,.8,.2,1);
+    }
+    .envelope-letter .mini-web { color:#ef2945; font-size:29px; line-height:1; }
+    .envelope-letter strong { margin-top:5px; font:800 25px 'Baloo 2',sans-serif; }
+    .envelope-letter span { color:#315174; font-size:12px; font-weight:1000; letter-spacing:.12em; }
+    .envelope-front {
+      position:absolute; z-index:3; inset:0; border-radius:12px;
+      background:linear-gradient(145deg,#ef2945 0%,#d91838 100%);
+      clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+      border-bottom:0;
+    }
+    .envelope-flap {
+      position:absolute; z-index:4; top:0; left:0; width:100%; height:58%;
+      background:linear-gradient(160deg,#ff5268 0%,#ef2945 75%);
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      transform-origin:top center; transform:rotateX(0);
+      transition:transform .8s ease; backface-visibility:visible;
+      filter:drop-shadow(0 3px 1px #071c5060);
+    }
+    .envelope-seal {
+      position:absolute; z-index:6; left:50%; top:47%; transform:translate(-50%,-50%);
+      display:grid; place-items:center; width:48px; height:48px; border:3px solid #071c50;
+      border-radius:50%; background:#ffdc35; color:#071c50; font-size:23px;
+      box-shadow:0 4px 0 #071c50;
+      transition:opacity .25s ease,transform .25s ease;
+    }
+    .envelope-scene.is-opening .envelope-flap { transform:rotateX(180deg); }
+    .envelope-scene.is-opening .envelope-letter { transform:translateY(-112px); }
+    .envelope-scene.is-opening .envelope-seal { opacity:0; transform:translate(-50%,-50%) scale(.5); }
+    .open-invite {
+      min-height:56px; padding:13px 27px; border:3px solid #03102f; border-radius:16px;
+      background:#ffdc35; color:#071c50; font:1000 15px 'Nunito',sans-serif;
+      box-shadow:0 6px 0 #03102f; cursor:pointer; transition:transform .15s,box-shadow .15s;
+    }
+    .open-invite:hover { transform:translateY(-2px); }
+    .open-invite:active { transform:translateY(3px); box-shadow:0 2px 0 #03102f; }
+    .open-invite:focus-visible { outline:3px solid #fff; outline-offset:5px; }
+    .envelope-intro.is-dismissed { opacity:0; visibility:hidden; pointer-events:none; }
+    @media(max-width:480px) {
+      .envelope-scene { width:min(100%,300px); height:210px; }
+      .intro-copy { font-size:14px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .envelope-intro,.envelope-flap,.envelope-letter,.envelope-seal { transition-duration:.01ms !important; }
+    }
+
     @media(max-width:700px) {
       .page { width:min(100% - 34px,520px); padding-top:14px; }
       .video-background video { object-position:center; filter:brightness(.68) saturate(1); }
@@ -389,12 +476,32 @@
   </style>
 </head>
 <body>
+  <section class="envelope-intro" id="envelopeIntro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-content">
+      <p class="intro-kicker">🕸️ Uma mensagem especial 🕸️</p>
+      <h1 class="intro-title" id="introTitle">Você recebeu um convite!</h1>
+      <p class="intro-copy">Tem uma aventura esperando por você...</p>
+      <div class="envelope-scene" id="envelopeScene" aria-hidden="true">
+        <div class="envelope">
+          <div class="envelope-letter">
+            <span class="mini-web">🕷️</span>
+            <strong>Benjamin faz 3!</strong>
+            <span>VOCÊ ESTÁ CONVOCADO</span>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">🕸️</div>
+        </div>
+      </div>
+      <button class="open-invite" id="openInvite" type="button">✉️ ABRIR CONVITE</button>
+    </div>
+  </section>
   <div class="video-background" aria-hidden="true">
     <video autoplay muted loop playsinline preload="auto" tabindex="-1">
       <source src="abertura-spidey-benjamin-web.mp4" type="video/mp4">
     </video>
   </div>
-  <main class="page">
+  <main class="page" id="invitePage" inert>
     <div class="topline"><span>🕸️ CONVITE ESPECIAL 🕸️</span></div>
 
     <section class="hero" aria-labelledby="title">
@@ -492,6 +599,24 @@
     <p class="footer">Esperamos você para essa missão especial! <span>♥</span></p>
   </main>
   <script>
+
+    const envelopeIntro = document.getElementById('envelopeIntro');
+    const envelopeScene = document.getElementById('envelopeScene');
+    const openInvite = document.getElementById('openInvite');
+    const invitePage = document.getElementById('invitePage');
+    openInvite.addEventListener('click', () => {
+      if (openInvite.disabled) return;
+      openInvite.disabled = true;
+      openInvite.textContent = '🕷️ PREPARE-SE!';
+      envelopeScene.classList.add('is-opening');
+      window.setTimeout(() => {
+        envelopeIntro.classList.add('is-dismissed');
+        invitePage.removeAttribute('inert');
+        document.querySelector('.topline')?.setAttribute('tabindex','-1');
+        document.querySelector('.topline')?.focus({preventScroll:true});
+      }, 1450);
+      window.setTimeout(() => envelopeIntro.remove(), 2200);
+    });
 
     const countdownTarget = new Date('2027-02-20T16:00:00Z').getTime();
     const countdownFields = {
