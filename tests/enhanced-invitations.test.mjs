@@ -41,6 +41,21 @@ test("convites antigos continuam com caminho legado e conteúdo seguro", async (
   assert.match(editor, /featureSetVersion: Number\(eventConfig\.featureSetVersion\) \|\| 1/);
 });
 
+test("layout mobile dos detalhes fica restrito a convites v2", async () => {
+  const app = await read("../conviteme-template/app.js");
+  const styles = await read("../conviteme-template/styles.css");
+  const template = await read("../conviteme-template/index.html");
+  const preview = await read("../conviteme-admin/preview.html");
+  const publicPage = await read("../conviteme-admin/convite.html");
+  assert.match(app, /Number\(cfg\.featureSetVersion\)\s*>=\s*2\)\s*\{\s*\$\("event-details"\)\?\.classList\.add\("event-details-enhanced"\)/);
+  assert.match(styles, /\.event-details\.event-details-enhanced \.detail-card/);
+  assert.match(styles, /grid-template-columns:\s*40px minmax\(0,1fr\)/);
+  assert.match(styles, /grid-row:\s*1 \/ span 3/);
+  for (const html of [template, preview, publicPage]) {
+    assert.match(html, /class="event-details"[^>]*id="event-details"/);
+  }
+});
+
 test("catálogo administrativo mantém HTML válido após incluir os ícones", async () => {
   const admin = await read("../conviteme-admin/admin.js");
   assert.ok(admin.includes("</span><b>' + escapeHtml(model.name) + '</b>"));
