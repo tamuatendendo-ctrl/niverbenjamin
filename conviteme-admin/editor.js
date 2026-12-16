@@ -215,31 +215,63 @@
   async function publish() {
     if (!client || !order) throw new Error("Conexão ou pedido indisponível.");
     await save();
-    const idSuffix = order.id.replace(/-/g, "").slice(0, 8);
-    const nameSlug = (val("name").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 42) || "convite");
-    const expectedSuffix = "-" + idSuffix;
-    const slug = order.public_slug === nameSlug + expectedSuffix
-      ? order.public_slug
-      : nameSlug + expectedSuffix;
-    if (order.public_slug && order.public_slug !== slug) {
-      const { error: aliasError } = await client.from("invitation_slug_aliases").upsert({
-        slug: order.public_slug,
-        order_id: order.id
-      }, { onConflict: "slug" });
+
+    // Slug limpo, baseado somente no nome do evento.
+    const baseSlug = (val("name").toLowerCase().normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 60)
+      .replace(/-+$/g, "")) || "convite";
+
+    // Evita colisões tanto com convites atuais quanto com aliases históricos.
+    async function isSlugTaken(candidate) {
+      const { data: current, error: currentError } = await client
+        .from("orders").select("id").eq("public_slug", candidate).neq("id", order.id).maybeSingle();
+      if (currentError) throw currentError;
+      if (current) return true;
+
+      const { data: alias, error: aliasError } = await client
+        .from("invitation_slug_aliases").select("order_id").eq("slug", candidate).maybeSingle();
       if (aliasError) throw aliasError;
+      return !!alias && alias.order_id !== order.id;
     }
+
+    let slug = baseSlug;
+    let suffix = 2;
+    while (await isSlugTaken(slug)) {
+      const ending = "-" + suffix++;
+      slug = baseSlug.slice(0, 60 - ending.length).replace(/-+$/g, "") + ending;
+    }
+
+    // Mantém qualquer endereço anterior acessível após a troca do slug.
+    if (order.public_slug && order.public_slug !== slug) {
+      const { data: existingAlias, error: lookupError } = await client
+        .from("invitation_slug_aliases").select("order_id").eq("slug", order.public_slug).maybeSingle();
+      if (lookupError) throw lookupError;
+      if (existingAlias && existingAlias.order_id !== order.id) {
+        throw new Error("Não foi possível preservar o endereço antigo porque ele está associado a outro convite.");
+      }
+      if (!existingAlias) {
+        const { error: aliasError } = await client.from("invitation_slug_aliases").insert({
+          slug: order.public_slug,
+          order_id: order.id
+        });
+        if (aliasError) throw aliasError;
+      }
+    }
+
     const publicUrl = location.origin + "/i/" + encodeURIComponent(slug);
-    const legacySlug = order.public_slug && order.public_slug !== slug
-      ? (order.legacy_slug || order.public_slug)
-      : (order.legacy_slug || null);
     const { error } = await client.from("orders").update({
       public_slug: slug,
-      legacy_slug: legacySlug,
+      legacy_slug: order.public_slug && order.public_slug !== slug
+        ? (order.legacy_slug || order.public_slug)
+        : (order.legacy_slug || null),
       published_url: publicUrl,
       status: "Publicado"
     }).eq("id", order.id);
     if (error) throw error;
+
     order.public_slug = slug;
     order.published_url = publicUrl;
     order.status = "Publicado";
