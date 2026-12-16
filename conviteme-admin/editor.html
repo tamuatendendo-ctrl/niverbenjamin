@@ -24,15 +24,23 @@
 <label>Nome do espaço<input name="venue"></label><label>Endereço completo<input name="address"></label>
 </section>
 <section class="editor-section"><h2>Identidade visual</h2><div class="editor-grid colors">
-<label title="Usada nos títulos principais e no fundo do bloco final do convite.">Títulos e banner final<input name="primary" type="color" value="#51466f"></label>
-<label title="Usada nos botões, frases de destaque, ícones e elementos decorativos.">Botões e destaques<input name="accent" type="color" value="#d889a8"></label>
-<label title="Usada em detalhes do envelope e da abertura do convite.">Detalhes do envelope<input name="highlightColor" type="color" value="#f4d98b"></label>
-<label>Cor do fundo<input name="background" type="color" value="#fbf7f1"></label></div>
+<label title="Fundo da tela inicial, atrás do título e do envelope.">Fundo da abertura<input name="introBackground" type="color" value="#18243d"></label>
+<label title="Fundo geral da página do convite, atrás dos cartões.">Fundo do convite<input name="background" type="color" value="#f6f1e9"></label>
+<label title="Fundo dos cartões de informações, galeria e contagem regressiva.">Fundo dos cartões<input name="surface" type="color" value="#fffdf9"></label>
+<label title="Cor dos títulos e nomes de seções.">Títulos<input name="primary" type="color" value="#18243d"></label>
+<label title="Cor dos textos e informações.">Textos<input name="textColor" type="color" value="#263247"></label>
+<label title="Cor dos botões, links e chamadas para ação.">Botões e destaques<input name="accent" type="color" value="#d98779"></label>
+<label title="Cor principal do corpo do envelope.">Envelope<input name="envelopeColor" type="color" value="#d98779"></label>
+<label title="Cor da aba e do selo do envelope.">Detalhes do envelope<input name="highlightColor" type="color" value="#f2d8a7"></label>
+<label title="Cor de fundo do bloco de encerramento.">Fundo do rodapé final<input name="closingBackground" type="color" value="#18243d"></label>
+</div>
 <label>Mensagem de abertura<textarea name="introMessage" rows="2"></textarea></label>
 </section>
 <section class="editor-section"><h2>Fotos e mídias</h2>
 <label>Imagem principal<input type="file" name="heroFile" accept="image/jpeg,image/png,image/webp,image/gif"><small id="hero-current" class="file-current">Nenhuma imagem enviada.</small></label>
-<label>Galeria de fotos<input type="file" name="galleryFiles" accept="image/jpeg,image/png,image/webp" multiple><small id="gallery-current" class="file-current">Nenhuma foto enviada.</small></label>
+<label>Adicionar fotos à galeria<input type="file" name="galleryFiles" accept="image/jpeg,image/png,image/webp" multiple><small class="file-current">Selecione uma ou várias fotos. Você pode remover qualquer foto antes de salvar.</small></label>
+<div id="gallery-manager" class="gallery-manager" aria-live="polite"></div>
+<small id="gallery-current" class="file-current">Nenhuma foto na galeria.</small>
 <label>Vídeo do evento<input type="file" name="videoFile" accept="video/mp4,video/webm"><small id="video-current" class="file-current">Nenhum vídeo enviado.</small></label>
 <label>Música de fundo<input type="file" name="musicFile" accept="audio/mpeg,audio/mp4,audio/ogg"><small id="music-current" class="file-current">Nenhuma música enviada.</small></label>
 <p class="editor-hint">Limite de 50 MB por arquivo. Use somente mídias próprias ou licenciadas.</p>
