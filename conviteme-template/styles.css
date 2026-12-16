@@ -342,3 +342,43 @@ footer { letter-spacing: .025em; }
     margin-inline: auto;
   }
 }
+
+
+/* CONVITEME ENVELOPE EDGE ALIGNMENT v3
+   Keep every paper/envelope layer inside the same outer silhouette. */
+.envelope {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 13px;
+}
+.envelope-flap {
+  left: 1px;
+  width: calc(100% - 2px);
+  top: 1px;
+  height: 59%;
+  filter: none;
+  border-radius: 11px 11px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.envelope-front {
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 12px;
+}
+.letter {
+  left: 8%;
+  right: 8%;
+  max-width: 84%;
+  overflow: hidden;
+}
+.envelope-scene.opening .envelope-flap {
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .75s ease, opacity .18s ease .56s, visibility 0s .75s;
+}
+.envelope-scene.opening .envelope-front {
+  clip-path: polygon(0 100%, 50% 100%, 100% 100%, 100% 100%, 0 100%);
+}
