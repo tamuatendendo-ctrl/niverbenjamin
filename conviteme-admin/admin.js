@@ -173,7 +173,8 @@
           <option>Aguardando aprovação</option><option>Publicado</option>
         </select>
       </div>
-      <div class="detail-row"><b>LINK PUBLICADO</b>${item.published_url ? '<a href="' + escapeHtml(item.published_url) + '" target="_blank" rel="noopener">Abrir convite ↗</a>' : "Ainda não publicado."}</div>`;
+      <div class="detail-row"><b>LINK PUBLICADO</b>${item.published_url ? '<a href="' + escapeHtml(item.published_url) + '" target="_blank" rel="noopener">Abrir convite ↗</a>' : "Ainda não publicado."}</div>
+      <div class="detail-actions"><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
     const select = $("change-status");
     select.value = item.status;
     select.addEventListener("change", async () => {
