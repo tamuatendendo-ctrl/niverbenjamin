@@ -7,7 +7,7 @@
 
   const theme = cfg.theme || {};
   const root = document.documentElement;
-  [["--primary",theme.primary],["--accent",theme.accent],["--highlight",theme.highlight],["--background",theme.background],["--text",theme.text]]
+  [["--primary",theme.primary],["--accent",theme.accent],["--highlight",theme.highlight],["--background",theme.background],["--text",theme.text],["--intro-background",theme.introBackground],["--surface",theme.surface],["--envelope",theme.envelope],["--closing-background",theme.closingBackground]]
     .forEach(([key,value]) => { if (value) root.style.setProperty(key,value); });
   if (theme.fontHeading) root.style.setProperty("--heading", '"' + theme.fontHeading + '", Georgia, serif');
   if (theme.fontBody) root.style.setProperty("--body", '"' + theme.fontBody + '", Arial, sans-serif');
