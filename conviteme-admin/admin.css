@@ -16,3 +16,5 @@
 body:not(.authenticated) .sidebar,body:not(.authenticated) .main{visibility:hidden}
 body.authenticated .login-screen{display:none}
 @media(max-width:650px){.login-card{padding:26px}.sidebar-bottom{display:flex;position:fixed;top:13px;right:12px;margin:0;padding:0;border:0;z-index:5}.sidebar-bottom .avatar,.sidebar-bottom #admin-email{display:none}.logout{padding:7px 9px}}
+
+.published-link{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:7px}.published-link code{font:11px Manrope;overflow-wrap:anywhere;color:var(--navy);background:#f4f6f9;padding:7px 9px;border-radius:6px}.published-link .button{padding:8px 11px;font-size:10px}.published-link a{font-size:11px;font-weight:700}
