@@ -6,3 +6,9 @@
 .advanced-colors{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafbfc}.advanced-colors summary{cursor:pointer;color:var(--navy);font-size:11px;font-weight:800;list-style:none}.advanced-colors summary::-webkit-details-marker{display:none}.advanced-colors summary:after{content:'＋';float:right}.advanced-colors[open] summary{margin-bottom:14px}.advanced-colors[open] summary:after{content:'−'}
 
 .media-remove{display:block;margin:7px 0 12px;padding:7px 10px;border:1px solid #e4b7b4;border-radius:7px;background:#fff7f6;color:#a23d39;font:700 10px Manrope;cursor:pointer}.media-remove[hidden]{display:none}
+
+
+/* Garante que o atributo hidden prevaleça sobre o display:grid dos blocos. */
+.editor-section[hidden]{display:none!important}
+#enhanced-content-section{scroll-margin-top:90px;border:1px solid #d9c5e9;border-radius:12px;padding:20px;margin:18px 0;background:linear-gradient(145deg,#fcf8ff,#fff)}
+#enhanced-content-section h2:before{content:"✦";color:#8b5ab0;margin-right:8px}
