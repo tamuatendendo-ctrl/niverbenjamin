@@ -20,7 +20,7 @@ export async function onRequest(context) {
   // Usa o caminho público sem extensão, conforme a resolução de assets do Pages.
   // Buscar diretamente o arquivo .html pode acionar o redirect automático do Pages
   // e descartar o identificador da query string.
-  const assetUrl = new URL("/conviteme-admin/convite", incomingUrl.origin);
+  const assetUrl = new URL("/conviteme-admin/convite/", incomingUrl.origin);
   assetUrl.searchParams.set("slug", slug);
 
   if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
