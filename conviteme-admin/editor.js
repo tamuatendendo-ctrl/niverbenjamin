@@ -44,6 +44,12 @@
   const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
   const themePresets = Object.fromEntries(models.map(model => [model.name, model.colors]));
   const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"];
+  const enhancedEnabled = () => Number(eventConfig.featureSetVersion) >= 2;
+  const parseStructuredLines = (value, limit = 8) => String(value || "").split(/\\r?\\n/)
+    .map(line => line.split("|").map(part => part.trim()))
+    .filter(parts => parts.length >= 2 && parts[1])
+    .slice(0, limit)
+    .map(parts => ({ icon: (parts[0] || "✨").slice(0, 8), title: parts[1].slice(0, 80), detail: (parts[2] || "").slice(0, 220) }));
   function ensureModelOption(name) {
     const select = form.elements.model;
     if (name && !Array.from(select.options).some(option => option.value === name)) {
@@ -67,6 +73,12 @@
     const gifts = val("giftsText").split(/\r?\n/).map(item => item.trim()).filter(Boolean);
     return {
       brand: "Convite.me",
+      featureSetVersion: Number(eventConfig.featureSetVersion) || 1,
+      visual: enhancedEnabled() ? { icons: {
+        date: val("iconDate") || "📅",
+        time: val("iconTime") || "⏰",
+        location: val("iconLocation") || "📍"
+      } } : (eventConfig.visual || {}),
       eventType: val("eventType") || "Evento",
       theme: {
         introBackground: val("introBackground"),
@@ -192,6 +204,9 @@
     const sections = c.sections || {};
 
     const selectedModel = order.model_name || "Jardim Encantado";
+    const enhanced = enhancedEnabled();
+    const enhancedSection = $("enhanced-content-section");
+    if (enhancedSection) enhancedSection.hidden = !enhanced;
     ensureModelOption(selectedModel);
     set("model", selectedModel);
     const preset = themePresets[selectedModel] || themePresets["Jardim Encantado"] || [];
@@ -215,6 +230,18 @@
     set("textColor", t.text || preset[7] || "#263247");
     set("envelopeColor", t.envelope || t.accent || preset[9] || "#d98779");
     set("closingBackground", t.closingBackground || t.primary || preset[11] || "#18243d");
+    if (enhanced) {
+      const model = models.find(item => item.name === selectedModel);
+      const icons = c.visual?.icons || model?.visual || { date:"📅", time:"⏰", location:"📍" };
+      set("iconDate", icons.date || "📅");
+      set("iconTime", icons.time || "⏰");
+      set("iconLocation", icons.location || "📍");
+      set("checklistTitle", c.checklist?.title || "Não esqueça!");
+      set("checklistIntro", c.checklist?.intro || "");
+      set("checklistText", (c.checklist?.items || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\\n"));
+      set("giftCardsText", (c.giftCards || []).map(item => [item.icon || "🎁", item.title || "", item.detail || ""].join(" | ")).join("\\n"));
+      set("customSectionsText", (c.customSections || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\\n"));
+    }
     set("introMessage", intro.message || "Preparamos um momento especial para celebrar. Será uma alegria ter você com a gente.");
     set("footer", c.footer || "Sua presença é o presente mais especial!");
     set("giftsText", (c.gifts || []).join("\n"));
