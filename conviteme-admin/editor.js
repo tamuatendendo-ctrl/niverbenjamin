@@ -218,6 +218,8 @@
     const enhanced = enhancedEnabled();
     const enhancedSection = $("enhanced-content-section");
     if (enhancedSection) enhancedSection.hidden = !enhanced;
+    const legacyGifts = $("legacy-gifts-field");
+    if (legacyGifts) legacyGifts.hidden = enhanced;
     ensureModelOption(selectedModel);
     set("model", selectedModel);
     const preset = themePresets[selectedModel] || themePresets["Jardim Encantado"] || [];
