@@ -1,17 +1,25 @@
 export async function onRequest(context) {
-  const { request, env } = context;
-  const url = new URL(request.url);
+  const { request, env, params } = context;
+  const incomingUrl = new URL(request.url);
+  const slug = String(params?.slug || "").trim();
 
-  // Serve the invitation page internally while preserving /i/:slug in the browser.
-  const assetUrl = new URL("/conviteme-admin/convite.html", url.origin);
-  const assetRequest = new Request(assetUrl.toString(), request);
+  if (!slug) {
+    return new Response("Identificador do convite ausente.", {
+      status: 400,
+      headers: { "content-type": "text/plain; charset=utf-8" }
+    });
+  }
+
+  // Fetch the public invitation asset internally and explicitly pass its slug.
+  const assetUrl = new URL("/conviteme-admin/convite", incomingUrl.origin);
+  assetUrl.searchParams.set("slug", slug);
 
   if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
-    return new Response("Convite indisponível: serviço de arquivos não configurado.", {
+    return new Response("Serviço de arquivos do Convite.me indisponível.", {
       status: 500,
       headers: { "content-type": "text/plain; charset=utf-8" }
     });
   }
 
-  return env.ASSETS.fetch(assetRequest);
+  return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
 }
