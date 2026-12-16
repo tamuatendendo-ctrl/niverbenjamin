@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#18243d"><title>Painel | Convite.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261216-copy-link"><script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261216-row-copy" defer></script>
+<link rel="stylesheet" href="admin.css?v=20261216-copy-link"><script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="models.js?v=20261216-catalog" defer></script><script src="admin.js?v=20261216-model-catalog" defer></script>
 </head>
 <body>
 <section class="login-screen" id="login-screen"><form id="login-form" class="login-card"><div class="login-brand">✦ Convite.me</div><p class="eyebrow">ACESSO RESTRITO</p><h1>Painel administrativo</h1><p class="login-copy">Entre com seu usuário administrativo para gerenciar os pedidos.</p><label>E-mail<input name="email" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>Senha<input name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><p class="login-error" id="login-error" role="alert"></p><button class="button primary login-submit" type="submit">Entrar no painel</button><small>Área privada da Convite.me</small></form></section>
@@ -27,7 +27,7 @@
   <div class="table-wrap"><table><thead><tr><th>CLIENTE / EVENTO</th><th>MODELO</th><th>DATA DO EVENTO</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody id="orders-body"></tbody></table><div class="empty" id="empty">Nenhum pedido por aqui. Cadastre o primeiro para começar.</div></div>
  </section>
  <section class="panel models" id="models"><div class="panel-head"><div><h2>Modelos disponíveis</h2><p>Temas que você pode oferecer aos clientes.</p></div></div>
- <div class="model-card"><div class="model-art"><span>✿</span><b>Jardim<br>Encantado</b><small>ANIVERSÁRIO INFANTIL</small></div><div class="model-info"><span class="tag">MODELO 01</span><h3>Jardim Encantado</h3><p>Uma identidade delicada, floral e alegre. Personalizável com nome, idade, data, local e fotos.</p><a href="../conviteme-template/demo-aniversario/" target="_blank" rel="noopener">Abrir demonstração ↗</a></div></div>
+ <div id="model-catalog" class="model-grid" aria-live="polite"></div>
  </section>
  <footer>Convite.me · Seu momento. Sua história. Seu convite.</footer>
 </main>
@@ -35,7 +35,7 @@
  <div class="dialog-head"><div><p class="eyebrow">NOVO CADASTRO</p><h2>Criar pedido</h2></div><button type="button" class="close" id="close-dialog" aria-label="Fechar">×</button></div>
  <label>Nome do cliente<input name="client" required placeholder="Ex.: Mariana Costa"></label>
  <label>Nome do evento / aniversariante<input name="event" required placeholder="Ex.: Helena faz 6 anos"></label>
- <div class="form-grid"><label>Modelo<select name="model"><option>Jardim Encantado</option></select></label><label>Data do evento<input name="date" type="date" required></label></div>
+ <div class="form-grid"><label>Modelo<select name="model" required></select></label><label>Data do evento<input name="date" type="date" required></label></div>
  <label>Observações<textarea name="notes" rows="3" placeholder="Tema, cores, informações adicionais..."></textarea></label>
  <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-dialog">Cancelar</button><button class="button primary" type="submit">Salvar pedido</button></div>
 </form></dialog>
