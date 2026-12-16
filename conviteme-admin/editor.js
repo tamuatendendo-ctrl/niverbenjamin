@@ -251,9 +251,9 @@
       set("iconLocation", icons.location || "📍");
       set("checklistTitle", c.checklist?.title || "Não esqueça!");
       set("checklistIntro", c.checklist?.intro || "");
-      set("checklistText", (c.checklist?.items || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\\n"));
-      set("giftCardsText", (c.giftCards || []).map(item => [item.icon || "🎁", item.title || "", item.detail || ""].join(" | ")).join("\\n"));
-      set("customSectionsText", (c.customSections || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\\n"));
+      set("checklistText", (c.checklist?.items || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\n"));
+      set("giftCardsText", (c.giftCards || []).map(item => [item.icon || "🎁", item.title || "", item.detail || ""].join(" | ")).join("\n"));
+      set("customSectionsText", (c.customSections || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\n"));
     }
     set("introMessage", intro.message || "Preparamos um momento especial para celebrar. Será uma alegria ter você com a gente.");
     set("footer", c.footer || "Sua presença é o presente mais especial!");
