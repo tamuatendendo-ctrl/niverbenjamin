@@ -16,11 +16,21 @@
     status === "Aguardando aprovação" ? "review" : "";
   const showError = (message) => { $("login-error").textContent = message || ""; };
   const publicInvitationUrl = (item) => {
-    let slug = (item.public_slug || "").trim();
+    if (item.status !== "Publicado") return "";
+    let slug = String(item.public_slug || "").trim();
     if (!slug && item.published_url) {
-      try { const parsed = new URL(item.published_url, location.origin); slug = parsed.searchParams.get("slug") || ""; } catch (_) {}
+      try {
+        const parsed = new URL(item.published_url, location.origin);
+        slug = parsed.searchParams.get("slug") || "";
+        if (!slug) {
+          const match = parsed.pathname.match(/^\/i\/([^/]+)\/?$/);
+          if (match) slug = decodeURIComponent(match[1]);
+        }
+      } catch (_) {}
     }
-    return item.status === "Publicado" && slug ? location.origin + "/i/" + encodeURIComponent(slug) : "";
+    slug = slug.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return slug ? location.origin + "/i/" + encodeURIComponent(slug) : "";
   };
 
   const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
@@ -266,7 +276,7 @@
           <option>Aguardando aprovação</option><option value="Publicado" disabled>Publicado</option>
         </select>
       </div>
-      <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${(() => { const slug = (item.public_slug || "").trim(); const savedUrl = (item.published_url || "").trim(); let savedSlug = ""; try { const parsed = new URL(savedUrl, location.origin); savedSlug = parsed.searchParams.get("slug") || (parsed.pathname.split("/")[1] === "i" ? decodeURIComponent(parsed.pathname.split("/")[2] || "") : ""); } catch (_) {} const finalSlug = slug || savedSlug; const publicUrl = finalSlug ? location.origin + "/i/" + encodeURIComponent(finalSlug) : ""; return publicUrl ? '<div class="published-link"><code>' + escapeHtml(publicUrl) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicUrl) + '">Copiar link</button><a href="' + escapeHtml(publicUrl) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."; })()}</div>
+      <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${publicInvitationUrl(item) ? '<div class="published-link"><code>' + escapeHtml(publicInvitationUrl(item)) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicInvitationUrl(item)) + '">Copiar link</button><a href="' + escapeHtml(publicInvitationUrl(item)) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."}</div>
       <div class="detail-actions"><button type="button" class="button danger" id="delete-order" data-order-id="${escapeHtml(item.id)}">Excluir pedido</button><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
     const deleteOrderButton = $("delete-order");
     if (deleteOrderButton) deleteOrderButton.addEventListener("click", async () => {
