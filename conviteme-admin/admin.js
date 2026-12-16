@@ -144,6 +144,41 @@
     }
   }
 
+  async function renameOrder(order) {
+    const proposed = window.prompt("Novo nome do pedido / evento:", order.event_name || "");
+    if (proposed === null) return;
+    const newName = proposed.trim();
+    if (!newName) {
+      window.alert("Informe um nome para o pedido.");
+      return;
+    }
+    if (newName === order.event_name) return;
+
+    const button = $("rename-order");
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Salvando…";
+    }
+    try {
+      const { error } = await client.from("orders")
+        .update({ event_name: newName })
+        .eq("id", order.id);
+      if (error) throw error;
+
+      order.event_name = newName;
+      $("detail-title").textContent = newName;
+      await loadOrders();
+      window.alert("Nome do pedido atualizado. A configuração do convite e o link publicado foram preservados.");
+    } catch (error) {
+      window.alert("Não foi possível renomear o pedido: " + (error.message || "erro inesperado"));
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Renomear pedido";
+      }
+    }
+  }
+
   async function startSession() {
     if (!configured || !window.supabase?.createClient) {
       showError("Integração ainda não configurada. Preencha a URL e a chave pública em supabase-config.js.");
@@ -277,7 +312,9 @@
         </select>
       </div>
       <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${publicInvitationUrl(item) ? '<div class="published-link"><code>' + escapeHtml(publicInvitationUrl(item)) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicInvitationUrl(item)) + '">Copiar link</button><a href="' + escapeHtml(publicInvitationUrl(item)) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."}</div>
-      <div class="detail-actions"><button type="button" class="button danger" id="delete-order" data-order-id="${escapeHtml(item.id)}">Excluir pedido</button><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
+      <div class="detail-actions"><button type="button" class="button secondary" id="rename-order">Renomear pedido</button><button type="button" class="button danger" id="delete-order" data-order-id="${escapeHtml(item.id)}">Excluir pedido</button><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
+    const renameOrderButton = $("rename-order");
+    if (renameOrderButton) renameOrderButton.addEventListener("click", () => renameOrder(item));
     const deleteOrderButton = $("delete-order");
     if (deleteOrderButton) deleteOrderButton.addEventListener("click", async () => {
       const confirmation = window.confirm(
