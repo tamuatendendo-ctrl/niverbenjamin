@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18243d"><title>Painel | Convite.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+ <a class="brand" href="#"><span class="brand-mark">✦</span><span>Convite.me<small>PAINEL ADMINISTRATIVO</small></span></a>
+ <nav><a class="active" href="#dashboard">▦ <span>Visão geral</span></a><a href="#orders">▤ <span>Pedidos</span></a><a href="#models">✿ <span>Modelos</span></a></nav>
+ <div class="sidebar-bottom"><span class="avatar">CM</span><span>Administrador<small>Área de demonstração</small></span></div>
+</aside>
+<main class="main" id="dashboard">
+ <header class="topbar"><div><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>Visão geral</h1><p class="sub">Acompanhe seus pedidos e personalize experiências.</p></div><button class="button primary" id="new-order">＋ Novo pedido</button></header>
+ <section class="stats">
+  <article><span>Pedidos cadastrados</span><strong id="stat-total">0</strong><small>Todos os pedidos</small></article>
+  <article><span>Em produção</span><strong id="stat-progress">0</strong><small>Personalização em andamento</small></article>
+  <article><span>Aguardando aprovação</span><strong id="stat-review">0</strong><small>Prévia enviada ao cliente</small></article>
+  <article><span>Publicados</span><strong id="stat-live">0</strong><small>Prontos para entrega</small></article>
+ </section>
+ <section class="panel" id="orders">
+  <div class="panel-head"><div><h2>Pedidos recentes</h2><p>Gerencie a produção de cada convite.</p></div><div class="tools"><input id="search" type="search" placeholder="Buscar cliente ou evento"><select id="status-filter"><option value="">Todos os status</option><option value="Novo">Novo</option><option value="Em produção">Em produção</option><option value="Aguardando aprovação">Aguardando aprovação</option><option value="Publicado">Publicado</option></select></div></div>
+  <div class="table-wrap"><table><thead><tr><th>CLIENTE / EVENTO</th><th>MODELO</th><th>DATA DO EVENTO</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody id="orders-body"></tbody></table><div class="empty" id="empty">Nenhum pedido por aqui. Cadastre o primeiro para começar.</div></div>
+ </section>
+ <section class="panel models" id="models"><div class="panel-head"><div><h2>Modelos disponíveis</h2><p>Temas que você pode oferecer aos clientes.</p></div></div>
+ <div class="model-card"><div class="model-art"><span>✿</span><b>Jardim<br>Encantado</b><small>ANIVERSÁRIO INFANTIL</small></div><div class="model-info"><span class="tag">MODELO 01</span><h3>Jardim Encantado</h3><p>Uma identidade delicada, floral e alegre. Personalizável com nome, idade, data, local e fotos.</p><a href="../conviteme-template/demo-aniversario/" target="_blank" rel="noopener">Abrir demonstração ↗</a></div></div>
+ </section>
+ <footer>Convite.me · Seu momento. Sua história. Seu convite.</footer>
+</main>
+<dialog id="order-dialog"><form id="order-form">
+ <div class="dialog-head"><div><p class="eyebrow">NOVO CADASTRO</p><h2>Criar pedido</h2></div><button type="button" class="close" id="close-dialog" aria-label="Fechar">×</button></div>
+ <label>Nome do cliente<input name="client" required placeholder="Ex.: Mariana Costa"></label>
+ <label>Nome do evento / aniversariante<input name="event" required placeholder="Ex.: Helena faz 6 anos"></label>
+ <div class="form-grid"><label>Modelo<select name="model"><option>Jardim Encantado</option></select></label><label>Data do evento<input name="date" type="date" required></label></div>
+ <label>Observações<textarea name="notes" rows="3" placeholder="Tema, cores, informações adicionais..."></textarea></label>
+ <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-dialog">Cancelar</button><button class="button primary" type="submit">Salvar pedido</button></div>
+</form></dialog>
+<dialog id="detail-dialog"><div class="dialog-head"><div><p class="eyebrow">DETALHES DO PEDIDO</p><h2 id="detail-title">Pedido</h2></div><button type="button" class="close" id="close-detail" aria-label="Fechar">×</button></div><div id="detail-content"></div></dialog>
+</body></html>
