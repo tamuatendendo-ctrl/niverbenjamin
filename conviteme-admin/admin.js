@@ -31,7 +31,7 @@
     select.replaceChildren(...models.map(model => {
       const option = document.createElement("option");
       option.value = model.name;
-      option.textContent = model.name;
+      option.textContent = (model.visual?.date || model.icon || "✦") + " " + model.name;
       return option;
     }));
   }
