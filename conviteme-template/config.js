@@ -47,12 +47,12 @@ window.EVENT_CONFIG = {
   gallery: [],
   gifts: [],
   rsvp: {
-    enabled: true,
-    phone: "5521999999999",
+    enabled: false,
+    phone: "",
     message: "Olá! Confirmo minha presença no evento."
   },
   map: {
-    enabled: true,
+    enabled: false,
     url: ""
   },
   footer: "Será muito especial celebrar com você."
