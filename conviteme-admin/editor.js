@@ -10,7 +10,13 @@
   const set = (name,value) => { if(form.elements[name] != null && value != null) form.elements[name].value=value; };
   const checked = name => !!form.elements[name]?.checked;
   const setCheck = (name,value) => { if(form.elements[name]) form.elements[name].checked=!!value; };
-  const error = message => { $("editor-error").textContent=message; $("editor-error").classList.toggle("visible",!!message); };
+  const error = message => { $("editor-error").textContent=message; $("editor-error").classList.toggle("visible",!!message); $("editor-error").classList.remove("success"); };
+  const published = url => {
+    const el=$("editor-error");
+    el.replaceChildren(document.createTextNode("Convite publicado com sucesso. "));
+    const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener";link.textContent="Abrir convite publicado";
+    el.appendChild(link);el.classList.add("visible","success");
+  };
   const dateLabel = date => { if(!date)return ""; return new Date(date+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}); };
   const themePresets={
     "Jardim Encantado":["#51466f","#d889a8","#f4d98b","#fbf7f1"],
