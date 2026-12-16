@@ -10,8 +10,17 @@ export async function onRequest(context) {
     });
   }
 
-  // Fetch the public invitation asset internally and explicitly pass its slug.
-  const assetUrl = new URL("/conviteme-admin/convite", incomingUrl.origin);
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Método não permitido.", {
+      status: 405,
+      headers: { allow: "GET, HEAD", "content-type": "text/plain; charset=utf-8" }
+    });
+  }
+
+  // Reescreve internamente para o arquivo HTML real.
+  // O caminho precisa incluir .html: sem a extensão, o Pages pode aplicar
+  // a resolução de rotas estáticas e perder a query string do identificador.
+  const assetUrl = new URL("/conviteme-admin/convite.html", incomingUrl.origin);
   assetUrl.searchParams.set("slug", slug);
 
   if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
@@ -21,5 +30,19 @@ export async function onRequest(context) {
     });
   }
 
-  return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+  const assetRequest = new Request(assetUrl.toString(), {
+    method: request.method,
+    headers: request.headers
+  });
+
+  const response = await env.ASSETS.fetch(assetRequest);
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", "no-store");
+  headers.set("x-conviteme-route", "friendly-invitation");
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
 }
