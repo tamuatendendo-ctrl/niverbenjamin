@@ -15,4 +15,4 @@
 .logout{margin-left:auto;border:1px solid #ffffff35;border-radius:7px;background:transparent;color:#fff;padding:7px 9px;font:10px Manrope;cursor:pointer}
 body:not(.authenticated) .sidebar,body:not(.authenticated) .main{visibility:hidden}
 body.authenticated .login-screen{display:none}
-@media(max-width:650px){.login-card{padding:26px}}
+@media(max-width:650px){.login-card{padding:26px}.sidebar-bottom{display:flex;position:fixed;top:13px;right:12px;margin:0;padding:0;border:0;z-index:5}.sidebar-bottom .avatar,.sidebar-bottom #admin-email{display:none}.logout{padding:7px 9px}}
