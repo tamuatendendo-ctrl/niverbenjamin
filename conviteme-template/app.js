@@ -25,7 +25,7 @@
   setText("date-label", event.dateLabel);
   setText("time-label", event.timeLabel);
   setText("venue", event.venue);
-  setText("address", event.address);
+  setText("address", event.address);\n  setText("footer-message", cfg.footer);
 
   const heroArt = $("hero-art"), heroImage = $("hero-image");
   if (event.heroImage) {
