@@ -42,9 +42,9 @@
     : "";
 
   const themePresets = {
-    "Jardim Encantado": ["#18243d", "#f6f1e9", "#fffdf9", "#18243d", "#18243d", "#e2e6ed", "#263247", "#d98779", "#d98779", "#f2d8a7", "#18243d"],
-    "Clássico Elegante": ["#202b38", "#f4f0e8", "#fffdf9", "#263746", "#263746", "#e5e0d7", "#39424e", "#b08b59", "#b08b59", "#e8d9c2", "#202b38"],
-    "Céu de Balões": ["#24415b", "#f5f8fb", "#ffffff", "#315b78", "#315b78", "#e8eef5", "#34495e", "#e89a8b", "#e89a8b", "#f5d58a", "#24415b"]
+    "Jardim Encantado": ["#18243d", "#f6f1e9", "#fffdf9", "#18243d", "#18243d", "#e2e6ed", "#f2d8a7", "#263247", "#d98779", "#d98779", "#f2d8a7", "#18243d"],
+    "Clássico Elegante": ["#202b38", "#f4f0e8", "#fffdf9", "#263746", "#263746", "#e5e0d7", "#e8d9c2", "#39424e", "#b08b59", "#b08b59", "#e8d9c2", "#202b38"],
+    "Céu de Balões": ["#24415b", "#f5f8fb", "#ffffff", "#315b78", "#315b78", "#e8eef5", "#f5d58a", "#34495e", "#e89a8b", "#e89a8b", "#f5d58a", "#24415b"]
   };
 
   function makeConfig() {
