@@ -57,7 +57,7 @@
       eventType: val("eventType") || "Evento",
       theme: {
         introBackground: val("introBackground"),
-        primary: val("headingColor"),
+        primary: eventConfig.theme?.primary || "#18243d",
         heading: val("headingColor"),
         accent: val("accent"),
         highlight: val("highlightColor"),
