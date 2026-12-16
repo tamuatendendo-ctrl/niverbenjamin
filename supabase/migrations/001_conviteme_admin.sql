@@ -101,6 +101,8 @@ using ((select public.is_conviteme_staff()));
 -- select id, 'admin' from auth.users where email = 'SEU_EMAIL_ADMIN'
 -- on conflict (user_id) do update set role = excluded.role;
 
+revoke all on public.admin_profiles from anon, authenticated;
+revoke all on public.orders from anon, authenticated;
 grant usage on schema public to authenticated;
 grant select on public.admin_profiles to authenticated;
 grant select, insert, update, delete on public.orders to authenticated;
