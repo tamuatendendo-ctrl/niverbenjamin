@@ -79,7 +79,7 @@
   async function publish(){
     if(!client||!order)throw new Error("Conexão ou pedido indisponível.");
     await save();
-    const slug=order.public_slug || ((val("name").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,42)||"convite")+"-"+order.id.slice(0,8));
+    const slug=order.public_slug || ((val("name").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,42)||"convite")+"-"+order.id);
     const publicUrl=location.origin+"/conviteme-admin/convite.html?slug="+encodeURIComponent(slug);
     const {error:pubError}=await client.from("orders").update({public_slug:slug,published_url:publicUrl,status:"Publicado"}).eq("id",order.id);
     if(pubError)throw pubError;
