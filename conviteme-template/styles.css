@@ -385,3 +385,17 @@ footer { letter-spacing: .025em; }
 
 /* The letter must be allowed to rise above the envelope during the opening animation. */
 .envelope { overflow: visible; }
+
+
+/* Ícones ilustrados dos detalhes — linguagem visual inspirada no convite do Benjamin. */
+.detail-icon {
+  display: block;
+  color: inherit;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 31px;
+  line-height: 1.15;
+  filter: drop-shadow(0 2px 1px #18243d18);
+}
+@media (max-width: 680px) {
+  .detail-icon { font-size: 27px; }
+}
