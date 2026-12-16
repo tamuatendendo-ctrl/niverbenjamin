@@ -93,6 +93,7 @@
   }
   if (sections.giftCards && Array.isArray(cfg.giftCards) && cfg.giftCards.length) {
     const grid = $("gift-grid");
+    grid.classList.add("gift-grid-enhanced");
     cfg.giftCards.forEach(gift => {
       const item = document.createElement("article");
       item.className = "gift-card";
