@@ -1,2 +1,3 @@
 # URLs públicas amigáveis do Convite.me
-/i/:slug /conviteme-admin/convite.html?slug=:slug 200
+# Redireciona explicitamente para a página HTML com o slug na query string.
+/i/:slug /conviteme-admin/convite.html?slug=:slug 302
