@@ -40,7 +40,7 @@
     if (!container) return;
     container.innerHTML = models.map((model, index) => {
       const swatches = modelColors(model).map(color => '<span class="model-swatch" style="background:' + color + '"></span>').join("");
-      return '<article class="model-card"><div class="model-art" style="background:linear-gradient(145deg,' + model.colors[1] + ',' + model.colors[2] + ')"><span>' + escapeHtml(model.icon) + '</span><b>' + escapeHtml(model.name) + '</b><small>' + escapeHtml(model.category) + '</small></div><div class="model-info"><span class="tag">MODELO ' + String(index + 1).padStart(2, "0") + '</span><h3>' + escapeHtml(model.name) + '</h3><p>' + escapeHtml(model.description) + '</p><div class="model-swatches" aria-label="Cores do modelo">' + swatches + '</div></div></article>';
+      return '<article class="model-card"><div class="model-art" style="background:linear-gradient(145deg,' + model.colors[1] + ',' + model.colors[2] + ')"><span>' + escapeHtml(model.visual?.date || model.icon) + ' ' + escapeHtml(model.visual?.time || '') + ' ' + escapeHtml(model.visual?.location || '') + '</span><b' + escapeHtml(model.name) + '</b><small>' + escapeHtml(model.category) + '</small></div><div class="model-info"><span class="tag">MODELO ' + String(index + 1).padStart(2, "0") + '</span><h3>' + escapeHtml(model.name) + '</h3><p>' + escapeHtml(model.description) + '</p><div class="model-swatches" aria-label="Cores do modelo">' + swatches + '</div></div></article>';
     }).join("");
     if (!models.length) container.textContent = "Nenhum modelo cadastrado.";
   }
