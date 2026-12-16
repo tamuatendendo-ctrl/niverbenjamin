@@ -37,3 +37,6 @@
 .garden-demo .seal{background:#f4d98b}
 .garden-demo .intro .primary-button{background:#d889a8;box-shadow:0 5px 0 #392f50}
 @media(max-width:680px){.garden-demo .hero-art.garden-art{min-height:240px}}
+
+/* Garante a composição flexível do cenário ilustrado quando não há foto configurada. */
+.garden-demo .hero-art.no-image .image-placeholder{display:flex;position:absolute;inset:0;place-items:initial;padding:0;text-align:center;border:0;background:transparent}
