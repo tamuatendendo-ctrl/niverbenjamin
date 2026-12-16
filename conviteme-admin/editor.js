@@ -222,6 +222,13 @@
     const slug = order.public_slug === nameSlug + expectedSuffix
       ? order.public_slug
       : nameSlug + expectedSuffix;
+    if (order.public_slug && order.public_slug !== slug) {
+      const { error: aliasError } = await client.from("invitation_slug_aliases").upsert({
+        slug: order.public_slug,
+        order_id: order.id
+      }, { onConflict: "slug" });
+      if (aliasError) throw aliasError;
+    }
     const publicUrl = location.origin + "/i/" + encodeURIComponent(slug);
     const legacySlug = order.public_slug && order.public_slug !== slug
       ? (order.legacy_slug || order.public_slug)
