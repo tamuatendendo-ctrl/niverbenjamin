@@ -31,7 +31,7 @@ button,a{font:inherit}.ambient{position:fixed;inset:0;pointer-events:none;z-inde
 .feature-icon{font-size:34px;line-height:1.2}
 .checklist-item strong,.gift-card strong{font-size:13px;font-weight:800}
 .checklist-item small,.gift-card small{color:var(--text);font-size:11px;line-height:1.5}
-.gift-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.gift-grid.gift-grid-enhanced{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
 .custom-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .custom-info-card{margin:22px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .custom-info-card h2{font-size:clamp(25px,4vw,36px)}
