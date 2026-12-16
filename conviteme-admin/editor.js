@@ -77,7 +77,8 @@
       visual: enhancedEnabled() ? { icons: {
         date: val("iconDate") || "📅",
         time: val("iconTime") || "⏰",
-        location: val("iconLocation") || "📍"
+        location: val("iconLocation") || "📍",
+        checklist: models.find(model => model.name === val("model"))?.visual?.checklist || "📌"
       } } : (eventConfig.visual || {}),
       eventType: val("eventType") || "Evento",
       theme: {
@@ -123,10 +124,20 @@
         gallery: gallery.length > 0,
         video: !!eventConfig.event?.video,
         music: !!eventConfig.event?.music,
-        gifts: gifts.length > 0
+        gifts: enhancedEnabled() ? parseStructuredLines(val("giftCardsText")).length > 0 : gifts.length > 0,
+        checklist: enhancedEnabled() && parseStructuredLines(val("checklistText")).length > 0,
+        giftCards: enhancedEnabled() && parseStructuredLines(val("giftCardsText")).length > 0,
+        customSections: enhancedEnabled() && parseStructuredLines(val("customSectionsText"), 4).length > 0
       },
       gallery,
-      gifts,
+      gifts: enhancedEnabled() ? [] : gifts,
+      checklist: enhancedEnabled() ? {
+        title: val("checklistTitle") || "Não esqueça!",
+        intro: val("checklistIntro"),
+        items: parseStructuredLines(val("checklistText"))
+      } : (eventConfig.checklist || {}),
+      giftCards: enhancedEnabled() ? parseStructuredLines(val("giftCardsText")) : (eventConfig.giftCards || []),
+      customSections: enhancedEnabled() ? parseStructuredLines(val("customSectionsText"), 4) : (eventConfig.customSections || []),
       rsvp: {
         enabled: checked("rsvpEnabled"),
         phone: val("phone"),
