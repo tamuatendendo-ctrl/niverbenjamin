@@ -41,11 +41,24 @@
     ? new Date(date + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })
     : "";
 
-  const themePresets = {
-    "Jardim Encantado": ["#18243d", "#f6f1e9", "#fffdf9", "#18243d", "#18243d", "#e2e6ed", "#f2d8a7", "#263247", "#d98779", "#d98779", "#f2d8a7", "#18243d"],
-    "Clássico Elegante": ["#202b38", "#f4f0e8", "#fffdf9", "#263746", "#263746", "#e5e0d7", "#e8d9c2", "#39424e", "#b08b59", "#b08b59", "#e8d9c2", "#202b38"],
-    "Céu de Balões": ["#24415b", "#f5f8fb", "#ffffff", "#315b78", "#315b78", "#e8eef5", "#f5d58a", "#34495e", "#e89a8b", "#e89a8b", "#f5d58a", "#24415b"]
-  };
+  const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
+  const themePresets = Object.fromEntries(models.map(model => [model.name, model.colors]));
+  const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"];
+  function ensureModelOption(name) {
+    const select = form.elements.model;
+    if (name && !Array.from(select.options).some(option => option.value === name)) {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name + " (modelo anterior)";
+      select.appendChild(option);
+    }
+  }
+  models.forEach(model => {
+    const option = document.createElement("option");
+    option.value = model.name;
+    option.textContent = model.name;
+    form.elements.model.appendChild(option);
+  });
 
   function makeConfig() {
     const date = val("date");
@@ -178,7 +191,10 @@
     const m = c.map || {};
     const sections = c.sections || {};
 
-    set("model", order.model_name || "Jardim Encantado");
+    const selectedModel = order.model_name || "Jardim Encantado";
+    ensureModelOption(selectedModel);
+    set("model", selectedModel);
+    const preset = themePresets[selectedModel] || themePresets["Jardim Encantado"] || [];
     set("eventType", c.eventType || "Aniversário infantil");
     set("name", e.name || order.event_name);
     set("highlight", e.highlight || "Vamos comemorar!");
@@ -187,18 +203,18 @@
     set("time", e.date?.slice(11, 16) || "15:00");
     set("venue", e.venue || "");
     set("address", e.address || "");
-    set("introBackground", t.introBackground || "#18243d");
-    set("headingColor", t.heading || t.primary || "#18243d");
-    set("contentTitleColor", t.primary || "#18243d");
-    set("introTextColor", t.introText || "#e2e6ed");
-    set("eyebrowColor", t.eyebrow || t.highlight || "#f2d8a7");
-    set("accent", t.accent || "#d98779");
-    set("highlightColor", t.highlight || "#f2d8a7");
-    set("background", t.background || "#f6f1e9");
-    set("surface", t.surface || "#fffdf9");
-    set("textColor", t.text || "#263247");
-    set("envelopeColor", t.envelope || t.accent || "#d98779");
-    set("closingBackground", t.closingBackground || t.primary || "#18243d");
+    set("introBackground", t.introBackground || preset[0] || "#18243d");
+    set("headingColor", t.heading || t.primary || preset[3] || "#18243d");
+    set("contentTitleColor", t.primary || preset[4] || "#18243d");
+    set("introTextColor", t.introText || preset[5] || "#e2e6ed");
+    set("eyebrowColor", t.eyebrow || t.highlight || preset[6] || "#f2d8a7");
+    set("accent", t.accent || preset[8] || "#d98779");
+    set("highlightColor", t.highlight || preset[10] || "#f2d8a7");
+    set("background", t.background || preset[1] || "#f6f1e9");
+    set("surface", t.surface || preset[2] || "#fffdf9");
+    set("textColor", t.text || preset[7] || "#263247");
+    set("envelopeColor", t.envelope || t.accent || preset[9] || "#d98779");
+    set("closingBackground", t.closingBackground || t.primary || preset[11] || "#18243d");
     set("introMessage", intro.message || "Preparamos um momento especial para celebrar. Será uma alegria ter você com a gente.");
     set("footer", c.footer || "Sua presença é o presente mais especial!");
     set("giftsText", (c.gifts || []).join("\n"));
@@ -461,7 +477,7 @@
   form.elements.model.addEventListener("change", () => {
     const preset = themePresets[val("model")];
     if (preset) {
-      ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
+      themeFields.forEach((name, index) => set(name, preset[index]));
       preview();
     }
   });
