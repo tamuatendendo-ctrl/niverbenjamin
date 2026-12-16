@@ -5,13 +5,14 @@
 <meta name="theme-color" content="#18243d"><title>Painel | Convite.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script>
+<link rel="stylesheet" href="admin.css"><script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js" defer></script>
 </head>
 <body>
+<section class="login-screen" id="login-screen"><form id="login-form" class="login-card"><div class="login-brand">✦ Convite.me</div><p class="eyebrow">ACESSO RESTRITO</p><h1>Painel administrativo</h1><p class="login-copy">Entre com seu usuário administrativo para gerenciar os pedidos.</p><label>E-mail<input name="email" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>Senha<input name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><p class="login-error" id="login-error" role="alert"></p><button class="button primary login-submit" type="submit">Entrar no painel</button><small>Área privada da Convite.me</small></form></section>
 <aside class="sidebar">
  <a class="brand" href="#"><span class="brand-mark">✦</span><span>Convite.me<small>PAINEL ADMINISTRATIVO</small></span></a>
  <nav><a class="active" href="#dashboard">▦ <span>Visão geral</span></a><a href="#orders">▤ <span>Pedidos</span></a><a href="#models">✿ <span>Modelos</span></a></nav>
- <div class="sidebar-bottom"><span class="avatar">CM</span><span>Administrador<small>Área de demonstração</small></span></div>
+ <div class="sidebar-bottom"><span class="avatar">CM</span><span id="admin-email">Administrador<small>Conta autenticada</small></span><button class="logout" id="logout" type="button">Sair</button></div>
 </aside>
 <main class="main" id="dashboard">
  <header class="topbar"><div><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>Visão geral</h1><p class="sub">Acompanhe seus pedidos e personalize experiências.</p></div><button class="button primary" id="new-order">＋ Novo pedido</button></header>
