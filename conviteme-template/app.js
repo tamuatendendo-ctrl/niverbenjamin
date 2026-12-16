@@ -1,0 +1,133 @@
+(() => {
+  const cfg = window.EVENT_CONFIG;
+  if (!cfg) { console.error("Convite.me: config.js não foi carregado."); return; }
+  const $ = (id) => document.getElementById(id);
+  const setText = (id, value) => { if ($(id) && value != null) $(id).textContent = value; };
+  const setVisible = (id, visible) => { if ($(id)) $(id).classList.toggle("hidden", !visible); };
+
+  const theme = cfg.theme || {};
+  const root = document.documentElement;
+  [["--primary",theme.primary],["--accent",theme.accent],["--highlight",theme.highlight],["--background",theme.background],["--text",theme.text]]
+    .forEach(([key,value]) => { if (value) root.style.setProperty(key,value); });
+  if (theme.fontHeading) root.style.setProperty("--heading", '"' + theme.fontHeading + '", Georgia, serif');
+  if (theme.fontBody) root.style.setProperty("--body", '"' + theme.fontBody + '", Arial, sans-serif');
+
+  const intro = cfg.intro || {}, event = cfg.event || {}, sections = cfg.sections || {};
+  setText("intro-eyebrow", intro.eyebrow);
+  setText("intro-title", intro.title);
+  setText("intro-message", intro.message);
+  setText("open-invite", intro.button || "ABRIR CONVITE");
+  setText("envelope-label", intro.envelopeLabel);
+  setText("event-type", (cfg.eventType || "EVENTO").toUpperCase());
+  setText("event-name", event.name || event.title || "Um momento especial");
+  setText("event-highlight", event.highlight);
+  setText("event-description", event.description);
+  setText("date-label", event.dateLabel);
+  setText("time-label", event.timeLabel);
+  setText("venue", event.venue);
+  setText("address", event.address);
+
+  const heroArt = $("hero-art"), heroImage = $("hero-image");
+  if (event.heroImage) {
+    heroImage.src = event.heroImage;
+    heroImage.addEventListener("error", () => heroArt.classList.add("no-image"), {once:true});
+  } else heroArt.classList.add("no-image");
+
+  if (event.backgroundVideo) {
+    const bg = $("background-video");
+    bg.src = event.backgroundVideo;
+    $("video-background").classList.add("active");
+  }
+
+  setVisible("countdown-section", !!sections.countdown && !!event.date);
+  let countdownTimer;
+  const target = event.date ? new Date(event.date).getTime() : NaN;
+  function updateCountdown() {
+    if (!Number.isFinite(target)) return;
+    const remaining = target - Date.now();
+    if (remaining <= 0) {
+      ["days","hours","minutes","seconds"].forEach(id => setText(id,"00"));
+      $("countdown-finished").classList.remove("hidden");
+      return;
+    }
+    const values = [
+      Math.floor(remaining/86400000),
+      Math.floor((remaining%86400000)/3600000),
+      Math.floor((remaining%3600000)/60000),
+      Math.floor((remaining%60000)/1000)
+    ];
+    ["days","hours","minutes","seconds"].forEach((id,i) => setText(id,String(values[i]).padStart(2,"0")));
+  }
+  if (sections.countdown && Number.isFinite(target)) {
+    updateCountdown();
+    countdownTimer = window.setInterval(updateCountdown,1000);
+  }
+
+  if (sections.video && event.video) {
+    $("event-video").src = event.video;
+    setVisible("video-section",true);
+  }
+  if (sections.gallery && Array.isArray(cfg.gallery) && cfg.gallery.length) {
+    const grid = $("gallery-grid");
+    cfg.gallery.forEach((src) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "Foto do evento";
+      grid.appendChild(img);
+    });
+    setVisible("gallery-section",true);
+  }
+  if (sections.gifts && Array.isArray(cfg.gifts) && cfg.gifts.length) {
+    const grid = $("gift-grid");
+    cfg.gifts.forEach((gift) => {
+      const item = document.createElement("div");
+      item.className = "gift-item";
+      item.textContent = gift;
+      grid.appendChild(item);
+    });
+    setVisible("gifts-section",true);
+  }
+
+  const rsvp = cfg.rsvp || {};
+  if (rsvp.enabled && rsvp.phone) {
+    const phone = String(rsvp.phone).replace(/[^0-9]/g,"");
+    const link = "https://wa.me/" + phone + "?text=" + encodeURIComponent(rsvp.message || "Olá! Confirmo minha presença.");
+    $("rsvp-button").href = link;
+    setVisible("rsvp-button",true);
+  }
+  if (cfg.map && cfg.map.enabled && cfg.map.url) {
+    $("map-button").href = cfg.map.url;
+    setVisible("map-button",true);
+  }
+
+  if (sections.music && event.music) {
+    const audio = $("event-music"), button = $("music-button");
+    audio.src = event.music;
+    setVisible("music-button",true);
+    button.addEventListener("click", async () => {
+      if (audio.paused) {
+        try { await audio.play(); button.textContent = "Ⅱ PAUSAR MÚSICA"; }
+        catch (error) { button.textContent = "TOQUE PARA TENTAR NOVAMENTE"; }
+      } else {
+        audio.pause();
+        button.textContent = "♫ ATIVAR MÚSICA";
+      }
+    });
+  }
+
+  $("open-invite").addEventListener("click", () => {
+    const button = $("open-invite");
+    if (button.disabled) return;
+    button.disabled = true;
+    $("envelope-scene").classList.add("opening");
+    window.setTimeout(() => {
+      $("intro").classList.add("dismissed");
+      $("page").removeAttribute("inert");
+    }, 1350);
+    window.setTimeout(() => $("intro").remove(), 2050);
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (countdownTimer) window.clearInterval(countdownTimer);
+  });
+})();
