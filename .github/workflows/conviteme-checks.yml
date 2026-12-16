@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - conviteme-template-v1
+      - conviteme-enhancements-v2
   pull_request:
     branches:
       - main
