@@ -32,6 +32,9 @@ test("recursos avançados são habilitados somente em pedidos v2", async () => {
 test("convites antigos continuam com caminho legado e conteúdo seguro", async () => {
   const app = await read("../conviteme-template/app.js");
   const editor = await read("../conviteme-admin/editor.js");
+  const styles = await read("../conviteme-template/styles.css");
+  assert.doesNotMatch(styles, /\.gift-grid\s*\{\s*display:\s*grid/);
+  assert.match(app, /gift-grid-enhanced/);
   assert.match(app, /sections\.gifts\s*&&\s*Array\.isArray\(cfg\.gifts\)/);
   assert.match(app, /textContent\s*=\s*entry\.title/);
   assert.match(app, /textContent\s*=\s*section\.detail/);
