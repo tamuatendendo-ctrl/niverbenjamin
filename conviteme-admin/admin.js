@@ -1,40 +1,197 @@
 (() => {
- const KEY="conviteme_admin_orders_v1";
- const $=id=>document.getElementById(id);
- const demo=[{id:"DEMO-001",client:"Mariana Costa",event:"Helena faz 6 anos",model:"Jardim Encantado",date:"2027-04-18",status:"Em produção",notes:"Exemplo ilustrativo — pode ser removido."}];
- let orders;
- try{orders=JSON.parse(localStorage.getItem(KEY)||"null");if(!Array.isArray(orders))orders=demo}catch{orders=demo}
- const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
- const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const dateFmt=s=>s?new Date(s+"T12:00:00").toLocaleDateString("pt-BR"):"—";
- const statusClass=s=>s==="Publicado"?"live":s==="Em produção"?"progress":s==="Aguardando aprovação"?"review":"";
- function render(){
-  $("stat-total").textContent=orders.length;
-  $("stat-progress").textContent=orders.filter(x=>x.status==="Em produção").length;
-  $("stat-review").textContent=orders.filter(x=>x.status==="Aguardando aprovação").length;
-  $("stat-live").textContent=orders.filter(x=>x.status==="Publicado").length;
-  const q=$("search").value.toLowerCase(),filter=$("status-filter").value;
-  const list=orders.filter(x=>(!filter||x.status===filter)&&[x.client,x.event,x.id].join(" ").toLowerCase().includes(q));
-  $("empty").hidden=list.length>0;
-  $("orders-body").innerHTML=list.map(x=>`<tr><td><strong>${escapeHtml(x.client)}</strong><small>${escapeHtml(x.event)} · ${escapeHtml(x.id)}</small></td><td>${escapeHtml(x.model)}</td><td>${dateFmt(x.date)}</td><td><span class="status ${statusClass(x.status)}">${escapeHtml(x.status)}</span></td><td><button class="action-link" data-id="${escapeHtml(x.id)}">Gerenciar →</button></td></tr>`).join("");
- }
- const orderDialog=$("order-dialog"),detailDialog=$("detail-dialog");
- $("new-order").addEventListener("click",()=>orderDialog.showModal());
- ["close-dialog","cancel-dialog"].forEach(id=>$(id).addEventListener("click",()=>orderDialog.close()));
- $("close-detail").addEventListener("click",()=>detailDialog.close());
- $("order-form").addEventListener("submit",e=>{
-  e.preventDefault();const d=new FormData(e.currentTarget);
-  orders.unshift({id:"CM-"+Date.now().toString().slice(-7),client:d.get("client").trim(),event:d.get("event").trim(),model:d.get("model"),date:d.get("date"),notes:d.get("notes").trim(),status:"Novo"});
-  save();render();e.currentTarget.reset();orderDialog.close();
- });
- $("orders-body").addEventListener("click",e=>{
-  const btn=e.target.closest("[data-id]");if(!btn)return;
-  const item=orders.find(x=>x.id===btn.dataset.id);if(!item)return;
-  $("detail-title").textContent=item.event;
-  $("detail-content").innerHTML=`<div class="detail-row"><b>CLIENTE</b>${escapeHtml(item.client)}</div><div class="detail-row"><b>MODELO</b>${escapeHtml(item.model)}</div><div class="detail-row"><b>DATA DO EVENTO</b>${dateFmt(item.date)}</div><div class="detail-row"><b>OBSERVAÇÕES</b>${escapeHtml(item.notes||"Nenhuma observação.")}</div><div class="detail-row"><b>STATUS DA PRODUÇÃO</b><select id="change-status"><option>Novo</option><option>Em produção</option><option>Aguardando aprovação</option><option>Publicado</option></select></div><div class="detail-row"><b>PRÓXIMA ETAPA</b>Após definir o conteúdo, conectaremos este pedido à personalização e publicação do convite.</div>`;
-  const sel=$("change-status");sel.value=item.status;sel.addEventListener("change",()=>{item.status=sel.value.trim();save();render();detailDialog.close()});detailDialog.showModal();
- });
- $("search").addEventListener("input",render);$("status-filter").addEventListener("change",render);
- if(!localStorage.getItem(KEY))save();
- render();
+  const $ = (id) => document.getElementById(id);
+  const cfg = window.CONVITEME_SUPABASE || {};
+  const configured = typeof cfg.url === "string" && /^https:\/\//.test(cfg.url) &&
+    typeof cfg.anonKey === "string" && cfg.anonKey.length > 20 &&
+    !cfg.url.includes("SEU-PROJETO") && !cfg.anonKey.includes("SUA_CHAVE");
+  let client = null;
+  let orders = [];
+  let currentUser = null;
+
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  const dateFmt = (value) => value ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+  const statusClass = (status) => status === "Publicado" ? "live" :
+    status === "Em produção" ? "progress" :
+    status === "Aguardando aprovação" ? "review" : "";
+  const showError = (message) => { $("login-error").textContent = message || ""; };
+
+  function setAuthenticated(user) {
+    currentUser = user;
+    document.body.classList.toggle("authenticated", Boolean(user));
+    $("login-screen").hidden = Boolean(user);
+    $("admin-email").innerHTML = escapeHtml(user?.email || "Administrador") + "<small>Conta autenticada</small>";
+  }
+
+  async function checkAdmin(user) {
+    const { data, error } = await client.from("admin_profiles")
+      .select("role").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    if (!data || !["admin", "operator"].includes(data.role)) {
+      await client.auth.signOut();
+      throw new Error("Esta conta não possui permissão para acessar o painel. Solicite ao administrador a liberação do seu perfil.");
+    }
+  }
+
+  async function loadOrders() {
+    const { data, error } = await client.from("orders").select("*").order("created_at", { ascending: false });
+    if (error) throw error;
+    orders = data || [];
+    render();
+  }
+
+  function render() {
+    $("stat-total").textContent = orders.length;
+    $("stat-progress").textContent = orders.filter(x => x.status === "Em produção").length;
+    $("stat-review").textContent = orders.filter(x => x.status === "Aguardando aprovação").length;
+    $("stat-live").textContent = orders.filter(x => x.status === "Publicado").length;
+    const query = $("search").value.toLowerCase();
+    const filter = $("status-filter").value;
+    const list = orders.filter((item) =>
+      (!filter || item.status === filter) &&
+      [item.client_name, item.event_name, item.id].join(" ").toLowerCase().includes(query));
+    $("empty").hidden = list.length > 0;
+    $("orders-body").innerHTML = list.map((item) => `
+      <tr>
+        <td><strong>${escapeHtml(item.client_name)}</strong><small>${escapeHtml(item.event_name)} · ${escapeHtml(item.id.slice(0, 8))}</small></td>
+        <td>${escapeHtml(item.model_name)}</td>
+        <td>${dateFmt(item.event_date)}</td>
+        <td><span class="status ${statusClass(item.status)}">${escapeHtml(item.status)}</span></td>
+        <td><button class="action-link" data-id="${escapeHtml(item.id)}">Gerenciar →</button></td>
+      </tr>`).join("");
+  }
+
+  async function startSession() {
+    if (!configured || !window.supabase?.createClient) {
+      showError("Integração ainda não configurada. Preencha a URL e a chave pública em supabase-config.js.");
+      return;
+    }
+    client = window.supabase.createClient(cfg.url, cfg.anonKey);
+    const { data: { session }, error } = await client.auth.getSession();
+    if (error) { showError("Não foi possível verificar a sessão. Tente novamente."); return; }
+    if (session?.user) await enterPanel(session.user);
+    client.auth.onAuthStateChange((_event, sessionNow) => {
+      if (!sessionNow) {
+        orders = [];
+        render();
+        setAuthenticated(null);
+      }
+    });
+  }
+
+  async function enterPanel(user) {
+    try {
+      await checkAdmin(user);
+      setAuthenticated(user);
+      showError("");
+      await loadOrders();
+    } catch (error) {
+      setAuthenticated(null);
+      showError(error.message || "Não foi possível validar o perfil administrativo.");
+    }
+  }
+
+  $("login-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!configured) {
+      showError("Configure primeiro a URL e a chave pública do Supabase em supabase-config.js.");
+      return;
+    }
+    const form = new FormData(event.currentTarget);
+    const submit = event.currentTarget.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    submit.textContent = "Entrando…";
+    showError("");
+    try {
+      const { data, error } = await client.auth.signInWithPassword({
+        email: String(form.get("email")).trim(),
+        password: String(form.get("password"))
+      });
+      if (error) throw error;
+      await enterPanel(data.user);
+    } catch (error) {
+      showError(error.message || "Falha no login. Confira suas credenciais.");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Entrar no painel";
+    }
+  });
+
+  $("logout").addEventListener("click", async () => {
+    if (client) await client.auth.signOut();
+  });
+
+  $("new-order").addEventListener("click", () => $("order-dialog").showModal());
+  ["close-dialog", "cancel-dialog"].forEach((id) =>
+    $(id).addEventListener("click", () => $("order-dialog").close()));
+  $("close-detail").addEventListener("click", () => $("detail-dialog").close());
+
+  $("order-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser) return;
+    const form = new FormData(event.currentTarget);
+    const submit = event.currentTarget.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    submit.textContent = "Salvando…";
+    try {
+      const payload = {
+        client_name: String(form.get("client")).trim(),
+        event_name: String(form.get("event")).trim(),
+        model_name: String(form.get("model")),
+        event_date: String(form.get("date")),
+        notes: String(form.get("notes") || "").trim(),
+        status: "Novo",
+        created_by: currentUser.id
+      };
+      const { error } = await client.from("orders").insert(payload);
+      if (error) throw error;
+      await loadOrders();
+      event.currentTarget.reset();
+      $("order-dialog").close();
+    } catch (error) {
+      window.alert("Não foi possível salvar o pedido: " + (error.message || "erro inesperado"));
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Salvar pedido";
+    }
+  });
+
+  $("orders-body").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-id]");
+    if (!button) return;
+    const item = orders.find((entry) => entry.id === button.dataset.id);
+    if (!item) return;
+    $("detail-title").textContent = item.event_name;
+    $("detail-content").innerHTML = `
+      <div class="detail-row"><b>CLIENTE</b>${escapeHtml(item.client_name)}</div>
+      <div class="detail-row"><b>MODELO</b>${escapeHtml(item.model_name)}</div>
+      <div class="detail-row"><b>DATA DO EVENTO</b>${dateFmt(item.event_date)}</div>
+      <div class="detail-row"><b>OBSERVAÇÕES</b>${escapeHtml(item.notes || "Nenhuma observação.")}</div>
+      <div class="detail-row"><b>STATUS DA PRODUÇÃO</b>
+        <select id="change-status">
+          <option>Novo</option><option>Em produção</option>
+          <option>Aguardando aprovação</option><option>Publicado</option>
+        </select>
+      </div>
+      <div class="detail-row"><b>LINK PUBLICADO</b>${item.published_url ? '<a href="' + escapeHtml(item.published_url) + '" target="_blank" rel="noopener">Abrir convite ↗</a>' : "Ainda não publicado."}</div>`;
+    const select = $("change-status");
+    select.value = item.status;
+    select.addEventListener("change", async () => {
+      select.disabled = true;
+      const { error } = await client.from("orders").update({ status: select.value }).eq("id", item.id);
+      if (error) {
+        window.alert("Não foi possível atualizar o status: " + error.message);
+        select.value = item.status;
+        select.disabled = false;
+        return;
+      }
+      await loadOrders();
+      $("detail-dialog").close();
+    });
+    $("detail-dialog").showModal();
+  });
+
+  $("search").addEventListener("input", render);
+  $("status-filter").addEventListener("change", render);
+  startSession();
 })();
