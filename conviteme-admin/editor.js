@@ -70,6 +70,18 @@
       hydrate();error("Personalização salva no pedido.");
     }finally{saveButtons.forEach((b,i)=>{b.disabled=false;b.textContent=i?"Salvar personalização":"Salvar alterações";});}
   }
+
+  async function publish(){
+    if(!client||!order)throw new Error("Conexão ou pedido indisponível.");
+    await save();
+    const slug=order.public_slug || ((val("name").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,42)||"convite")+"-"+order.id.slice(0,8));
+    const publicUrl=location.origin+"/convite.html?slug="+encodeURIComponent(slug);
+    const {error:pubError}=await client.from("orders").update({public_slug:slug,published_url:publicUrl,status:"Publicado"}).eq("id",order.id);
+    if(pubError)throw pubError;
+    order.public_slug=slug;order.published_url=publicUrl;order.status="Publicado";
+    error("Convite publicado. Link: "+publicUrl);
+    window.open(publicUrl,"_blank","noopener");
+  }
   async function init(){
     if(!id){error("Pedido não informado.");return;}
     if(!client){error("Supabase ainda não configurado. É necessário conectar o projeto e aplicar as migrações 001 e 002.");return;}
@@ -83,7 +95,7 @@
   }
   form.addEventListener("input",preview);form.addEventListener("change",preview);
   form.addEventListener("submit",async e=>{e.preventDefault();try{await save()}catch(err){error("Falha ao salvar: "+(err.message||err))}});
-  $("save-top").addEventListener("click",async()=>{try{await save()}catch(err){error("Falha ao salvar: "+(err.message||err))}});
+  $("save-top").addEventListener("click",async()=>{try{await save()}catch(err){error("Falha ao salvar: "+(err.message||err))}});\n  $("publish-top").addEventListener("click",async()=>{try{await publish()}catch(err){error("Falha ao publicar: "+(err.message||err))}});
   $("back-button").addEventListener("click",()=>location.href="index.html");
   init().catch(e=>error(e.message||"Erro ao iniciar editor."));
 })();
