@@ -215,14 +215,20 @@
   async function publish() {
     if (!client || !order) throw new Error("Conexão ou pedido indisponível.");
     await save();
-    const slug = order.public_slug || (
-      (val("name").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 42) || "convite")
-      + "-" + order.id
-    );
-    const publicUrl = location.origin + "/conviteme-admin/convite.html?slug=" + encodeURIComponent(slug);
+    const idSuffix = order.id.replace(/-/g, "").slice(0, 8);
+    const nameSlug = (val("name").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 42) || "convite");
+    const expectedSuffix = "-" + idSuffix;
+    const slug = order.public_slug && order.public_slug.endsWith(expectedSuffix)
+      ? order.public_slug
+      : nameSlug + expectedSuffix;
+    const publicUrl = location.origin + "/i/" + encodeURIComponent(slug);
+    const legacySlug = order.public_slug && order.public_slug !== slug
+      ? (order.legacy_slug || order.public_slug)
+      : (order.legacy_slug || null);
     const { error } = await client.from("orders").update({
       public_slug: slug,
+      legacy_slug: legacySlug,
       published_url: publicUrl,
       status: "Publicado"
     }).eq("id", order.id);
