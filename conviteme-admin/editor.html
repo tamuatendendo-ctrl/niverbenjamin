@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#18243d"><title>Personalizar convite | Convite.me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261216-media-controls"><link rel="stylesheet" href="editor.css?v=20261216-media-controls">
-<script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="models.js?v=20261216-catalog" defer></script><script src="editor.js?v=20261216-model-catalog" defer></script>
+<link rel="stylesheet" href="admin.css?v=20261216-enhancements-v2"><link rel="stylesheet" href="editor.css?v=20261216-enhancements-v2">
+<script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="models.js?v=20261216-catalog" defer></script><script src="editor.js?v=20261216-enhancements-v2" defer></script>
 </head>
 <body class="editor-body">
 <header class="editor-top"><a href="index.html">← Voltar ao painel</a><div><b>Convite.me</b><span>EDITOR DE CONVITES</span></div><div class="editor-top-actions"><button id="save-top" class="button secondary" type="button">Salvar alterações</button><button id="publish-top" class="button primary" type="button">Publicar convite</button></div></header>
@@ -71,7 +71,7 @@
 <label>WhatsApp com código do país<input name="phone" placeholder="5521999999999"></label>
 <label class="toggle"><input name="mapEnabled" type="checkbox"> Habilitar botão de localização</label>
 <label>Link do Google Maps<input name="mapUrl" type="url" placeholder="https://maps.google.com/..."></label>
-<label>Sugestões de presentes (uma por linha)<textarea name="giftsText" rows="3" placeholder="Livro infantil, brinquedo educativo, contribuição para a viagem"></textarea></label>
+<label id="legacy-gifts-field">Sugestões de presentes (uma por linha)<textarea name="giftsText" rows="3" placeholder="Livro infantil, brinquedo educativo, contribuição para a viagem"></textarea></label>
 <label>Mensagem final<textarea name="footer" rows="2"></textarea></label>
 </section>
 <div class="editor-actions"><button class="button secondary" type="button" id="back-button">Voltar</button><button class="button primary" type="submit">Salvar personalização</button></div>
