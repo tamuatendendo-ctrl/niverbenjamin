@@ -1,37 +1,39 @@
 # Painel administrativo Convite.me
 
-Painel administrativo em HTML/CSS/JavaScript, conectado ao Supabase Auth e PostgreSQL.
+Painel administrativo em HTML/CSS/JavaScript, integrado ao Supabase Auth e PostgreSQL.
 
-## Funcionalidades implementadas no frontend
-- Login por e-mail e senha.
-- Verificação de perfil autorizado antes de mostrar o painel.
-- Consulta de pedidos no banco central.
-- Cadastro de pedidos.
-- Busca e filtro por status.
-- Alteração de status e consulta do link publicado.
-- Layout adaptável para desktop e celular.
+## Funcionalidades
+- Login por e-mail e senha e validação do perfil administrativo.
+- Cadastro, consulta, busca e filtro de pedidos.
+- Edição de status de produção.
+- Editor individual de convite conectado ao pedido.
+- Três temas iniciais: Jardim Encantado, Clássico Elegante e Céu de Balões.
+- Personalização de textos, data, horário, local e paleta de cores.
+- Upload de imagem principal, vídeo e música para o Supabase Storage.
+- Pré-visualização no layout do template.
+- Publicação com slug exclusivo e URL pública.
+- Página pública que só consulta convites cujo status seja Publicado.
 
 ## Configuração
-Siga o passo a passo em [SETUP_SUPABASE.md](SETUP_SUPABASE.md). É necessário:
-1. Criar um projeto Supabase.
-2. Executar `supabase/migrations/001_conviteme_admin.sql`.
-3. Criar o primeiro usuário em Supabase Authentication.
-4. Promover o usuário em `public.admin_profiles` pelo SQL indicado no guia.
-5. Desativar cadastro público.
-6. Preencher URL e chave pública em `supabase-config.js`.
+Siga [SETUP_SUPABASE.md](SETUP_SUPABASE.md). Execute as migrações nesta ordem:
+1. `supabase/migrations/001_conviteme_admin.sql`
+2. `supabase/migrations/002_order_customization_storage.sql`
+
+Crie o primeiro administrador no Supabase Auth, promova-o em `admin_profiles` pelo SQL do guia, desative cadastro público e configure URL e chave publishable/anon em `supabase-config.js`.
+
+## Estrutura
+- `index.html`: painel.
+- `editor.html`: personalização de um pedido.
+- `preview.html`: pré-visualização do template.
+- `convite.html`: página pública de entrega.
+- `editor.js` / `editor.css`: lógica e interface do editor.
 
 ## Segurança
-- O frontend usa somente a chave publishable/anon.
-- A chave `service_role` nunca deve ser colocada no navegador ou no repositório.
-- RLS habilitado nas tabelas.
-- Apenas usuários autenticados com registro em `admin_profiles` podem consultar ou alterar pedidos.
-- Usuários sem perfil administrativo não entram no painel.
+- Nunca colocar `service_role` no frontend.
+- RLS protege pedidos e perfis.
+- Somente usuários staff podem gravar mídias no bucket.
+- A leitura pública dos dados do convite ocorre por RPC e somente para status Publicado.
+- Os arquivos do bucket são públicos para permitir exibição nos convites.
 
-## Limitações atuais
-- A conexão real depende de configurar um projeto Supabase e executar a migração; isso ainda não foi feito nesta branch.
-- Não inclui upload de fotos/vídeos/músicas.
-- Ainda não gera nem publica automaticamente um site por pedido.
-- O fluxo de recuperação de senha e gestão de operadores ainda precisa ser adicionado.
-- O domínio e as URLs de autenticação precisam ser configurados antes de produção.
-
-Não cadastrar dados reais até concluir a configuração do Supabase, testar as políticas RLS e publicar em ambiente privado HTTPS.
+## Estado
+O código e as migrações estão preparados na branch de desenvolvimento. A integração ainda depende de criar/configurar o projeto Supabase, executar as migrações e testar login, permissões, upload e publicação em ambiente real. Não cadastrar dados reais antes desses testes.
