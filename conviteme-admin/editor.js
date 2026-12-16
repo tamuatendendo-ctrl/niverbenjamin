@@ -160,6 +160,15 @@
     $("invite-preview").src = "preview.html#" + encodeURIComponent(JSON.stringify(makeConfig()));
   }
 
+  function renderMediaControls() {
+    const event = eventConfig.event || {};
+    const videoExists = !!event.video;
+    const musicExists = !!event.music;
+    $("video-current").textContent = videoExists ? "Vídeo já enviado." : "Nenhum vídeo enviado.";
+    $("music-current").textContent = musicExists ? "Música já enviada." : "Nenhuma música enviada.";
+    $("remove-video").hidden = !videoExists && !form.elements.videoFile.files.length;
+    $("remove-music").hidden = !musicExists && !form.elements.musicFile.files.length;
+  }
   function hydrate() {
     const c = eventConfig || {};
     const e = c.event || {};
@@ -200,8 +209,7 @@
     set("mapUrl", m.url || "");
 
     $("hero-current").textContent = e.heroImage ? "Imagem principal já enviada." : "Nenhuma imagem enviada.";
-    $("video-current").textContent = e.video ? "Vídeo já enviado." : "Nenhum vídeo enviado.";
-    $("music-current").textContent = e.music ? "Música já enviada." : "Nenhuma música enviada.";
+    renderMediaControls();
     galleryItems = Array.from(new Set(c.gallery || []));
     galleryPending = [];
     renderGallery();
@@ -375,6 +383,24 @@
     hydrate();
   }
 
+  $("remove-video").addEventListener("click", () => {
+    form.elements.videoFile.value = "";
+    eventConfig.event = { ...(eventConfig.event || {}), video: "" };
+    eventConfig.sections = { ...(eventConfig.sections || {}), video: false };
+    renderMediaControls();
+    preview();
+    showSuccess("Vídeo removido. Clique em Salvar alterações para confirmar.");
+  });
+  $("remove-music").addEventListener("click", () => {
+    form.elements.musicFile.value = "";
+    eventConfig.event = { ...(eventConfig.event || {}), music: "" };
+    eventConfig.sections = { ...(eventConfig.sections || {}), music: false };
+    renderMediaControls();
+    preview();
+    showSuccess("Música removida. Clique em Salvar alterações para confirmar.");
+  });
+  form.elements.videoFile.addEventListener("change", renderMediaControls);
+  form.elements.musicFile.addEventListener("change", renderMediaControls);
   form.elements.galleryFiles.addEventListener("change", () => {
     const selected = Array.from(form.elements.galleryFiles.files || []);
     galleryPending.push(...selected);
