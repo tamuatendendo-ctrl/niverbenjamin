@@ -382,3 +382,6 @@ footer { letter-spacing: .025em; }
 .envelope-scene.opening .envelope-front {
   clip-path: polygon(0 100%, 50% 100%, 100% 100%, 100% 100%, 0 100%);
 }
+
+/* The letter must be allowed to rise above the envelope during the opening animation. */
+.envelope { overflow: visible; }
