@@ -48,6 +48,23 @@
 <label>Música de fundo<input type="file" name="musicFile" accept="audio/mpeg,audio/mp4,audio/ogg"><small id="music-current" class="file-current">Nenhuma música enviada.</small></label><button id="remove-music" class="media-remove" type="button" hidden>Remover música</button>
 <p class="editor-hint">Limite de 50 MB por arquivo. Use somente mídias próprias ou licenciadas.</p>
 </section>
+<section class="editor-section" id="enhanced-content-section">
+<h2>Experiência personalizada</h2>
+<p class="editor-hint">Recursos exclusivos para novos pedidos. Cada linha cria um cartão independente na página do convite.</p>
+<div class="editor-grid">
+<label>Ícone da data<input name="iconDate" maxlength="8" placeholder="📅"></label>
+<label>Ícone do horário<input name="iconTime" maxlength="8" placeholder="⏰"></label>
+</div>
+<label>Ícone do local<input name="iconLocation" maxlength="8" placeholder="📍"></label>
+<label>Título do checklist<input name="checklistTitle" maxlength="70" placeholder="MISSÃO PISCINA!"></label>
+<label>Texto de apoio do checklist<input name="checklistIntro" maxlength="120" placeholder="Não esqueça de trazer:"></label>
+<label>Itens do checklist (um por linha: ícone | item | detalhe)
+<textarea name="checklistText" rows="4" placeholder="🩱 | Roupa de banho | Leve uma troca extra&#10;🏖️ | Toalha | Identifique com o nome&#10;🧴 | Protetor solar |"></textarea></label>
+<label>Cartões de presentes (um por linha: ícone | presente | especificação)
+<textarea name="giftCardsText" rows="4" placeholder="🧸 | Ursinho de pelúcia | Tamanho médio&#10;👕 | Camiseta | Tamanho 6 anos&#10;👟 | Tênis | Número 28"></textarea></label>
+<label>Seções extras (uma por linha: ícone | título | descrição)
+<textarea name="customSectionsText" rows="4" placeholder="🎉 | Programação | Teremos brincadeiras e muita diversão!&#10;💡 | Informações importantes | Chegue com 15 minutos de antecedência."></textarea></label>
+</section>
 <section class="editor-section"><h2>Recursos do convite</h2>
 <label class="toggle"><input name="countdown" type="checkbox" checked> Mostrar contagem regressiva</label>
 <label class="toggle"><input name="rsvpEnabled" type="checkbox"> Habilitar confirmação pelo WhatsApp</label>
