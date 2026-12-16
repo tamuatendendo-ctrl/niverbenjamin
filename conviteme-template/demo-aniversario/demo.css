@@ -1,0 +1,42 @@
+/* Identidade visual exclusiva do Modelo 01 — Jardim Encantado */
+.garden-demo{background:#fbf7f1}
+.garden-demo .ambient{background:radial-gradient(circle at 8% 12%,#f4d98b44,transparent 27%),radial-gradient(circle at 92% 80%,#d889a833,transparent 30%),radial-gradient(circle at 50% 45%,#b9c9a522,transparent 40%)}
+.garden-demo .brand-line{color:#51466f}
+.garden-demo .brand-line span,.garden-demo .detail-icon{color:#d889a8}
+.garden-demo .hero,.garden-demo .detail-card,.garden-demo .section-card{border-color:#e9dfeb;background:#fffdfa;box-shadow:0 14px 38px #51466f0d}
+.garden-demo .hero{border-radius:34px}
+.garden-demo .hero h2,.garden-demo .closing h2,.garden-demo .section-card h2{color:#51466f}
+.garden-demo .hero-highlight{color:#bd7292}
+.garden-demo .eyebrow{color:#bd7292}
+.garden-demo .hero-art.garden-art{min-height:300px;overflow:hidden;border-radius:28px;background:linear-gradient(145deg,#f8e9ed,#f5edcf 55%,#e4eddf);border:1px solid #fff;position:relative}
+.garden-demo .garden-art .image-placeholder{display:flex;position:absolute;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:8px;border:0;border-radius:0;background:transparent;color:#51466f;overflow:hidden}
+.garden-demo .garden-art .image-placeholder strong{z-index:2;margin-top:4px;font:34px "DM Serif Display",Georgia,serif}
+.garden-demo .garden-art .image-placeholder small{z-index:2;font-size:9px;font-weight:800;letter-spacing:.2em;color:#897c94}
+.garden-demo .sun{position:absolute;top:30px;right:42px;color:#e5bd66;font-size:58px}
+.garden-demo .flower{position:absolute;line-height:1;color:#d889a8;text-shadow:0 5px 16px #b8799233}
+.garden-demo .flower-one{left:30px;top:35px;font-size:82px;transform:rotate(-16deg)}
+.garden-demo .flower-two{right:24px;bottom:26px;font-size:100px;color:#9eaf8c;transform:rotate(14deg)}
+.garden-demo .flower-three{left:45px;bottom:28px;font-size:54px;color:#e6bd6c}
+.garden-demo .detail-card{border-radius:18px}
+.garden-demo .detail-card strong{color:#51466f}
+.garden-demo .countdown-grid div{background:#f6eff3;border:1px solid #f0e2e9}
+.garden-demo .countdown-grid strong{color:#bd7292}
+.garden-demo .countdown-grid span{color:#82778a}
+.garden-demo .closing{background:linear-gradient(135deg,#51466f,#716184);border-radius:30px;position:relative;overflow:hidden}
+.garden-demo .closing:before,.garden-demo .closing:after{content:"✿";position:absolute;color:#ffffff18;font-size:130px;pointer-events:none}
+.garden-demo .closing:before{left:-18px;top:-40px}.garden-demo .closing:after{right:-15px;bottom:-65px}
+.garden-demo .closing .eyebrow{color:#f4d98b}
+.garden-demo .closing h2{color:#fff}
+.garden-demo .primary-button{background:#d889a8;color:#fff}
+.garden-demo .secondary-button{color:#51466f}
+.garden-demo .intro{background:radial-gradient(circle at 50% 15%,#776987,#51466f 66%)}
+.garden-demo .intro .eyebrow{color:#f4d98b}
+.garden-demo .envelope{background:#d889a8}
+.garden-demo .envelope-front{background:linear-gradient(145deg,#d889a8,#bd7292)}
+.garden-demo .envelope-flap{background:#f4d98b}
+.garden-demo .seal{background:#f4d98b}
+.garden-demo .intro .primary-button{background:#d889a8;box-shadow:0 5px 0 #392f50}
+@media(max-width:680px){.garden-demo .hero-art.garden-art{min-height:240px}}
+
+/* Garante a composição flexível do cenário ilustrado quando não há foto configurada. */
+.garden-demo .hero-art.no-image .image-placeholder{display:flex;position:absolute;inset:0;place-items:initial;padding:0;text-align:center;border:0;background:transparent}

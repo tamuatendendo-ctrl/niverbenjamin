@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18243D">
+  <meta name="description" content="Um convite digital especial criado com Convite.me.">
+  <title>Você está convidado! | Convite.me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="intro-content">
+      <p class="eyebrow" id="intro-eyebrow">Um convite especial</p>
+      <h1 id="intro-title">Você está convidado!</h1>
+      <p class="intro-message" id="intro-message">Preparamos um momento especial para celebrar.</p>
+      <div class="envelope-scene" id="envelope-scene" aria-hidden="true">
+        <div class="envelope">
+          <div class="letter">
+            <span class="letter-mark">✦</span>
+            <strong id="envelope-label">Uma celebração especial</strong>
+            <span>COM CARINHO</span>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="seal">✦</div>
+        </div>
+      </div>
+      <button class="primary-button" id="open-invite" type="button">ABRIR CONVITE</button>
+      <p class="intro-brand">Uma experiência <strong>Convite.me</strong></p>
+    </div>
+  </section>
+
+  <div class="video-background" id="video-background" aria-hidden="true">
+    <video id="background-video" autoplay muted loop playsinline></video>
+  </div>
+
+  <main class="page" id="page" inert>
+    <header class="brand-line"><span>✦</span> CONVITE ESPECIAL <span>✦</span></header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" id="event-type">UM MOMENTO ESPECIAL</p>
+        <h2 id="event-name">Nome do evento</h2>
+        <p class="hero-highlight" id="event-highlight">Vamos comemorar!</p>
+        <p class="hero-description" id="event-description">Venha compartilhar esse momento especial conosco.</p>
+      </div>
+      <div class="hero-art" id="hero-art">
+        <img id="hero-image" src="assets/foto-principal.jpg" alt="Imagem principal do evento">
+        <div class="image-placeholder" id="image-placeholder">Sua imagem especial aparecerá aqui</div>
+      </div>
+    </section>
+
+    <section class="event-details" aria-label="Informações do evento">
+      <article class="detail-card"><span class="detail-icon">◷</span><span class="detail-label">DATA</span><strong id="date-label">Data do evento</strong></article>
+      <article class="detail-card"><span class="detail-icon">◷</span><span class="detail-label">HORÁRIO</span><strong id="time-label">Horário</strong></article>
+      <article class="detail-card"><span class="detail-icon">⌖</span><span class="detail-label">LOCAL</span><strong id="venue">Local do evento</strong><small id="address">Endereço</small></article>
+    </section>
+
+    <section class="countdown section-card" id="countdown-section">
+      <p class="eyebrow">ESTÁ CHEGANDO</p>
+      <h2>Contagem regressiva</h2>
+      <div class="countdown-grid">
+        <div><strong id="days">00</strong><span>DIAS</span></div>
+        <div><strong id="hours">00</strong><span>HORAS</span></div>
+        <div><strong id="minutes">00</strong><span>MINUTOS</span></div>
+        <div><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+      </div>
+      <p id="countdown-finished" class="hidden">Chegou o grande dia!</p>
+    </section>
+
+    <section class="video-section section-card hidden" id="video-section">
+      <p class="eyebrow">UM MOMENTO ESPECIAL</p>
+      <h2>Preparamos algo para você</h2>
+      <video id="event-video" controls playsinline preload="metadata"></video>
+    </section>
+
+    <section class="gallery-section section-card hidden" id="gallery-section">
+      <p class="eyebrow">LEMBRANÇAS</p>
+      <h2>Um pouco da nossa história</h2>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section class="gifts-section section-card hidden" id="gifts-section">
+      <p class="eyebrow">COM CARINHO</p>
+      <h2>Sugestões de presente</h2>
+      <div class="gift-grid" id="gift-grid"></div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">ESPERAMOS POR VOCÊ</p>
+      <h2>Vamos celebrar juntos?</h2>
+      <p id="footer-message">Será muito especial celebrar com você.</p>
+      <div class="actions">
+        <a class="primary-button hidden" id="rsvp-button" href="#" target="_blank" rel="noopener">CONFIRMAR PRESENÇA</a>
+        <a class="secondary-button hidden" id="map-button" href="#" target="_blank" rel="noopener">COMO CHEGAR</a>
+      </div>
+      <button class="music-button hidden" id="music-button" type="button">♫ ATIVAR MÚSICA</button>
+      <audio id="event-music" loop preload="none"></audio>
+    </section>
+
+    <footer>Feito com carinho por <strong>Convite.me</strong></footer>
+  </main>
+</body>
+</html>
