@@ -90,6 +90,50 @@
       </tr>`).join("");
   }
 
+  function collectOrderMediaPaths(config, orderId) {
+    const urls = new Set();
+    const visit = (value) => {
+      if (typeof value === "string" && value.startsWith("http")) {
+        try {
+          const url = new URL(value);
+          const prefix = "/storage/v1/object/public/conviteme-media/";
+          if (url.pathname.startsWith(prefix)) {
+            const storagePath = decodeURIComponent(url.pathname.slice(prefix.length));
+            if (storagePath.startsWith(orderId + "/")) urls.add(storagePath);
+          }
+        } catch (_) {}
+      } else if (Array.isArray(value)) {
+        value.forEach(visit);
+      } else if (value && typeof value === "object") {
+        Object.values(value).forEach(visit);
+      }
+    };
+    visit(config);
+    return [...urls];
+  }
+
+  async function deleteOrder(order) {
+    const mediaPaths = collectOrderMediaPaths(order.event_config || {}, order.id);
+    const { error } = await client.from("orders").delete().eq("id", order.id);
+    if (error) throw error;
+
+    // O pedido e seus aliases já foram removidos. A limpeza do Storage ocorre depois,
+    // para nunca apagar mídias se a exclusão do registro falhar.
+    let cleanupError = null;
+    if (mediaPaths.length) {
+      const { error: storageError } = await client.storage.from("conviteme-media").remove(mediaPaths);
+      cleanupError = storageError;
+    }
+
+    await loadOrders();
+    $("detail-dialog").close();
+    if (cleanupError) {
+      window.alert("Pedido excluído. Porém, não foi possível remover " + mediaPaths.length + " arquivo(s) do armazenamento: " + cleanupError.message + ". Eles podem ser removidos posteriormente.");
+    } else {
+      window.alert("Pedido excluído com sucesso" + (mediaPaths.length ? ", incluindo " + mediaPaths.length + " arquivo(s) de mídia." : "."));
+    }
+  }
+
   async function startSession() {
     if (!configured || !window.supabase?.createClient) {
       showError("Integração ainda não configurada. Preencha a URL e a chave pública em supabase-config.js.");
@@ -223,7 +267,25 @@
         </select>
       </div>
       <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${(() => { const slug = (item.public_slug || "").trim(); const savedUrl = (item.published_url || "").trim(); let savedSlug = ""; try { const parsed = new URL(savedUrl, location.origin); savedSlug = parsed.searchParams.get("slug") || (parsed.pathname.split("/")[1] === "i" ? decodeURIComponent(parsed.pathname.split("/")[2] || "") : ""); } catch (_) {} const finalSlug = slug || savedSlug; const publicUrl = finalSlug ? location.origin + "/i/" + encodeURIComponent(finalSlug) : ""; return publicUrl ? '<div class="published-link"><code>' + escapeHtml(publicUrl) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicUrl) + '">Copiar link</button><a href="' + escapeHtml(publicUrl) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."; })()}</div>
-      <div class="detail-actions"><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
+      <div class="detail-actions"><button type="button" class="button danger" id="delete-order" data-order-id="${escapeHtml(item.id)}">Excluir pedido</button><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
+    const deleteOrderButton = $("delete-order");
+    if (deleteOrderButton) deleteOrderButton.addEventListener("click", async () => {
+      const confirmation = window.confirm(
+        "Excluir definitivamente o pedido \"" + item.event_name + "\"?\n\n" +
+        "O convite publicado deixará de funcionar. Os aliases antigos também serão removidos. " +
+        "Esta ação não pode ser desfeita."
+      );
+      if (!confirmation) return;
+      deleteOrderButton.disabled = true;
+      deleteOrderButton.textContent = "Excluindo…";
+      try {
+        await deleteOrder(item);
+      } catch (error) {
+        deleteOrderButton.disabled = false;
+        deleteOrderButton.textContent = "Excluir pedido";
+        window.alert("Não foi possível excluir o pedido: " + (error.message || "erro inesperado"));
+      }
+    });
     const copyPublicLink = $("copy-public-link");
     if (copyPublicLink) copyPublicLink.addEventListener("click", async () => {
       const url = copyPublicLink.dataset.copyUrl;
