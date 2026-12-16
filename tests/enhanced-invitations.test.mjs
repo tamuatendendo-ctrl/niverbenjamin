@@ -41,6 +41,12 @@ test("convites antigos continuam com caminho legado e conteúdo seguro", async (
   assert.match(editor, /featureSetVersion: Number\(eventConfig\.featureSetVersion\) \|\| 1/);
 });
 
+test("catálogo administrativo mantém HTML válido após incluir os ícones", async () => {
+  const admin = await read("../conviteme-admin/admin.js");
+  assert.match(admin, /<\\/span><b>' \\+ escapeHtml\\(model\\.name\\) \\+ '<\\/b>/);
+  assert.doesNotMatch(admin, /<\\/span><b' \\+ escapeHtml\\(model\\.name\\)/);
+});
+
 test("campos novos existem no editor e na prévia", async () => {
   const editorHtml = await read("../conviteme-admin/editor.html");
   const previewHtml = await read("../conviteme-admin/preview.html");
