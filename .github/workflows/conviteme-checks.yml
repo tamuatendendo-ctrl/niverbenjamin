@@ -21,6 +21,7 @@ jobs:
           node-version: 20
       - name: Check JavaScript syntax
         run: |
+          node --check conviteme-admin/models.js
           node --check conviteme-admin/admin.js
           node --check conviteme-admin/editor.js
           node --check conviteme-template/app.js
