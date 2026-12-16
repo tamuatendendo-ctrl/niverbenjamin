@@ -42,9 +42,9 @@
     : "";
 
   const themePresets = {
-    "Jardim Encantado": ["#18243d", "#f6f1e9", "#fffdf9", "#18243d", "#263247", "#d98779", "#d98779", "#f2d8a7", "#18243d"],
-    "Clássico Elegante": ["#202b38", "#f4f0e8", "#fffdf9", "#263746", "#39424e", "#b08b59", "#b08b59", "#e8d9c2", "#202b38"],
-    "Céu de Balões": ["#24415b", "#f5f8fb", "#ffffff", "#315b78", "#34495e", "#e89a8b", "#e89a8b", "#f5d58a", "#24415b"]
+    "Jardim Encantado": ["#18243d", "#f6f1e9", "#fffdf9", "#18243d", "#18243d", "#263247", "#d98779", "#d98779", "#f2d8a7", "#18243d"],
+    "Clássico Elegante": ["#202b38", "#f4f0e8", "#fffdf9", "#263746", "#263746", "#39424e", "#b08b59", "#b08b59", "#e8d9c2", "#202b38"],
+    "Céu de Balões": ["#24415b", "#f5f8fb", "#ffffff", "#315b78", "#315b78", "#34495e", "#e89a8b", "#e89a8b", "#f5d58a", "#24415b"]
   };
 
   function makeConfig() {
@@ -57,7 +57,8 @@
       eventType: val("eventType") || "Evento",
       theme: {
         introBackground: val("introBackground"),
-        primary: val("primary"),
+        primary: val("headingColor"),
+        heading: val("headingColor"),
         accent: val("accent"),
         highlight: val("highlightColor"),
         background: val("background"),
@@ -176,7 +177,7 @@
     set("venue", e.venue || "");
     set("address", e.address || "");
     set("introBackground", t.introBackground || "#18243d");
-    set("primary", t.primary || "#18243d");
+    set("headingColor", t.heading || t.primary || "#18243d");
     set("accent", t.accent || "#d98779");
     set("highlightColor", t.highlight || "#f2d8a7");
     set("background", t.background || "#f6f1e9");
@@ -382,7 +383,7 @@
   form.elements.model.addEventListener("change", () => {
     const preset = themePresets[val("model")];
     if (preset) {
-      ["introBackground", "background", "surface", "primary", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
+      ["introBackground", "background", "surface", "headingColor", "primary", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
       preview();
     }
   });
