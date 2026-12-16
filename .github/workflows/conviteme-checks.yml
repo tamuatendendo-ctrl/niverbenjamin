@@ -1,0 +1,28 @@
+name: Convite.me static validation
+
+on:
+  push:
+    branches:
+      - conviteme-template-v1
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  javascript:
+    name: JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check conviteme-admin/admin.js
+          node --check conviteme-admin/editor.js
+          node --check conviteme-template/app.js
+          node --check conviteme-template/config.js
+          node --check conviteme-template/demo-aniversario/config.js
