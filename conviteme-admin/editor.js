@@ -45,7 +45,7 @@
   const themePresets = Object.fromEntries(models.map(model => [model.name, model.colors]));
   const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"];
   const enhancedEnabled = () => Number(eventConfig.featureSetVersion) >= 2;
-  const parseStructuredLines = (value, limit = 8) => String(value || "").split(/\\r?\\n/)
+  const parseStructuredLines = (value, limit = 8) => String(value || "").split(/\r?\n/)
     .map(line => line.split("|").map(part => part.trim()))
     .filter(parts => parts.length >= 2 && parts[1])
     .slice(0, limit)
