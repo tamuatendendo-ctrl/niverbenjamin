@@ -61,6 +61,17 @@ test("catálogo administrativo mantém HTML válido após incluir os ícones", a
   assert.ok(admin.includes("</span><b>' + escapeHtml(model.name) + '</b>"));
   assert.ok(!admin.includes("</span><b' + escapeHtml(model.name)"));
 });
+test("painel identifica pedidos v2 e oferece acesso direto aos recursos", async () => {
+  const admin = await read("../conviteme-admin/admin.js");
+  const adminCss = await read("../conviteme-admin/admin.css");
+  const editorCss = await read("../conviteme-admin/editor.css");
+  assert.match(admin, /RECURSOS V2/);
+  assert.match(admin, /#enhanced-content-section/);
+  assert.match(admin, /featureSetVersion\)\s*>=\s*2/);
+  assert.match(adminCss, /\.model-version-badge/);
+  assert.match(editorCss, /\.editor-section\[hidden\]\s*\{\s*display:\s*none!important/);
+});
+
 test("campos novos existem no editor e na prévia", async () => {
   const editorHtml = await read("../conviteme-admin/editor.html");
   const previewHtml = await read("../conviteme-admin/preview.html");
