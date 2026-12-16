@@ -129,7 +129,8 @@
   $("order-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!currentUser) return;
-    const form = new FormData(event.currentTarget);
+    const orderForm = event.currentTarget;
+    const form = new FormData(orderForm);
     const submit = event.currentTarget.querySelector('button[type="submit"]');
     submit.disabled = true;
     submit.textContent = "Salvando…";
@@ -146,7 +147,7 @@
       const { error } = await client.from("orders").insert(payload);
       if (error) throw error;
       await loadOrders();
-      event.currentTarget.reset();
+      orderForm.reset();
       $("order-dialog").close();
     } catch (error) {
       window.alert("Não foi possível salvar o pedido: " + (error.message || "erro inesperado"));
