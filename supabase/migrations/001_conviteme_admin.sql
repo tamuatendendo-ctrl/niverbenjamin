@@ -103,6 +103,9 @@ using ((select public.is_conviteme_staff()));
 
 revoke all on public.admin_profiles from anon, authenticated;
 revoke all on public.orders from anon, authenticated;
+revoke all on function public.is_conviteme_staff() from public;
+grant execute on function public.is_conviteme_staff() to authenticated;
+
 grant usage on schema public to authenticated;
 grant select on public.admin_profiles to authenticated;
 grant select, insert, update, delete on public.orders to authenticated;
