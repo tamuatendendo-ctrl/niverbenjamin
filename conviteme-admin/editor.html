@@ -16,24 +16,24 @@
 <div id="editor-error" class="editor-alert" role="alert"></div>
 <form id="custom-form">
 <section class="editor-section"><h2>Identificação</h2>
-<label>Modelo visual<select name="model"><option value="Jardim Encantado">Jardim Encantado</option><option value="Clássico Elegante">Clássico Elegante</option><option value="Céu de Balões">Céu de Balões</option></select></label>
+<label>Estilo visual<select name="model"><option value="Jardim Encantado">Jardim Encantado</option><option value="Clássico Elegante">Clássico Elegante</option><option value="Céu de Balões">Céu de Balões</option></select></label><small class="editor-hint">Escolha um estilo pronto: o Convite.me aplica uma combinação harmoniosa de cores automaticamente. Se quiser, você pode ajustar cada cor nas opções avançadas.</small>
 <div class="editor-grid"><label>Tipo de evento<input name="eventType" value="Aniversário infantil"></label><label>Nome / título principal<input name="name" required></label></div>
 <label>Frase de destaque<input name="highlight"></label><label>Mensagem do evento<textarea name="description" rows="2"></textarea></label>
 </section>
 <section class="editor-section"><h2>Data e local</h2><div class="editor-grid"><label>Data<input name="date" type="date" required></label><label>Horário<input name="time" type="time"></label></div>
 <label>Nome do espaço<input name="venue"></label><label>Endereço completo<input name="address"></label>
 </section>
-<section class="editor-section"><h2>Identidade visual</h2><div class="editor-grid colors">
+<section class="editor-section"><h2>Personalização avançada</h2><details class="advanced-colors"><summary>Personalizar cores manualmente</summary><div class="editor-grid colors">
 <label title="Fundo da tela inicial, atrás do título e do envelope.">Fundo da abertura<input name="introBackground" type="color" value="#18243d"></label>
 <label title="Fundo geral da página do convite, atrás dos cartões.">Fundo do convite<input name="background" type="color" value="#f6f1e9"></label>
 <label title="Fundo dos cartões de informações, galeria e contagem regressiva.">Fundo dos cartões<input name="surface" type="color" value="#fffdf9"></label>
-<label title="Cor dos títulos e nomes de seções.">Títulos<input name="primary" type="color" value="#18243d"></label>
+<label title="Cor de todos os títulos, inclusive o nome do evento na abertura e no conteúdo.">Cor dos títulos<input name="headingColor" type="color" value="#18243d"></label>
 <label title="Cor dos textos e informações.">Textos<input name="textColor" type="color" value="#263247"></label>
 <label title="Cor dos botões, links e chamadas para ação.">Botões e destaques<input name="accent" type="color" value="#d98779"></label>
 <label title="Cor principal do corpo do envelope.">Envelope<input name="envelopeColor" type="color" value="#d98779"></label>
 <label title="Cor da aba e do selo do envelope.">Detalhes do envelope<input name="highlightColor" type="color" value="#f2d8a7"></label>
 <label title="Cor de fundo do bloco de encerramento.">Fundo do rodapé final<input name="closingBackground" type="color" value="#18243d"></label>
-</div>
+</div></details>
 <label>Mensagem de abertura<textarea name="introMessage" rows="2"></textarea></label>
 </section>
 <section class="editor-section"><h2>Fotos e mídias</h2>
