@@ -171,6 +171,7 @@
         event_date: String(form.get("date")),
         notes: String(form.get("notes") || "").trim(),
         status: "Novo",
+        event_config: { featureSetVersion: 2 },
         created_by: currentUser.id
       };
       const { error } = await client.from("orders").insert(payload);
