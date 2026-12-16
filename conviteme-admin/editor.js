@@ -60,6 +60,7 @@
         primary: val("contentTitleColor"),
         heading: val("headingColor"),
         introText: val("introTextColor"),
+        eyebrow: val("eyebrowColor"),
         accent: val("accent"),
         highlight: val("highlightColor"),
         background: val("background"),
@@ -181,6 +182,7 @@
     set("headingColor", t.heading || t.primary || "#18243d");
     set("contentTitleColor", t.primary || "#18243d");
     set("introTextColor", t.introText || "#e2e6ed");
+    set("eyebrowColor", t.eyebrow || t.highlight || "#f2d8a7");
     set("accent", t.accent || "#d98779");
     set("highlightColor", t.highlight || "#f2d8a7");
     set("background", t.background || "#f6f1e9");
@@ -386,7 +388,7 @@
   form.elements.model.addEventListener("change", () => {
     const preset = themePresets[val("model")];
     if (preset) {
-      ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
+      ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
       preview();
     }
   });
