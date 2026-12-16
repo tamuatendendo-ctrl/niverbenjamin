@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18243d"><title>Personalizar convite | Convite.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="editor.css">
+<script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="editor.js" defer></script>
+</head>
+<body class="editor-body">
+<header class="editor-top"><a href="index.html">← Voltar ao painel</a><div><b>Convite.me</b><span>EDITOR DE CONVITES</span></div><button id="save-top" class="button primary" type="button">Salvar alterações</button></header>
+<main class="editor-layout">
+<section class="editor-form">
+<div class="editor-heading"><p class="eyebrow">PRODUÇÃO DO CONVITE</p><h1 id="editor-title">Personalizar convite</h1><p>Edite as informações e acompanhe a prévia ao lado. As alterações ficam salvas no pedido.</p></div>
+<div id="editor-error" class="editor-alert" role="alert"></div>
+<form id="custom-form">
+<section class="editor-section"><h2>Identificação</h2>
+<label>Modelo visual<select name="model"><option value="Jardim Encantado">Jardim Encantado</option></select></label>
+<div class="editor-grid"><label>Tipo de evento<input name="eventType" value="Aniversário infantil"></label><label>Nome / título principal<input name="name" required></label></div>
+<label>Frase de destaque<input name="highlight"></label><label>Mensagem do evento<textarea name="description" rows="2"></textarea></label>
+</section>
+<section class="editor-section"><h2>Data e local</h2><div class="editor-grid"><label>Data<input name="date" type="date" required></label><label>Horário<input name="time" type="time"></label></div>
+<label>Nome do espaço<input name="venue"></label><label>Endereço completo<input name="address"></label>
+</section>
+<section class="editor-section"><h2>Identidade visual</h2><div class="editor-grid colors">
+<label>Cor principal<input name="primary" type="color" value="#51466f"></label><label>Cor de destaque<input name="accent" type="color" value="#d889a8"></label><label>Cor complementar<input name="highlightColor" type="color" value="#f4d98b"></label><label>Fundo<input name="background" type="color" value="#fbf7f1"></label></div>
+<label>Mensagem de abertura<textarea name="introMessage" rows="2"></textarea></label>
+</section>
+<section class="editor-section"><h2>Fotos e mídias</h2>
+<label>Imagem principal<input type="file" name="heroFile" accept="image/jpeg,image/png,image/webp,image/gif"><small id="hero-current" class="file-current">Nenhuma imagem enviada.</small></label>
+<label>Vídeo do evento<input type="file" name="videoFile" accept="video/mp4,video/webm"><small id="video-current" class="file-current">Nenhum vídeo enviado.</small></label>
+<label>Música de fundo<input type="file" name="musicFile" accept="audio/mpeg,audio/mp4,audio/ogg"><small id="music-current" class="file-current">Nenhuma música enviada.</small></label>
+<p class="editor-hint">Limite de 50 MB por arquivo. Use somente mídias próprias ou licenciadas.</p>
+</section>
+<section class="editor-section"><h2>Recursos do convite</h2>
+<label class="toggle"><input name="countdown" type="checkbox" checked> Mostrar contagem regressiva</label>
+<label class="toggle"><input name="rsvpEnabled" type="checkbox"> Habilitar confirmação pelo WhatsApp</label>
+<label>WhatsApp com código do país<input name="phone" placeholder="5521999999999"></label>
+<label class="toggle"><input name="mapEnabled" type="checkbox"> Habilitar botão de localização</label>
+<label>Link do Google Maps<input name="mapUrl" type="url" placeholder="https://maps.google.com/..."></label>
+<label>Mensagem final<textarea name="footer" rows="2"></textarea></label>
+</section>
+<div class="editor-actions"><button class="button secondary" type="button" id="back-button">Voltar</button><button class="button primary" type="submit">Salvar personalização</button></div>
+</form></section>
+<aside class="preview-panel"><div class="preview-head"><div><p class="eyebrow">PRÉ-VISUALIZAÇÃO</p><h2>Como ficará o convite</h2></div><span class="preview-device">CELULAR</span></div>
+<div class="phone-frame"><iframe id="invite-preview" title="Prévia do convite"></iframe></div>
+<p class="preview-note">Prévia de trabalho. A publicação ficará disponível após configurar o Supabase e o domínio de entrega.</p>
+</aside>
+</main>
+</body></html>
