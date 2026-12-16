@@ -216,10 +216,10 @@
     if (!client || !order) throw new Error("Conexão ou pedido indisponível.");
     await save();
     const idSuffix = order.id.replace(/-/g, "").slice(0, 8);
-    const nameSlug = (val("name").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    const nameSlug = (val("name").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 42) || "convite");
     const expectedSuffix = "-" + idSuffix;
-    const slug = order.public_slug && order.public_slug.endsWith(expectedSuffix)
+    const slug = order.public_slug === nameSlug + expectedSuffix
       ? order.public_slug
       : nameSlug + expectedSuffix;
     const publicUrl = location.origin + "/i/" + encodeURIComponent(slug);
