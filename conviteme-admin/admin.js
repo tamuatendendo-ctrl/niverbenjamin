@@ -23,6 +23,28 @@
     return item.status === "Publicado" && slug ? location.origin + "/i/" + encodeURIComponent(slug) : "";
   };
 
+  const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
+  const modelColors = (model) => (model.colors || []).slice(0, 4);
+  function populateModelOptions() {
+    const select = $("order-form")?.elements.model;
+    if (!select) return;
+    select.replaceChildren(...models.map(model => {
+      const option = document.createElement("option");
+      option.value = model.name;
+      option.textContent = model.name;
+      return option;
+    }));
+  }
+  function renderModelCatalog() {
+    const container = $("model-catalog");
+    if (!container) return;
+    container.innerHTML = models.map((model, index) => {
+      const swatches = modelColors(model).map(color => '<span class="model-swatch" style="background:' + color + '"></span>').join("");
+      return '<article class="model-card"><div class="model-art" style="background:linear-gradient(145deg,' + model.colors[1] + ',' + model.colors[2] + ')"><span>' + escapeHtml(model.icon) + '</span><b>' + escapeHtml(model.name) + '</b><small>' + escapeHtml(model.category) + '</small></div><div class="model-info"><span class="tag">MODELO ' + String(index + 1).padStart(2, "0") + '</span><h3>' + escapeHtml(model.name) + '</h3><p>' + escapeHtml(model.description) + '</p><div class="model-swatches" aria-label="Cores do modelo">' + swatches + '</div></div></article>';
+    }).join("");
+    if (!models.length) container.textContent = "Nenhum modelo cadastrado.";
+  }
+
   function setAuthenticated(user) {
     currentUser = user;
     document.body.classList.toggle("authenticated", Boolean(user));
@@ -239,5 +261,7 @@
 
   $("search").addEventListener("input", render);
   $("status-filter").addEventListener("change", render);
+  populateModelOptions();
+  renderModelCatalog();
   startSession();
 })();
