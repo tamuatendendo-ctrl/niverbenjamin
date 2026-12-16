@@ -326,6 +326,7 @@
     }
 
     const publicUrl = location.origin + "/i/" + encodeURIComponent(slug);
+    const directPublicUrl = location.origin + "/conviteme-admin/convite.html?slug=" + encodeURIComponent(slug);
     const { error } = await client.from("orders").update({
       public_slug: slug,
       legacy_slug: order.public_slug && order.public_slug !== slug
@@ -339,7 +340,7 @@
     order.public_slug = slug;
     order.published_url = publicUrl;
     order.status = "Publicado";
-    showPublished(publicUrl);
+    showPublished(directPublicUrl);
   }
 
   async function init() {
