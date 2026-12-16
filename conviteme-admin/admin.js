@@ -170,7 +170,7 @@
       <div class="detail-row"><b>STATUS DA PRODUÇÃO</b>
         <select id="change-status">
           <option>Novo</option><option>Em produção</option>
-          <option>Aguardando aprovação</option><option>Publicado</option>
+          <option>Aguardando aprovação</option><option value="Publicado" disabled>Publicado</option>
         </select>
       </div>
       <div class="detail-row"><b>LINK PUBLICADO</b>${item.published_url ? '<a href="' + escapeHtml(item.published_url) + '" target="_blank" rel="noopener">Abrir convite ↗</a>' : "Ainda não publicado."}</div>
