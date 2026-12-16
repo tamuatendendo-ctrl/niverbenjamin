@@ -5,6 +5,7 @@ on:
     branches:
       - conviteme-template-v1
       - conviteme-enhancements-v2
+      - conviteme-enhancements-v2-fix
   pull_request:
     branches:
       - main
