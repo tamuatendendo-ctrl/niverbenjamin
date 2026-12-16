@@ -27,3 +27,4 @@ jobs:
           node --check conviteme-template/config.js
           node --check conviteme-template/demo-aniversario/config.js
           node --check 'functions/i/[slug].js'
+          node --test tests/*.test.mjs
