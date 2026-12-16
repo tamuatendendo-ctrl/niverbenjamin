@@ -34,3 +34,24 @@ on storage.objects for delete to authenticated
 using (bucket_id = 'conviteme-media' and (select public.is_conviteme_staff()));
 
 -- Leitura pública é intencional: somente arquivos deste bucket são assets públicos dos convites.
+
+-- Leitura pública estritamente limitada a convites publicados e ao payload do evento.
+create or replace function public.get_published_invitation(p_slug text)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'event_name', o.event_name,
+    'event_config', o.event_config
+  )
+  from public.orders o
+  where o.public_slug = p_slug
+    and o.status = 'Publicado'
+  limit 1;
+$$;
+
+revoke all on function public.get_published_invitation(text) from public;
+grant execute on function public.get_published_invitation(text) to anon, authenticated;
