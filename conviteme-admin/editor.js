@@ -90,8 +90,7 @@
     const {error:pubError}=await client.from("orders").update({public_slug:slug,published_url:publicUrl,status:"Publicado"}).eq("id",order.id);
     if(pubError)throw pubError;
     order.public_slug=slug;order.published_url=publicUrl;order.status="Publicado";
-    error("Convite publicado. Link: "+publicUrl);
-    window.open(publicUrl,"_blank","noopener");
+    published(publicUrl);
   }
   async function init(){
     if(!id){error("Pedido não informado.");return;}
