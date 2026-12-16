@@ -46,11 +46,11 @@
     set("date",e.date?.slice(0,10)||order.event_date);set("time",e.date?.slice(11,16)||"15:00");set("venue",e.venue||"");set("address",e.address||"");
     set("primary",t.primary||"#51466f");set("accent",t.accent||"#d889a8");set("highlightColor",t.highlight||"#f4d98b");set("background",t.background||"#fbf7f1");
     set("introMessage",i.message||"Preparamos um momento especial para celebrar. Será uma alegria ter você com a gente.");
-    set("footer",c.footer||"Sua presença é o presente mais especial!");
+    set("footer",c.footer||"Sua presença é o presente mais especial!");\n    set("giftsText",(c.gifts||[]).join("\\n"));
     setCheck("countdown",s.countdown!==false);setCheck("rsvpEnabled",!!r.enabled);set("phone",r.phone||"");setCheck("mapEnabled",!!m.enabled);set("mapUrl",m.url||"");
     $("hero-current").textContent=e.heroImage?"Imagem principal já enviada.":"Nenhuma imagem enviada.";
     $("video-current").textContent=e.video?"Vídeo já enviado.":"Nenhum vídeo enviado.";
-    $("music-current").textContent=e.music?"Música já enviada.":"Nenhuma música enviada.";
+    $("music-current").textContent=e.music?"Música já enviada.":"Nenhuma música enviada.";\n    $("gallery-current").textContent=(c.gallery||[]).length?c.gallery.length+" foto(s) na galeria.":"Nenhuma foto enviada.";
     preview();
   }
   async function upload(file,kind){
@@ -67,17 +67,17 @@
     const saveButtons=[$("save-top"),form.querySelector('[type="submit"]')];saveButtons.forEach(b=>{b.disabled=true;b.textContent="Salvando…";});
     try{
       const config=makeConfig();
-      const hero=await upload(form.elements.heroFile.files[0],"hero");
+      const hero=await upload(form.elements.heroFile.files[0],"hero");\n      const galleryFiles=Array.from(form.elements.galleryFiles.files||[]);\n      const galleryUploaded=await Promise.all(galleryFiles.map((file,index)=>upload(file,"gallery-"+index)));
       const video=await upload(form.elements.videoFile.files[0],"video");
       const music=await upload(form.elements.musicFile.files[0],"music");
-      if(hero)config.event.heroImage=hero;
+      if(hero)config.event.heroImage=hero;\n      config.gallery=[...(eventConfig.gallery||[]),...galleryUploaded.filter(Boolean)];\n      config.sections.gallery=config.gallery.length>0;
       else config.event.heroImage=eventConfig.event?.heroImage||"";
       if(video){config.event.video=video;config.sections.video=true;}
       if(music){config.event.music=music;config.sections.music=true;}
       const {error:dbError}=await client.from("orders").update({model_name:val("model"),event_name:val("name"),event_date:val("date"),event_config:config,status:order.status==="Novo"?"Em produção":order.status}).eq("id",order.id);
       if(dbError)throw dbError;
       eventConfig=config;order.event_config=config;order.event_name=val("name");order.event_date=val("date");
-      form.elements.heroFile.value="";form.elements.videoFile.value="";form.elements.musicFile.value="";
+      form.elements.heroFile.value="";form.elements.galleryFiles.value="";form.elements.videoFile.value="";form.elements.musicFile.value="";
       hydrate();error("Personalização salva no pedido.");
     }finally{saveButtons.forEach((b,i)=>{b.disabled=false;b.textContent=i?"Salvar personalização":"Salvar alterações";});}
   }
