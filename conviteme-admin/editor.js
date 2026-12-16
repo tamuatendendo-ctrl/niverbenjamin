@@ -216,6 +216,42 @@
     preview();
   }
 
+  function mediaUrls(config) {
+    const event = config?.event || {};
+    return new Set([
+      event.heroImage,
+      event.video,
+      event.music,
+      ...(Array.isArray(config?.gallery) ? config.gallery : [])
+    ].filter(value => typeof value === "string" && value.startsWith("http")));
+  }
+
+  function storagePathFromPublicUrl(value) {
+    try {
+      const url = new URL(value);
+      const projectUrl = new URL(cfg.url);
+      if (url.origin !== projectUrl.origin) return null;
+      const prefix = "/storage/v1/object/public/conviteme-media/";
+      if (!url.pathname.startsWith(prefix)) return null;
+      const path = decodeURIComponent(url.pathname.slice(prefix.length));
+      return path && !path.split("/").some(part => part === "." || part === "..") ? path : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function removeUnusedMedia(previousConfig, nextConfig) {
+    const nextUrls = mediaUrls(nextConfig);
+    const paths = [...mediaUrls(previousConfig)]
+      .filter(url => !nextUrls.has(url))
+      .map(storagePathFromPublicUrl)
+      .filter(Boolean);
+    if (!paths.length) return 0;
+    const { error } = await client.storage.from("conviteme-media").remove(paths);
+    if (error) throw error;
+    return paths.length;
+  }
+
   async function upload(file, kind, index = 0) {
     if (!file) return null;
     if (file.size > 50 * 1024 * 1024) throw new Error("O arquivo excede o limite de 50 MB.");
@@ -234,6 +270,7 @@
     const buttons = [$("save-top"), form.querySelector('[type="submit"]')];
     buttons.forEach(button => { button.disabled = true; button.textContent = "Salvando…"; });
     try {
+      const previousConfig = order.event_config || {};
       const config = makeConfig();
       const hero = await upload(form.elements.heroFile.files[0], "hero");
       const galleryUploaded = await Promise.all(galleryPending.map((file, index) => upload(file, "gallery", index)));
@@ -261,6 +298,15 @@
       }).eq("id", order.id);
       if (error) throw error;
 
+      // Só remove mídias antigas depois de confirmar a gravação da nova configuração.
+      let cleanupWarning = "";
+      try {
+        const removedCount = await removeUnusedMedia(previousConfig, config);
+        if (removedCount) cleanupWarning = " " + removedCount + " arquivo(s) antigo(s) removido(s) do armazenamento.";
+      } catch (cleanupError) {
+        cleanupWarning = " A personalização foi salva, mas não foi possível limpar todos os arquivos antigos: " + (cleanupError.message || "erro no Storage") + ".";
+      }
+
       eventConfig = config;
       order.event_config = config;
       order.event_name = val("name");
@@ -275,7 +321,7 @@
       form.elements.videoFile.value = "";
       form.elements.musicFile.value = "";
       hydrate();
-      showSuccess("Personalização salva no pedido.");
+      showSuccess("Personalização salva no pedido." + cleanupWarning);
     } finally {
       buttons.forEach((button, index) => {
         button.disabled = false;
