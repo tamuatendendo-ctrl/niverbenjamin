@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+const read = path => readFile(new URL(path, import.meta.url), "utf8");
+
+test("novos modelos possuem identidade visual completa", async () => {
+  const source = await read("../conviteme-admin/models.js");
+  const context = { window: {} };
+  vm.runInNewContext(source, context);
+  const models = context.window.CONVITEME_MODELS;
+  assert.ok(models.length >= 8);
+  for (const model of models) {
+    assert.ok(model.visual?.date && model.visual?.time && model.visual?.location);
+    assert.ok(model.visual?.checklist && model.visual?.gifts);
+  }
+});
+
+test("recursos avançados são habilitados somente em pedidos v2", async () => {
+  const editor = await read("../conviteme-admin/editor.js");
+  const admin = await read("../conviteme-admin/admin.js");
+  const app = await read("../conviteme-template/app.js");
+  assert.match(admin, /event_config:\s*\{\s*featureSetVersion:\s*2\s*\}/);
+  assert.match(editor, /Number\(eventConfig\.featureSetVersion\)\s*>=\s*2/);
+  assert.match(app, /Number\(cfg\.featureSetVersion\)\s*>=\s*2/);
+  assert.match(app, /sections\.checklist/);
+  assert.match(app, /sections\.giftCards/);
+  assert.match(app, /sections\.customSections/);
+});
+
+test("convites antigos continuam com caminho legado e conteúdo seguro", async () => {
+  const app = await read("../conviteme-template/app.js");
+  const editor = await read("../conviteme-admin/editor.js");
+  const styles = await read("../conviteme-template/styles.css");
+  assert.doesNotMatch(styles, /\.gift-grid\s*\{\s*display:\s*grid/);
+  assert.match(app, /gift-grid-enhanced/);
+  assert.match(app, /sections\.gifts\s*&&\s*Array\.isArray\(cfg\.gifts\)/);
+  assert.match(app, /textContent\s*=\s*entry\.title/);
+  assert.match(app, /textContent\s*=\s*section\.detail/);
+  assert.match(editor, /featureSetVersion: Number\(eventConfig\.featureSetVersion\) \|\| 1/);
+});
+
+test("campos novos existem no editor e na prévia", async () => {
+  const editorHtml = await read("../conviteme-admin/editor.html");
+  const previewHtml = await read("../conviteme-admin/preview.html");
+  const publicHtml = await read("../conviteme-admin/convite.html");
+  for (const field of ["checklistText", "giftCardsText", "customSectionsText", "iconDate", "iconTime", "iconLocation"]) {
+    assert.match(editorHtml, new RegExp('name="' + field + '"'));
+  }
+  for (const id of ["checklist-section", "checklist-grid", "custom-sections", "date-icon", "time-icon", "location-icon"]) {
+    assert.ok(previewHtml.includes(id), "preview missing " + id);
+    assert.ok(publicHtml.includes(id), "public page missing " + id);
+  }
+});

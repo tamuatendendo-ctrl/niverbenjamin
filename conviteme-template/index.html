@@ -59,9 +59,9 @@
     </section>
 
     <section class="event-details" aria-label="Informações do evento">
-      <article class="detail-card"><span class="detail-icon">◷</span><span class="detail-label">DATA</span><strong id="date-label">Data do evento</strong></article>
-      <article class="detail-card"><span class="detail-icon">◷</span><span class="detail-label">HORÁRIO</span><strong id="time-label">Horário</strong></article>
-      <article class="detail-card"><span class="detail-icon">⌖</span><span class="detail-label">LOCAL</span><strong id="venue">Local do evento</strong><small id="address">Endereço</small></article>
+      <article class="detail-card"><span class="detail-icon" id="date-icon">◷</span><span class="detail-label">DATA</span><strong id="date-label">Data do evento</strong></article>
+      <article class="detail-card"><span class="detail-icon" id="time-icon">◷</span><span class="detail-label">HORÁRIO</span><strong id="time-label">Horário</strong></article>
+      <article class="detail-card"><span class="detail-icon" id="location-icon">⌖</span><span class="detail-label">LOCAL</span><strong id="venue">Local do evento</strong><small id="address">Endereço</small></article>
     </section>
 
     <section class="countdown section-card" id="countdown-section">
@@ -93,6 +93,12 @@
       <h2>Sugestões de presente</h2>
       <div class="gift-grid" id="gift-grid"></div>
     </section>
+
+    <section class="checklist-section section-card hidden" id="checklist-section">
+      <div class="feature-heading"><span id="checklist-icon" aria-hidden="true">📌</span><div><h2 id="checklist-title">Não esqueça!</h2><p id="checklist-intro"></p></div></div>
+      <div class="checklist-grid" id="checklist-grid"></div>
+    </section>
+    <div id="custom-sections" class="custom-sections"></div>
 
     <section class="closing">
       <p class="eyebrow">ESPERAMOS POR VOCÊ</p>
