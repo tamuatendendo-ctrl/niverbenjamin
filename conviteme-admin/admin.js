@@ -30,7 +30,7 @@
     }
     slug = slug.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    return slug ? location.origin + "/conviteme-admin/convite.html?slug=" + encodeURIComponent(slug) : "";
+    return slug ? location.origin + "/i/" + encodeURIComponent(slug) : "";
   };
 
   const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
