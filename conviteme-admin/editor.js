@@ -57,8 +57,9 @@
       eventType: val("eventType") || "Evento",
       theme: {
         introBackground: val("introBackground"),
-        primary: eventConfig.theme?.primary || "#18243d",
+        primary: val("contentTitleColor"),
         heading: val("headingColor"),
+        introText: val("introTextColor"),
         accent: val("accent"),
         highlight: val("highlightColor"),
         background: val("background"),
@@ -178,6 +179,8 @@
     set("address", e.address || "");
     set("introBackground", t.introBackground || "#18243d");
     set("headingColor", t.heading || t.primary || "#18243d");
+    set("contentTitleColor", t.primary || "#18243d");
+    set("introTextColor", t.introText || "#e2e6ed");
     set("accent", t.accent || "#d98779");
     set("highlightColor", t.highlight || "#f2d8a7");
     set("background", t.background || "#f6f1e9");
@@ -383,7 +386,7 @@
   form.elements.model.addEventListener("change", () => {
     const preset = themePresets[val("model")];
     if (preset) {
-      ["introBackground", "background", "surface", "headingColor", "primary", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
+      ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
       preview();
     }
   });
