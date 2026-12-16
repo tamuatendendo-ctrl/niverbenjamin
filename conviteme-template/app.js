@@ -30,9 +30,16 @@
 
   const heroArt = $("hero-art"), heroImage = $("hero-image");
   if (event.heroImage) {
+    heroImage.hidden = false;
     heroImage.src = event.heroImage;
-    heroImage.addEventListener("error", () => heroArt.classList.add("no-image"), {once:true});
-  } else heroArt.classList.add("no-image");
+    heroImage.addEventListener("error", () => {
+      heroImage.hidden = true;
+      heroArt.classList.add("no-image");
+    }, {once:true});
+  } else {
+    heroImage.hidden = true;
+    heroArt.classList.add("no-image");
+  }
 
   if (event.backgroundVideo) {
     const bg = $("background-video");
