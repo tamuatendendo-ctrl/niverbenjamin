@@ -1,0 +1,2 @@
+# URLs públicas amigáveis do Convite.me
+/i/:slug /conviteme-admin/convite.html?slug=:slug 200
