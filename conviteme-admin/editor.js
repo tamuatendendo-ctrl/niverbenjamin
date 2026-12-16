@@ -12,7 +12,12 @@
   const setCheck = (name,value) => { if(form.elements[name]) form.elements[name].checked=!!value; };
   const error = message => { $("editor-error").textContent=message; $("editor-error").classList.toggle("visible",!!message); };
   const dateLabel = date => { if(!date)return ""; return new Date(date+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}); };
-  const themePresets={\n    "Jardim Encantado":["#51466f","#d889a8","#f4d98b","#fbf7f1"],\n    "Clássico Elegante":["#263746","#b08b59","#e8d9c2","#f8f5ef"],\n    "Céu de Balões":["#315b78","#e89a8b","#f5d58a","#f5f8fb"]\n  };\n  function makeConfig(){
+  const themePresets={
+    "Jardim Encantado":["#51466f","#d889a8","#f4d98b","#fbf7f1"],
+    "Clássico Elegante":["#263746","#b08b59","#e8d9c2","#f8f5ef"],
+    "Céu de Balões":["#315b78","#e89a8b","#f5d58a","#f5f8fb"]
+  };
+  function makeConfig(){
     const date=val("date"),time=val("time")||"15:00";
     return {
       brand:"Convite.me",eventType:val("eventType")||"Evento",
@@ -93,9 +98,11 @@
     if(loadError){error("Não foi possível carregar o pedido: "+loadError.message);return;}
     order=data;eventConfig=data.event_config||{};$("editor-title").textContent="Personalizar: "+data.event_name;hydrate();
   }
-  form.addEventListener("input",preview);form.addEventListener("change",preview);\n  form.elements.model.addEventListener("change",()=>{const p=themePresets[val("model")];if(p){["primary","accent","highlightColor","background"].forEach((n,i)=>set(n,p[i]));preview();}});
+  form.addEventListener("input",preview);form.addEventListener("change",preview);
+  form.elements.model.addEventListener("change",()=>{const p=themePresets[val("model")];if(p){["primary","accent","highlightColor","background"].forEach((n,i)=>set(n,p[i]));preview();}});
   form.addEventListener("submit",async e=>{e.preventDefault();try{await save()}catch(err){error("Falha ao salvar: "+(err.message||err))}});
-  $("save-top").addEventListener("click",async()=>{try{await save()}catch(err){error("Falha ao salvar: "+(err.message||err))}});\n  $("publish-top").addEventListener("click",async()=>{try{await publish()}catch(err){error("Falha ao publicar: "+(err.message||err))}});
+  $("save-top").addEventListener("click",async()=>{try{await save()}catch(err){error("Falha ao salvar: "+(err.message||err))}});
+  $("publish-top").addEventListener("click",async()=>{try{await publish()}catch(err){error("Falha ao publicar: "+(err.message||err))}});
   $("back-button").addEventListener("click",()=>location.href="index.html");
   init().catch(e=>error(e.message||"Erro ao iniciar editor."));
 })();
