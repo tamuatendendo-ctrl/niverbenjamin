@@ -15,6 +15,13 @@
     status === "Em produção" ? "progress" :
     status === "Aguardando aprovação" ? "review" : "";
   const showError = (message) => { $("login-error").textContent = message || ""; };
+  const publicInvitationUrl = (item) => {
+    let slug = (item.public_slug || "").trim();
+    if (!slug && item.published_url) {
+      try { const parsed = new URL(item.published_url, location.origin); slug = parsed.searchParams.get("slug") || ""; } catch (_) {}
+    }
+    return item.status === "Publicado" && slug ? location.origin + "/i/" + encodeURIComponent(slug) : "";
+  };
 
   function setAuthenticated(user) {
     currentUser = user;
@@ -57,7 +64,7 @@
         <td>${escapeHtml(item.model_name)}</td>
         <td>${dateFmt(item.event_date)}</td>
         <td><span class="status ${statusClass(item.status)}">${escapeHtml(item.status)}</span></td>
-        <td><button class="action-link" data-id="${escapeHtml(item.id)}">Gerenciar →</button></td>
+        <td><div class="order-actions">${publicInvitationUrl(item) ? '<button type="button" class="copy-row-link" data-copy-url="' + escapeHtml(publicInvitationUrl(item)) + '">Copiar URL</button>' : ""}<button class="action-link" data-id="${escapeHtml(item.id)}">Gerenciar →</button></div></td>
       </tr>`).join("");
   }
 
@@ -157,7 +164,26 @@
     }
   });
 
-  $("orders-body").addEventListener("click", (event) => {
+  $("orders-body").addEventListener("click", async (event) => {
+    const copyButton = event.target.closest("[data-copy-url]");
+    if (copyButton) {
+      const url = copyButton.dataset.copyUrl;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyButton.textContent = "Copiado!";
+      } catch (_) {
+        const field = document.createElement("textarea");
+        field.value = url;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        copyButton.textContent = copied ? "Copiado!" : "Falha ao copiar";
+      }
+      return;
+    }
     const button = event.target.closest("[data-id]");
     if (!button) return;
     const item = orders.find((entry) => entry.id === button.dataset.id);
