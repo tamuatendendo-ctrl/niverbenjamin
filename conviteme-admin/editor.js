@@ -6,6 +6,9 @@
   const id = new URLSearchParams(location.search).get("id");
   let order = null;
   let eventConfig = {};
+  let galleryItems = [];
+  let galleryPending = [];
+  let galleryPreviewUrls = [];
   const form = $("custom-form");
 
   const val = name => form.elements[name]?.value ?? "";
@@ -39,25 +42,29 @@
     : "";
 
   const themePresets = {
-    "Jardim Encantado": ["#51466f", "#d889a8", "#f4d98b", "#fbf7f1"],
-    "Clássico Elegante": ["#263746", "#b08b59", "#e8d9c2", "#f8f5ef"],
-    "Céu de Balões": ["#315b78", "#e89a8b", "#f5d58a", "#f5f8fb"]
+    "Jardim Encantado": ["#18243d", "#f6f1e9", "#fffdf9", "#18243d", "#263247", "#d98779", "#d98779", "#f2d8a7", "#18243d"],
+    "Clássico Elegante": ["#202b38", "#f4f0e8", "#fffdf9", "#263746", "#39424e", "#b08b59", "#b08b59", "#e8d9c2", "#202b38"],
+    "Céu de Balões": ["#24415b", "#f5f8fb", "#ffffff", "#315b78", "#34495e", "#e89a8b", "#e89a8b", "#f5d58a", "#24415b"]
   };
 
   function makeConfig() {
     const date = val("date");
     const time = val("time") || "15:00";
-    const gallery = eventConfig.gallery || [];
+    const gallery = [...galleryItems, ...galleryPreviewUrls];
     const gifts = val("giftsText").split(/\r?\n/).map(item => item.trim()).filter(Boolean);
     return {
       brand: "Convite.me",
       eventType: val("eventType") || "Evento",
       theme: {
+        introBackground: val("introBackground"),
         primary: val("primary"),
         accent: val("accent"),
         highlight: val("highlightColor"),
         background: val("background"),
-        text: "#514b5b",
+        surface: val("surface"),
+        text: val("textColor"),
+        envelope: val("envelopeColor"),
+        closingBackground: val("closingBackground"),
         fontHeading: "DM Serif Display",
         fontBody: "Manrope"
       },
@@ -102,6 +109,49 @@
     };
   }
 
+  function renderGallery() {
+    const manager = $("gallery-manager");
+    if (!manager) return;
+    manager.replaceChildren();
+    const entries = [
+      ...galleryItems.map((url, index) => ({ url, label: "Remover foto", pending: false, index })),
+      ...galleryPending.map((file, index) => ({ url: galleryPreviewUrls[index], label: "Remover foto", pending: true, index }))
+    ];
+    $("gallery-current").textContent = entries.length
+      ? entries.length + " foto(s) na galeria. Você pode remover individualmente."
+      : "Nenhuma foto na galeria.";
+    if (!entries.length) {
+      const empty = document.createElement("div");
+      empty.className = "gallery-empty";
+      empty.textContent = "As fotos adicionadas aparecerão aqui.";
+      manager.appendChild(empty);
+      return;
+    }
+    entries.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "gallery-item" + (item.pending ? " pending" : "");
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = "Foto da galeria";
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remover foto";
+      remove.addEventListener("click", () => {
+        if (item.pending) {
+          galleryPending.splice(item.index, 1);
+          galleryPreviewUrls.forEach(url => URL.revokeObjectURL(url));
+          galleryPreviewUrls = galleryPending.map(file => URL.createObjectURL(file));
+        } else {
+          galleryItems.splice(item.index, 1);
+        }
+        renderGallery();
+        preview();
+      });
+      card.append(img, remove);
+      manager.appendChild(card);
+    });
+  }
+
   function preview() {
     if (!$("invite-preview")) return;
     $("invite-preview").src = "preview.html#" + encodeURIComponent(JSON.stringify(makeConfig()));
@@ -125,10 +175,15 @@
     set("time", e.date?.slice(11, 16) || "15:00");
     set("venue", e.venue || "");
     set("address", e.address || "");
-    set("primary", t.primary || "#51466f");
-    set("accent", t.accent || "#d889a8");
-    set("highlightColor", t.highlight || "#f4d98b");
-    set("background", t.background || "#fbf7f1");
+    set("introBackground", t.introBackground || "#18243d");
+    set("primary", t.primary || "#18243d");
+    set("accent", t.accent || "#d98779");
+    set("highlightColor", t.highlight || "#f2d8a7");
+    set("background", t.background || "#f6f1e9");
+    set("surface", t.surface || "#fffdf9");
+    set("textColor", t.text || "#263247");
+    set("envelopeColor", t.envelope || t.accent || "#d98779");
+    set("closingBackground", t.closingBackground || t.primary || "#18243d");
     set("introMessage", intro.message || "Preparamos um momento especial para celebrar. Será uma alegria ter você com a gente.");
     set("footer", c.footer || "Sua presença é o presente mais especial!");
     set("giftsText", (c.gifts || []).join("\n"));
@@ -141,9 +196,9 @@
     $("hero-current").textContent = e.heroImage ? "Imagem principal já enviada." : "Nenhuma imagem enviada.";
     $("video-current").textContent = e.video ? "Vídeo já enviado." : "Nenhum vídeo enviado.";
     $("music-current").textContent = e.music ? "Música já enviada." : "Nenhuma música enviada.";
-    $("gallery-current").textContent = (c.gallery || []).length
-      ? c.gallery.length + " foto(s) na galeria."
-      : "Nenhuma foto enviada.";
+    galleryItems = Array.from(new Set(c.gallery || []));
+    galleryPending = [];
+    renderGallery();
     preview();
   }
 
@@ -167,13 +222,12 @@
     try {
       const config = makeConfig();
       const hero = await upload(form.elements.heroFile.files[0], "hero");
-      const galleryFiles = Array.from(form.elements.galleryFiles.files || []);
-      const galleryUploaded = await Promise.all(galleryFiles.map((file, index) => upload(file, "gallery", index)));
+      const galleryUploaded = await Promise.all(galleryPending.map((file, index) => upload(file, "gallery", index)));
       const video = await upload(form.elements.videoFile.files[0], "video");
       const music = await upload(form.elements.musicFile.files[0], "music");
 
       config.event.heroImage = hero || eventConfig.event?.heroImage || "";
-      config.gallery = [...(eventConfig.gallery || []), ...galleryUploaded.filter(Boolean)];
+      config.gallery = [...galleryItems, ...galleryUploaded.filter(Boolean)];
       config.sections.gallery = config.gallery.length > 0;
       if (video) {
         config.event.video = video;
@@ -200,6 +254,10 @@
       if (order.status === "Novo") order.status = "Em produção";
       form.elements.heroFile.value = "";
       form.elements.galleryFiles.value = "";
+      galleryItems = config.gallery;
+      galleryPending = [];
+      galleryPreviewUrls.forEach(url => URL.revokeObjectURL(url));
+      galleryPreviewUrls = [];
       form.elements.videoFile.value = "";
       form.elements.musicFile.value = "";
       hydrate();
@@ -310,12 +368,21 @@
     hydrate();
   }
 
+  form.elements.galleryFiles.addEventListener("change", () => {
+    const selected = Array.from(form.elements.galleryFiles.files || []);
+    galleryPending.push(...selected);
+    galleryPreviewUrls.forEach(url => URL.revokeObjectURL(url));
+    galleryPreviewUrls = galleryPending.map(file => URL.createObjectURL(file));
+    form.elements.galleryFiles.value = "";
+    renderGallery();
+    preview();
+  });
   form.addEventListener("input", preview);
   form.addEventListener("change", preview);
   form.elements.model.addEventListener("change", () => {
     const preset = themePresets[val("model")];
     if (preset) {
-      ["primary", "accent", "highlightColor", "background"].forEach((name, index) => set(name, preset[index]));
+      ["introBackground", "background", "surface", "primary", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"].forEach((name, index) => set(name, preset[index]));
       preview();
     }
   });
