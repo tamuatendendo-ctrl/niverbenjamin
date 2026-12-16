@@ -174,7 +174,7 @@
           <option>Aguardando aprovação</option><option value="Publicado" disabled>Publicado</option>
         </select>
       </div>
-      <div class="detail-row"><b>LINK PUBLICADO</b>${(() => { const slug = (item.public_slug || "").trim(); const savedUrl = (item.published_url || "").trim(); let savedSlug = ""; try { const parsed = new URL(savedUrl, location.origin); savedSlug = parsed.searchParams.get("slug") || (parsed.pathname.match(/^\\/i\\/([^/]+)\\/?$/) || [])[1] || ""; } catch (_) {} const finalSlug = slug || savedSlug; const publicUrl = finalSlug ? location.origin + "/i/" + encodeURIComponent(finalSlug) : ""; return publicUrl ? '<a href="' + escapeHtml(publicUrl) + '" target="_blank" rel="noopener">Abrir convite ↗</a>' : "Link indisponível. Abra a personalização e publique novamente."; })()}</div>
+      <div class="detail-row"><b>LINK PUBLICADO</b>${(() => { const slug = (item.public_slug || "").trim(); const savedUrl = (item.published_url || "").trim(); let savedSlug = ""; try { const parsed = new URL(savedUrl, location.origin); savedSlug = parsed.searchParams.get("slug") || (parsed.pathname.split("/")[1] === "i" ? decodeURIComponent(parsed.pathname.split("/")[2] || "") : ""); } catch (_) {} const finalSlug = slug || savedSlug; const publicUrl = finalSlug ? location.origin + "/i/" + encodeURIComponent(finalSlug) : ""; return publicUrl ? '<a href="' + escapeHtml(publicUrl) + '" target="_blank" rel="noopener">Abrir convite ↗</a>' : "Link indisponível. Abra a personalização e publique novamente."; })()}</div>
       <div class="detail-actions"><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
     const select = $("change-status");
     select.value = item.status;
