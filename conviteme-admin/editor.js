@@ -45,11 +45,77 @@
   const themePresets = Object.fromEntries(models.map(model => [model.name, model.colors]));
   const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"];
   const enhancedEnabled = () => Number(eventConfig.featureSetVersion) >= 2;
+  const BLOCK_ICONS = ["✨","🎉","🎈","🎁","🧸","👕","👟","🩱","🧴","📍","🕒","🎂","🌸","🦋","🚗","🍰","📸","💡","🎨","🎮","📚","🧢","🧥","🧦","🧻","🍼","🧸","🌷","⭐","💛"];
   const parseStructuredLines = (value, limit = 8) => String(value || "").split(/\r?\n/)
     .map(line => line.split("|").map(part => part.trim()))
     .filter(parts => parts.length >= 2 && parts[1])
     .slice(0, limit)
     .map(parts => ({ icon: (parts[0] || "✨").slice(0, 8), title: parts[1].slice(0, 80), detail: (parts[2] || "").slice(0, 220) }));
+
+  function renderBlockBuilder(type, items = []) {
+    const container = $(type + "-builder");
+    if (!container) return;
+    container.replaceChildren();
+    const list = Array.isArray(items) ? items : [];
+    if (!list.length) {
+      const empty = document.createElement("div");
+      empty.className = "builder-empty";
+      empty.textContent = type === "checklist" ? "Nenhum item adicionado. Use o botão abaixo para começar." : type === "giftCards" ? "Nenhuma sugestão cadastrada ainda." : "Nenhuma informação adicional cadastrada.";
+      container.appendChild(empty);
+    }
+    list.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "builder-item";
+      const top = document.createElement("div");
+      top.className = "builder-item-top";
+      const title = document.createElement("strong");
+      title.textContent = (type === "checklist" ? "Item " : type === "giftCards" ? "Presente " : "Informação ") + (index + 1);
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.className = "builder-remove"; remove.dataset.removeBlock = type; remove.dataset.index = String(index); remove.textContent = "Remover";
+      top.append(title, remove);
+      const fields = document.createElement("div");
+      fields.className = "builder-item-fields";
+      const iconLabel = document.createElement("label");
+      iconLabel.className = "builder-icon-field";
+      iconLabel.textContent = "Símbolo";
+      const icon = document.createElement("select");
+      icon.dataset.blockField = "icon";
+      BLOCK_ICONS.forEach(value => { const option = document.createElement("option"); option.value=value; option.textContent=value; icon.appendChild(option); });
+      icon.value = BLOCK_ICONS.includes(item.icon) ? item.icon : (item.icon || "✨");
+      if (!Array.from(icon.options).some(o=>o.value===icon.value)) { const option=document.createElement("option"); option.value=icon.value; option.textContent=icon.value; icon.appendChild(option); }
+      iconLabel.appendChild(icon);
+      const titleLabel = document.createElement("label");
+      titleLabel.textContent = type === "customSections" ? "Título da informação" : type === "giftCards" ? "Nome do presente" : "Nome do item";
+      const titleInput = document.createElement("input");
+      titleInput.type="text"; titleInput.maxLength=80; titleInput.placeholder=type === "customSections" ? "Ex.: Programação" : type === "giftCards" ? "Ex.: Camiseta" : "Ex.: Roupa de banho";
+      titleInput.value=item.title || ""; titleInput.dataset.blockField="title"; titleLabel.appendChild(titleInput);
+      fields.append(iconLabel,titleLabel);
+      const detailLabel = document.createElement("label");
+      detailLabel.textContent = type === "customSections" ? "Descrição" : "Detalhes (opcional)";
+      const detailInput = document.createElement("textarea");
+      detailInput.rows=2; detailInput.maxLength=220; detailInput.placeholder=type === "giftCards" ? "Ex.: Tamanho 6 anos" : type === "checklist" ? "Ex.: Leve uma troca extra." : "Escreva uma orientação ou explicação.";
+      detailInput.value=item.detail || ""; detailInput.dataset.blockField="detail"; detailLabel.appendChild(detailInput);
+      card.append(top,fields,detailLabel);
+      container.appendChild(card);
+    });
+  }
+  function collectBlockBuilder(type) {
+    const container=$(type+"-builder");
+    return container ? Array.from(container.querySelectorAll(".builder-item")).map(card=>({
+      icon:card.querySelector('[data-block-field="icon"]')?.value || "✨",
+      title:card.querySelector('[data-block-field="title"]')?.value.trim() || "",
+      detail:card.querySelector('[data-block-field="detail"]')?.value.trim() || ""
+    })).filter(item=>item.title).slice(0,type==="customSections"?4:8) : [];
+  }
+  function addBlock(type) {
+    const items=collectBlockBuilder(type);
+    if(items.length >= (type==="customSections"?4:8)) { showError("Limite atingido para este tipo de conteúdo."); return; }
+    items.push({icon:type==="giftCards"?"🎁":"✨",title:"",detail:""});
+    renderBlockBuilder(type,items);
+    const input=$(type+"-builder")?.querySelector(".builder-item:last-child [data-block-field='title']");
+    input?.focus();
+    preview();
+  }
   function ensureModelOption(name) {
     const select = form.elements.model;
     if (name && !Array.from(select.options).some(option => option.value === name)) {
@@ -73,13 +139,8 @@
     const gifts = val("giftsText").split(/\r?\n/).map(item => item.trim()).filter(Boolean);
     return {
       brand: "Convite.me",
-      featureSetVersion: Number(eventConfig.featureSetVersion) || 1,
-      visual: enhancedEnabled() ? { icons: {
-        date: val("iconDate") || "📅",
-        time: val("iconTime") || "⏰",
-        location: val("iconLocation") || "📍",
-        checklist: models.find(model => model.name === val("model"))?.visual?.checklist || "📌"
-      } } : (eventConfig.visual || {}),
+      featureSetVersion: 2,
+      visual: { icons: models.find(model => model.name === val("model"))?.visual || { date:"📅", time:"⏰", location:"📍", checklist:"📌" } },
       eventType: val("eventType") || "Evento",
       theme: {
         introBackground: val("introBackground"),
@@ -124,20 +185,16 @@
         gallery: gallery.length > 0,
         video: !!eventConfig.event?.video,
         music: !!eventConfig.event?.music,
-        gifts: enhancedEnabled() ? parseStructuredLines(val("giftCardsText")).length > 0 : gifts.length > 0,
-        checklist: enhancedEnabled() && parseStructuredLines(val("checklistText")).length > 0,
-        giftCards: enhancedEnabled() && parseStructuredLines(val("giftCardsText")).length > 0,
-        customSections: enhancedEnabled() && parseStructuredLines(val("customSectionsText"), 4).length > 0
+        gifts: collectBlockBuilder("giftCards").length > 0 || gifts.length > 0,
+        checklist: collectBlockBuilder("checklist").length > 0,
+        giftCards: collectBlockBuilder("giftCards").length > 0,
+        customSections: collectBlockBuilder("customSections").length > 0
       },
       gallery,
-      gifts: enhancedEnabled() ? [] : gifts,
-      checklist: enhancedEnabled() ? {
-        title: val("checklistTitle") || "Não esqueça!",
-        intro: val("checklistIntro"),
-        items: parseStructuredLines(val("checklistText"))
-      } : (eventConfig.checklist || {}),
-      giftCards: enhancedEnabled() ? parseStructuredLines(val("giftCardsText")) : (eventConfig.giftCards || []),
-      customSections: enhancedEnabled() ? parseStructuredLines(val("customSectionsText"), 4) : (eventConfig.customSections || []),
+      gifts,
+      checklist: { title: val("checklistTitle") || "O que levar", intro: val("checklistIntro"), items: collectBlockBuilder("checklist") },
+      giftCards: collectBlockBuilder("giftCards"),
+      customSections: collectBlockBuilder("customSections"),
       rsvp: {
         enabled: checked("rsvpEnabled"),
         phone: val("phone"),
@@ -219,7 +276,7 @@
     const enhancedSection = $("enhanced-content-section");
     if (enhancedSection) enhancedSection.hidden = !enhanced;
     const legacyGifts = $("legacy-gifts-field");
-    if (legacyGifts) legacyGifts.hidden = enhanced;
+    if (legacyGifts) legacyGifts.hidden = false;
     ensureModelOption(selectedModel);
     set("model", selectedModel);
     const preset = themePresets[selectedModel] || themePresets["Jardim Encantado"] || [];
@@ -245,15 +302,11 @@
     set("closingBackground", t.closingBackground || t.primary || preset[11] || "#18243d");
     if (enhanced) {
       const model = models.find(item => item.name === selectedModel);
-      const icons = c.visual?.icons || model?.visual || { date:"📅", time:"⏰", location:"📍" };
-      set("iconDate", icons.date || "📅");
-      set("iconTime", icons.time || "⏰");
-      set("iconLocation", icons.location || "📍");
       set("checklistTitle", c.checklist?.title || "Não esqueça!");
       set("checklistIntro", c.checklist?.intro || "");
-      set("checklistText", (c.checklist?.items || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\n"));
-      set("giftCardsText", (c.giftCards || []).map(item => [item.icon || "🎁", item.title || "", item.detail || ""].join(" | ")).join("\n"));
-      set("customSectionsText", (c.customSections || []).map(item => [item.icon || "✨", item.title || "", item.detail || ""].join(" | ")).join("\n"));
+      renderBlockBuilder("checklist", c.checklist?.items || []);
+      renderBlockBuilder("giftCards", c.giftCards || []);
+      renderBlockBuilder("customSections", c.customSections || []);
     }
     set("introMessage", intro.message || "Preparamos um momento especial para celebrar. Será uma alegria ter você com a gente.");
     set("footer", c.footer || "Sua presença é o presente mais especial!");
@@ -512,6 +565,16 @@
     renderGallery();
     preview();
   });
+  form.addEventListener("click", event => {
+    const add=event.target.closest("[data-add-block]");
+    if(add) { addBlock(add.dataset.addBlock); return; }
+    const remove=event.target.closest("[data-remove-block]");
+    if(remove) {
+      const type=remove.dataset.removeBlock, index=Number(remove.dataset.index);
+      const items=collectBlockBuilder(type); items.splice(index,1); renderBlockBuilder(type,items); preview();
+    }
+  });
+  ["checklist","giftCards","customSections"].forEach(type=>renderBlockBuilder(type,[]));
   form.addEventListener("input", preview);
   form.addEventListener("change", preview);
   form.elements.model.addEventListener("change", () => {
