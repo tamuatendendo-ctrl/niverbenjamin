@@ -23,6 +23,7 @@ test("recursos avançados são habilitados somente em pedidos v2", async () => {
   const editor = await read("../conviteme-admin/editor.js");
   const admin = await read("../conviteme-admin/admin.js");
   const app = await read("../conviteme-template/app.js");
+  const styles = await read("../conviteme-template/styles.css");
   assert.match(admin, /event_config:\s*\{\s*featureSetVersion:\s*2\s*\}/);
   assert.match(editor, /Number\(eventConfig\.featureSetVersion\)\s*>=\s*2/);
   assert.match(app, /Number\(cfg\.featureSetVersion\)\s*>=\s*2/);
