@@ -807,3 +807,14 @@ footer { letter-spacing: .025em; }
   text-align:left;
 }
 
+/* Cores independentes dos botões de ação no encerramento. */
+#rsvp-button{
+  background:var(--rsvp-button-bg,var(--accent));
+  color:var(--rsvp-button-text,#ffffff);
+  border-color:color-mix(in srgb,var(--rsvp-button-bg,var(--accent)) 72%,var(--primary));
+}
+#map-button{
+  background:var(--map-button-bg,var(--surface));
+  color:var(--map-button-text,var(--primary));
+  border-color:color-mix(in srgb,var(--map-button-bg,var(--surface)) 62%,var(--map-button-text,var(--primary)));
+}
