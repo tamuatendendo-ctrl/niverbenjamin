@@ -758,3 +758,52 @@ footer { letter-spacing: .025em; }
   }
 }
 
+/* Alinhamento final: o ícone centraliza com o bloco de texto inteiro. */
+.gifts-section .gift-card,
+.checklist-section .checklist-item{
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr);
+  grid-template-rows:auto;
+  align-items:center;
+  justify-items:stretch;
+  column-gap:12px;
+  row-gap:0;
+  text-align:left;
+}
+.gifts-section .gift-card .feature-icon,
+.checklist-section .checklist-item .feature-icon{
+  grid-column:1;
+  grid-row:1;
+  align-self:center;
+  justify-self:center;
+  margin:0;
+  line-height:1;
+}
+.gifts-section .gift-card .feature-copy,
+.checklist-section .checklist-item .feature-copy{
+  grid-column:2;
+  grid-row:1;
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  align-self:center;
+  text-align:left;
+}
+.gifts-section .gift-card .feature-copy strong,
+.checklist-section .checklist-item .feature-copy strong{
+  display:block;
+  margin:0;
+  line-height:1.25;
+  text-align:left;
+}
+.gifts-section .gift-card .feature-copy small,
+.checklist-section .checklist-item .feature-copy small{
+  display:block;
+  margin:0;
+  line-height:1.3;
+  text-align:left;
+}
+
