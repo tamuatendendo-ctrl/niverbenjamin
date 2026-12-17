@@ -629,3 +629,38 @@ footer { letter-spacing: .025em; }
   border-color:color-mix(in srgb,var(--surface) 55%,transparent);
 }
 
+/* Contraste real entre o fundo das seções V2 e os cartões internos. */
+.gifts-section.section-card,
+.checklist-section.section-card{
+  background:color-mix(in srgb,var(--surface) 78%,var(--background) 22%);
+  border:1px solid color-mix(in srgb,var(--accent) 38%,var(--surface));
+}
+.gifts-section .gift-card,
+.checklist-section .checklist-item{
+  background:var(--background);
+  border:1.5px solid color-mix(in srgb,var(--accent) 68%,var(--primary));
+  box-shadow:0 5px 14px color-mix(in srgb,var(--primary) 10%,transparent);
+}
+.gifts-section .gift-card strong,
+.checklist-section .checklist-item strong{
+  color:var(--primary);
+}
+.gifts-section .gift-card small,
+.checklist-section .checklist-item small{
+  color:var(--text);
+}
+.gifts-section .gift-card .feature-icon,
+.checklist-section .checklist-item .feature-icon{
+  filter:drop-shadow(0 1px 1px #00000018);
+}
+.gifts-section .gift-card:hover,
+.checklist-section .checklist-item:hover{
+  border-color:var(--accent);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 22%,transparent);
+  transform:translateY(-2px);
+}
+@media(prefers-reduced-motion:reduce){
+  .gifts-section .gift-card:hover,
+  .checklist-section .checklist-item:hover{transform:none}
+}
+
