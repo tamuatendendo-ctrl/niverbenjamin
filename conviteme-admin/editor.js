@@ -100,16 +100,19 @@
       container.appendChild(card);
     });
   }
-  function collectBlockBuilder(type) {
+  function readBlockBuilder(type) {
     const container=$(type+"-builder");
     return container ? Array.from(container.querySelectorAll(".builder-item")).map(card=>({
       icon:card.querySelector('[data-block-field="icon"]')?.value || "✨",
       title:card.querySelector('[data-block-field="title"]')?.value.trim() || "",
       detail:card.querySelector('[data-block-field="detail"]')?.value.trim() || ""
-    })).filter(item=>item.title).slice(0,type==="customSections"?4:8) : [];
+    })) : [];
+  }
+  function collectBlockBuilder(type) {
+    return readBlockBuilder(type).filter(item=>item.title).slice(0,type==="customSections"?4:8);
   }
   function addBlock(type) {
-    const items=collectBlockBuilder(type);
+    const items=readBlockBuilder(type);
     if(items.length >= (type==="customSections"?4:8)) { showError("Limite atingido para este tipo de conteúdo."); return; }
     items.push({icon:type==="giftCards"?"🎁":"✨",title:"",detail:""});
     renderBlockBuilder(type,items);
@@ -568,7 +571,7 @@
     const remove=event.target.closest("[data-remove-block]");
     if(remove) {
       const type=remove.dataset.removeBlock, index=Number(remove.dataset.index);
-      const items=collectBlockBuilder(type); items.splice(index,1); renderBlockBuilder(type,items); preview();
+      const items=readBlockBuilder(type); items.splice(index,1); renderBlockBuilder(type,items); preview();
     }
   });
   ["checklist","giftCards","customSections"].forEach(type=>renderBlockBuilder(type,[]));
