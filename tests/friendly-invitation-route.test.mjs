@@ -26,7 +26,7 @@ test("rewrites /i/:slug to the real public HTML asset and preserves the slug", a
 
   assert.equal(requested.method, "GET");
   const target = new URL(requested.url);
-  assert.equal(target.pathname, "/conviteme-admin/convite.html");
+  assert.equal(target.pathname, "/conviteme-admin/convite/");
   assert.equal(target.searchParams.get("slug"), "helena-faz-6-anos");
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("x-conviteme-route"), "friendly-invitation");

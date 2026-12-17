@@ -44,3 +44,7 @@ body.authenticated .login-screen{display:none}
 .detail-actions{display:flex;flex-wrap:wrap;gap:8px}
 .detail-actions .button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:650px){.model-version-badge{font-size:8px;padding:4px 6px}}
+
+
+/* Ações administrativas V1: renomear e excluir pedidos. */
+.button.danger{background:#fff1f0;color:#a33c36;border:1px solid #edc4c0}.button.danger:hover{background:#fbe2df}.button.danger:disabled{opacity:.6;cursor:wait}
