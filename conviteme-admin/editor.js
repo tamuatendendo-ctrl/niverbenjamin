@@ -81,8 +81,9 @@
       const icon = document.createElement("select");
       icon.dataset.blockField = "icon";
       BLOCK_ICONS.forEach(value => { const option = document.createElement("option"); option.value=value; option.textContent=value; icon.appendChild(option); });
-      icon.value = BLOCK_ICONS.includes(item.icon) ? item.icon : (item.icon || "✨");
-      if (!Array.from(icon.options).some(o=>o.value===icon.value)) { const option=document.createElement("option"); option.value=icon.value; option.textContent=icon.value; icon.appendChild(option); }
+      const selectedIcon = item.icon || "✨";
+      if (!Array.from(icon.options).some(o=>o.value===selectedIcon)) { const option=document.createElement("option"); option.value=selectedIcon; option.textContent=selectedIcon; icon.appendChild(option); }
+      icon.value = selectedIcon;
       iconLabel.appendChild(icon);
       const titleLabel = document.createElement("label");
       titleLabel.textContent = type === "customSections" ? "Título da informação" : type === "giftCards" ? "Nome do presente" : "Nome do item";
