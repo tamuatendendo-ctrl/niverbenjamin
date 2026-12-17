@@ -43,7 +43,7 @@
 
   const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
   const themePresets = Object.fromEntries(models.map(model => [model.name, model.colors]));
-  const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"];
+  const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground", "rsvpButtonBackground", "rsvpButtonText", "mapButtonBackground", "mapButtonText"];
   const enhancedEnabled = () => Number(eventConfig.featureSetVersion) >= 2;
   const BLOCK_ICONS = ["✨","🎉","🎈","🎁","🧸","👕","👟","🩱","🧴","📍","🕒","🎂","🌸","🦋","🚗","🍰","📸","💡","🎨","🎮","📚","🧢","🧥","🧦","🧻","🍼","🧸","🌷","⭐","💛"];
   const parseStructuredLines = (value, limit = 8) => String(value || "").split(/\r?\n/)
@@ -159,6 +159,10 @@
         text: val("textColor"),
         envelope: val("envelopeColor"),
         closingBackground: val("closingBackground"),
+        rsvpButtonBackground: val("rsvpButtonBackground"),
+        rsvpButtonText: val("rsvpButtonText"),
+        mapButtonBackground: val("mapButtonBackground"),
+        mapButtonText: val("mapButtonText"),
         fontHeading: "DM Serif Display",
         fontBody: "Manrope"
       },
@@ -303,6 +307,10 @@
     set("textColor", t.text || preset[7] || "#263247");
     set("envelopeColor", t.envelope || t.accent || preset[9] || "#d98779");
     set("closingBackground", t.closingBackground || t.primary || preset[11] || "#18243d");
+    set("rsvpButtonBackground", t.rsvpButtonBackground || t.accent || preset[8] || "#d98779");
+    set("rsvpButtonText", t.rsvpButtonText || "#ffffff");
+    set("mapButtonBackground", t.mapButtonBackground || t.surface || preset[2] || "#fffdf9");
+    set("mapButtonText", t.mapButtonText || t.primary || preset[4] || "#18243d");
     set("checklistTitle", c.checklist?.title || "O que levar");
     set("checklistIntro", c.checklist?.intro || "");
     renderBlockBuilder("checklist", c.checklist?.items || []);
