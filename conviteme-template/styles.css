@@ -572,3 +572,60 @@ footer { letter-spacing: .025em; }
   }
 }
 
+/* V2: todos os blocos avançados herdam a paleta definida em Personalização avançada. */
+.gifts-section.section-card,
+.checklist-section.section-card,
+.custom-info-card.section-card{
+  background:var(--surface);
+  color:var(--text);
+  border-color:color-mix(in srgb,var(--primary) 16%,transparent);
+}
+.gifts-section.section-card h2,
+.checklist-section .feature-heading h2,
+.custom-info-card h2{
+  color:var(--primary);
+}
+.gifts-section.section-card>.eyebrow,
+.checklist-section .feature-heading p,
+.custom-info-card>p:last-child{
+  color:var(--text);
+}
+.gift-card,
+.checklist-section .checklist-item{
+  background:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--surface) 94%,var(--accent)),
+    color-mix(in srgb,var(--surface) 84%,var(--accent) 16%)
+  );
+  border-color:color-mix(in srgb,var(--accent) 42%,var(--surface));
+  color:var(--primary);
+}
+.gift-card strong,
+.checklist-section .checklist-item strong{
+  color:var(--primary);
+}
+.gift-card small,
+.checklist-section .checklist-item small{
+  color:var(--text);
+}
+.gift-card .feature-icon{
+  color:var(--accent);
+}
+.checklist-section .feature-heading>span{
+  color:var(--accent);
+}
+.primary-button{
+  background:var(--accent);
+  color:#fff;
+  border-color:color-mix(in srgb,var(--accent) 72%,var(--primary));
+}
+.secondary-button{
+  background:var(--surface);
+  color:var(--primary);
+  border-color:color-mix(in srgb,var(--accent) 58%,var(--surface));
+}
+.music-button{
+  color:var(--surface);
+  border-color:color-mix(in srgb,var(--surface) 55%,transparent);
+}
+
