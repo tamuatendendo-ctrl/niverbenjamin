@@ -38,7 +38,9 @@ test("convites antigos continuam com caminho legado e conteúdo seguro", async (
   assert.match(app, /sections\.gifts\s*&&\s*Array\.isArray\(cfg\.gifts\)/);
   assert.match(app, /textContent\s*=\s*entry\.title/);
   assert.match(app, /textContent\s*=\s*section\.detail/);
-  assert.match(editor, /featureSetVersion: Number\(eventConfig\.featureSetVersion\) \|\| 1/);
+  assert.match(editor, /featureSetVersion: 2/);
+  assert.match(editor, /renderBlockBuilder\("checklist", c\.checklist\?\.items \|\| \[\]\)/);
+  assert.match(editor, /renderBlockBuilder\("giftCards", c\.giftCards \|\| \[\]\)/);
 });
 
 test("layout mobile dos detalhes fica restrito a convites v2", async () => {
@@ -76,8 +78,14 @@ test("campos novos existem no editor e na prévia", async () => {
   const editorHtml = await read("../conviteme-admin/editor.html");
   const previewHtml = await read("../conviteme-admin/preview.html");
   const publicHtml = await read("../conviteme-admin/convite.html");
-  for (const field of ["checklistText", "giftCardsText", "customSectionsText", "iconDate", "iconTime", "iconLocation"]) {
-    assert.match(editorHtml, new RegExp('name="' + field + '"'));
+  for (const id of ["checklist-builder", "giftCards-builder", "customSections-builder"]) {
+    assert.ok(editorHtml.includes('id="' + id + '"'), "editor missing builder " + id);
+  }
+  for (const action of ["checklist", "giftCards", "customSections"]) {
+    assert.ok(editorHtml.includes('data-add-block="' + action + '"'), "editor missing add action " + action);
+  }
+  for (const legacyField of ["checklistText", "giftCardsText", "customSectionsText", "iconDate", "iconTime", "iconLocation"]) {
+    assert.doesNotMatch(editorHtml, new RegExp('name="' + legacyField + '"'), "legacy field still present: " + legacyField);
   }
   for (const id of ["checklist-section", "checklist-grid", "custom-sections", "date-icon", "time-icon", "location-icon"]) {
     assert.ok(previewHtml.includes(id), "preview missing " + id);
