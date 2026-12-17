@@ -28,10 +28,10 @@
   setText("address", event.address);
   if (Number(cfg.featureSetVersion) >= 2) {
     $("event-details")?.classList.add("event-details-enhanced");
-    const icons = cfg.visual?.icons || {};
-    setText("date-icon", icons.date || "📅");
-    setText("time-icon", icons.time || "⏰");
-    setText("location-icon", icons.location || "📍");
+    // Ícones semânticos: não variam conforme o tema para evitar símbolos sem relação com o dado.
+    setText("date-icon", "📅");
+    setText("time-icon", "🕒");
+    setText("location-icon", "📍");
   }
   setText("footer-message", cfg.footer);
 
