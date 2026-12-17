@@ -272,9 +272,8 @@
     const sections = c.sections || {};
 
     const selectedModel = order.model_name || "Jardim Encantado";
-    const enhanced = enhancedEnabled();
     const enhancedSection = $("enhanced-content-section");
-    if (enhancedSection) enhancedSection.hidden = !enhanced;
+    if (enhancedSection) enhancedSection.hidden = false;
     const legacyGifts = $("legacy-gifts-field");
     if (legacyGifts) legacyGifts.hidden = false;
     ensureModelOption(selectedModel);
@@ -300,14 +299,11 @@
     set("textColor", t.text || preset[7] || "#263247");
     set("envelopeColor", t.envelope || t.accent || preset[9] || "#d98779");
     set("closingBackground", t.closingBackground || t.primary || preset[11] || "#18243d");
-    if (enhanced) {
-      const model = models.find(item => item.name === selectedModel);
-      set("checklistTitle", c.checklist?.title || "Não esqueça!");
-      set("checklistIntro", c.checklist?.intro || "");
-      renderBlockBuilder("checklist", c.checklist?.items || []);
-      renderBlockBuilder("giftCards", c.giftCards || []);
-      renderBlockBuilder("customSections", c.customSections || []);
-    }
+    set("checklistTitle", c.checklist?.title || "O que levar");
+    set("checklistIntro", c.checklist?.intro || "");
+    renderBlockBuilder("checklist", c.checklist?.items || []);
+    renderBlockBuilder("giftCards", c.giftCards || []);
+    renderBlockBuilder("customSections", c.customSections || []);
     set("introMessage", intro.message || "Preparamos um momento especial para celebrar. Será uma alegria ter você com a gente.");
     set("footer", c.footer || "Sua presença é o presente mais especial!");
     set("giftsText", (c.gifts || []).join("\n"));
