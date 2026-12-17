@@ -26,6 +26,13 @@
   setText("time-label", event.timeLabel);
   setText("venue", event.venue);
   setText("address", event.address);
+  if (Number(cfg.featureSetVersion) >= 2) {
+    $("event-details")?.classList.add("event-details-enhanced");
+    const icons = cfg.visual?.icons || {};
+    setText("date-icon", icons.date || "📅");
+    setText("time-icon", icons.time || "⏰");
+    setText("location-icon", icons.location || "📍");
+  }
   setText("footer-message", cfg.footer);
 
   const heroArt = $("hero-art"), heroImage = $("hero-image");
@@ -85,15 +92,76 @@
     });
     setVisible("gallery-section",true);
   }
-  if (sections.gifts && Array.isArray(cfg.gifts) && cfg.gifts.length) {
+  if (sections.giftCards && Array.isArray(cfg.giftCards) && cfg.giftCards.length) {
     const grid = $("gift-grid");
-    cfg.gifts.forEach((gift) => {
+    grid.classList.add("gift-grid-enhanced");
+    cfg.giftCards.forEach(gift => {
+      const item = document.createElement("article");
+      item.className = "gift-card";
+      const icon = document.createElement("span");
+      icon.className = "feature-icon";
+      icon.textContent = gift.icon || "🎁";
+      const title = document.createElement("strong");
+      title.textContent = gift.title || "Sugestão";
+      item.append(icon, title);
+      if (gift.detail) {
+        const detail = document.createElement("small");
+        detail.textContent = gift.detail;
+        item.appendChild(detail);
+      }
+      grid.appendChild(item);
+    });
+    setVisible("gifts-section",true);
+  } else if (sections.gifts && Array.isArray(cfg.gifts) && cfg.gifts.length) {
+    const grid = $("gift-grid");
+    cfg.gifts.forEach(gift => {
       const item = document.createElement("div");
       item.className = "gift-item";
       item.textContent = gift;
       grid.appendChild(item);
     });
     setVisible("gifts-section",true);
+  }
+
+  if (Number(cfg.featureSetVersion) >= 2 && sections.checklist && cfg.checklist?.items?.length) {
+    setText("checklist-icon", cfg.visual?.icons?.checklist || "📌");
+    setText("checklist-title", cfg.checklist.title || "Não esqueça!");
+    setText("checklist-intro", cfg.checklist.intro || "");
+    const grid = $("checklist-grid");
+    cfg.checklist.items.forEach(entry => {
+      const card = document.createElement("article");
+      card.className = "checklist-item";
+      const icon = document.createElement("span");
+      icon.className = "feature-icon";
+      icon.textContent = entry.icon || "✨";
+      const title = document.createElement("strong");
+      title.textContent = entry.title || "";
+      card.append(icon, title);
+      if (entry.detail) {
+        const detail = document.createElement("small");
+        detail.textContent = entry.detail;
+        card.appendChild(detail);
+      }
+      grid.appendChild(card);
+    });
+    setVisible("checklist-section", true);
+  }
+
+  if (Number(cfg.featureSetVersion) >= 2 && sections.customSections && Array.isArray(cfg.customSections)) {
+    const container = $("custom-sections");
+    cfg.customSections.slice(0, 4).forEach(section => {
+      const card = document.createElement("section");
+      card.className = "custom-info-card section-card";
+      const icon = document.createElement("span");
+      icon.className = "feature-icon";
+      icon.textContent = section.icon || "✨";
+      const title = document.createElement("h2");
+      title.textContent = section.title || "";
+      const detail = document.createElement("p");
+      detail.textContent = section.detail || "";
+      card.append(icon, title, detail);
+      container.appendChild(card);
+    });
   }
 
   const rsvp = cfg.rsvp || {};

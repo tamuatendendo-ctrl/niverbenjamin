@@ -12,3 +12,21 @@ window.CONVITEME_MODELS = [
   { id:"espaco-sideral", name:"Espaço Sideral", category:"Aniversário infantil", icon:"🚀", description:"Uma viagem pelo universo com azul profundo, violeta e pontos luminosos.", colors:["#171a3b","#eeeffa","#ffffff","#292b60","#292b60","#dcdcf2","#f0cf75","#343650","#8176cf","#655ab5","#f0cf75","#171a3b"] },
   { id:"ursinho-carinhoso", name:"Ursinho Carinhoso", category:"Chá de bebê e infantil", icon:"🧸", description:"Tons aconchegantes de areia, caramelo e creme para momentos cheios de carinho.", colors:["#514034","#f3e9dc","#fffaf4","#66503f","#66503f","#e8dccc","#d9b98e","#594b40","#b98c63","#a97850","#e5cba7","#514034"] }
 ];
+
+
+/* Linguagem visual para os novos pedidos (featureSetVersion 2).
+   Os convites existentes preservam seus ícones e conteúdo anteriores. */
+const CONVITEME_VISUALS = {
+  "jardim-encantado": { date:"🌸", time:"🦋", location:"📍", checklist:"🌷", gifts:"🎁" },
+  "classico-elegante": { date:"📅", time:"🕰️", location:"📍", checklist:"✨", gifts:"🎁" },
+  "ceu-de-baloes": { date:"🎈", time:"⏰", location:"📍", checklist:"🎉", gifts:"🎁" },
+  "safari-aventura": { date:"🗓️", time:"⏰", location:"📍", checklist:"🦁", gifts:"🎁" },
+  "princesa-encantada": { date:"👑", time:"🕰️", location:"📍", checklist:"🪄", gifts:"🎁" },
+  "fundo-do-mar": { date:"🐚", time:"🐠", location:"📍", checklist:"🌊", gifts:"🎁" },
+  "espaco-sideral": { date:"🌙", time:"🪐", location:"📍", checklist:"🚀", gifts:"🎁" },
+  "ursinho-carinhoso": { date:"🧸", time:"⏰", location:"📍", checklist:"💛", gifts:"🎁" }
+};
+window.CONVITEME_MODELS = window.CONVITEME_MODELS.map(model => ({
+  ...model,
+  visual: CONVITEME_VISUALS[model.id] || { date:"📅", time:"⏰", location:"📍", checklist:"📌", gifts:"🎁" }
+}));

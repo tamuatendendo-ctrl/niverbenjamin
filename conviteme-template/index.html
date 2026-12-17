@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261216-enhancements-v2">
   <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261216-enhancements-v2" defer></script>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -58,10 +58,10 @@
       </div>
     </section>
 
-    <section class="event-details" aria-label="Informações do evento">
-      <article class="detail-card"><span class="detail-icon" aria-hidden="true">📅</span><span class="detail-label">DATA</span><strong id="date-label">Data do evento</strong></article>
-      <article class="detail-card"><span class="detail-icon" aria-hidden="true">⏰</span><span class="detail-label">HORÁRIO</span><strong id="time-label">Horário</strong></article>
-      <article class="detail-card"><span class="detail-icon" aria-hidden="true">📍</span><span class="detail-label">LOCAL</span><strong id="venue">Local do evento</strong><small id="address">Endereço</small></article>
+    <section class="event-details" id="event-details" aria-label="Informações do evento">
+      <article class="detail-card"><span class="detail-icon" id="date-icon" aria-hidden="true">📅</span><span class="detail-label">DATA</span><strong id="date-label">Data do evento</strong></article>
+      <article class="detail-card"><span class="detail-icon" id="time-icon" aria-hidden="true">⏰</span><span class="detail-label">HORÁRIO</span><strong id="time-label">Horário</strong></article>
+      <article class="detail-card"><span class="detail-icon" id="location-icon" aria-hidden="true">📍</span><span class="detail-label">LOCAL</span><strong id="venue">Local do evento</strong><small id="address">Endereço</small></article>
     </section>
 
     <section class="countdown section-card" id="countdown-section">
@@ -93,6 +93,12 @@
       <h2>Sugestões de presente</h2>
       <div class="gift-grid" id="gift-grid"></div>
     </section>
+
+    <section class="checklist-section section-card hidden" id="checklist-section">
+      <div class="feature-heading"><span id="checklist-icon" aria-hidden="true">📌</span><div><h2 id="checklist-title">Não esqueça!</h2><p id="checklist-intro"></p></div></div>
+      <div class="checklist-grid" id="checklist-grid"></div>
+    </section>
+    <div id="custom-sections" class="custom-sections"></div>
 
     <section class="closing">
       <p class="eyebrow">ESPERAMOS POR VOCÊ</p>

@@ -41,7 +41,7 @@
     select.replaceChildren(...models.map(model => {
       const option = document.createElement("option");
       option.value = model.name;
-      option.textContent = model.name;
+      option.textContent = (model.visual?.date || model.icon || "✦") + " " + model.name;
       return option;
     }));
   }
@@ -50,7 +50,7 @@
     if (!container) return;
     container.innerHTML = models.map((model, index) => {
       const swatches = modelColors(model).map(color => '<span class="model-swatch" style="background:' + color + '"></span>').join("");
-      return '<article class="model-card"><div class="model-art" style="background:linear-gradient(145deg,' + model.colors[1] + ',' + model.colors[2] + ')"><span>' + escapeHtml(model.icon) + '</span><b>' + escapeHtml(model.name) + '</b><small>' + escapeHtml(model.category) + '</small></div><div class="model-info"><span class="tag">MODELO ' + String(index + 1).padStart(2, "0") + '</span><h3>' + escapeHtml(model.name) + '</h3><p>' + escapeHtml(model.description) + '</p><div class="model-swatches" aria-label="Cores do modelo">' + swatches + '</div></div></article>';
+      return '<article class="model-card"><div class="model-art" style="background:linear-gradient(145deg,' + model.colors[1] + ',' + model.colors[2] + ')"><span>' + escapeHtml(model.visual?.date || model.icon) + ' ' + escapeHtml(model.visual?.time || '') + ' ' + escapeHtml(model.visual?.location || '') + '</span><b>' + escapeHtml(model.name) + '</b><small>' + escapeHtml(model.category) + '</small></div><div class="model-info"><span class="tag">MODELO ' + String(index + 1).padStart(2, "0") + '</span><h3>' + escapeHtml(model.name) + '</h3><p>' + escapeHtml(model.description) + '</p><div class="model-swatches" aria-label="Cores do modelo">' + swatches + '</div></div></article>';
     }).join("");
     if (!models.length) container.textContent = "Nenhum modelo cadastrado.";
   }
@@ -93,7 +93,7 @@
     $("orders-body").innerHTML = list.map((item) => `
       <tr>
         <td><strong>${escapeHtml(item.client_name)}</strong><small>${escapeHtml(item.event_name)} · ${escapeHtml(item.id.slice(0, 8))}</small></td>
-        <td>${escapeHtml(item.model_name)}</td>
+        <td><span class="order-model-name">${escapeHtml(item.model_name)}</span>${Number(item.event_config?.featureSetVersion) >= 2 ? '<span class="model-version-badge" title="Recursos avançados disponíveis">✦ RECURSOS V2</span>' : ""}</td>
         <td>${dateFmt(item.event_date)}</td>
         <td><span class="status ${statusClass(item.status)}">${escapeHtml(item.status)}</span></td>
         <td><div class="order-actions">${publicInvitationUrl(item) ? '<button type="button" class="copy-row-link" data-copy-url="' + escapeHtml(publicInvitationUrl(item)) + '">Copiar URL</button>' : ""}<button class="action-link" data-id="${escapeHtml(item.id)}">Gerenciar →</button></div></td>
@@ -260,6 +260,7 @@
         event_date: String(form.get("date")),
         notes: String(form.get("notes") || "").trim(),
         status: "Novo",
+        event_config: { featureSetVersion: 2 },
         created_by: currentUser.id
       };
       const { error } = await client.from("orders").insert(payload);
@@ -303,6 +304,7 @@
     $("detail-content").innerHTML = `
       <div class="detail-row"><b>CLIENTE</b>${escapeHtml(item.client_name)}</div>
       <div class="detail-row"><b>MODELO</b>${escapeHtml(item.model_name)}</div>
+      <div class="detail-row"><b>VERSÃO DO CONVITE</b>${Number(item.event_config?.featureSetVersion) >= 2 ? '<span class="model-version-badge">✦ RECURSOS V2 ATIVOS</span><p class="version-hint">Checklist ilustrado, cartões de presentes e seções personalizadas disponíveis no editor.</p>' : "Modelo legado"}</div>
       <div class="detail-row"><b>DATA DO EVENTO</b>${dateFmt(item.event_date)}</div>
       <div class="detail-row"><b>OBSERVAÇÕES</b>${escapeHtml(item.notes || "Nenhuma observação.")}</div>
       <div class="detail-row"><b>STATUS DA PRODUÇÃO</b>
@@ -311,8 +313,8 @@
           <option>Aguardando aprovação</option><option value="Publicado" disabled>Publicado</option>
         </select>
       </div>
-      <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${publicInvitationUrl(item) ? '<div class="published-link"><code>' + escapeHtml(publicInvitationUrl(item)) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicInvitationUrl(item)) + '">Copiar link</button><a href="' + escapeHtml(publicInvitationUrl(item)) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."}</div>
-      <div class="detail-actions"><button type="button" class="button secondary" id="rename-order">Renomear pedido</button><button type="button" class="button danger" id="delete-order" data-order-id="${escapeHtml(item.id)}">Excluir pedido</button><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a></div>`;
+      <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${(() => { const slug = (item.public_slug || "").trim(); const savedUrl = (item.published_url || "").trim(); let savedSlug = ""; try { const parsed = new URL(savedUrl, location.origin); savedSlug = parsed.searchParams.get("slug") || (parsed.pathname.split("/")[1] === "i" ? decodeURIComponent(parsed.pathname.split("/")[2] || "") : ""); } catch (_) {} const finalSlug = slug || savedSlug; const publicUrl = finalSlug ? location.origin + "/i/" + encodeURIComponent(finalSlug) : ""; return publicUrl ? '<div class="published-link"><code>' + escapeHtml(publicUrl) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicUrl) + '">Copiar link</button><a href="' + escapeHtml(publicUrl) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."; })()}</div>
+      <div class="detail-actions"><button type="button" class="button secondary" id="rename-order">Renomear pedido</button><button type="button" class="button danger" id="delete-order" data-order-id="${escapeHtml(item.id)}">Excluir pedido</button><a class="button primary" href="editor.html?id=${encodeURIComponent(item.id)}">Personalizar convite →</a>${Number(item.event_config?.featureSetVersion) >= 2 ? '<a class="button secondary" href="editor.html?id=' + encodeURIComponent(item.id) + '#enhanced-content-section">✦ Abrir recursos novos</a>' : ""}</div>`;
     const renameOrderButton = $("rename-order");
     if (renameOrderButton) renameOrderButton.addEventListener("click", () => renameOrder(item));
     const deleteOrderButton = $("delete-order");

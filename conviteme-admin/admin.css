@@ -36,4 +36,15 @@ body.authenticated .login-screen{display:none}
 @media(max-width:1100px){.model-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.model-grid .model-card{align-items:center}.model-grid .model-art{flex-basis:108px;width:108px;min-width:108px;height:118px}.model-grid .model-art b{font-size:16px}.model-grid .model-info h3{font-size:17px}}
 
-.detail-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.button.danger{background:#fff1f0;color:#a33c36;border:1px solid #edc4c0}.button.danger:hover{background:#fbe2df}.button.danger:disabled{opacity:.6;cursor:wait}
+
+/* Identificação e acesso aos recursos avançados v2 no painel. */
+.model-version-badge{display:inline-flex;align-items:center;gap:4px;margin:5px 0 0;padding:4px 7px;border:1px solid #d9c5e9;border-radius:999px;background:#f7f0fb;color:#75479a;font:800 9px Manrope;letter-spacing:.04em;white-space:nowrap}
+.order-model-name{display:block}
+.version-hint{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.detail-actions{display:flex;flex-wrap:wrap;gap:8px}
+.detail-actions .button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+@media(max-width:650px){.model-version-badge{font-size:8px;padding:4px 6px}}
+
+
+/* Ações administrativas V1: renomear e excluir pedidos. */
+.button.danger{background:#fff1f0;color:#a33c36;border:1px solid #edc4c0}.button.danger:hover{background:#fbe2df}.button.danger:disabled{opacity:.6;cursor:wait}

@@ -10,7 +10,10 @@ Painel administrativo em HTML/CSS/JavaScript integrado ao Supabase Auth e Postgr
 - Três temas iniciais: Jardim Encantado, Clássico Elegante e Céu de Balões.
 - Personalização de textos, data, horário, local e paleta de cores.
 - Upload de imagem principal, galeria de fotos, vídeo e música para Supabase Storage.
-- Lista de sugestões de presentes.
+- Lista legada de sugestões de presentes para pedidos anteriores.
+- Recursos v2 exclusivos de novos pedidos: ícones temáticos por modelo, checklist ilustrado, cartões de presentes com especificações e até quatro seções informativas extras.
+- Prévia em tempo real dos novos componentes, com o mesmo motor usado na página pública.
+- Compatibilidade retroativa: pedidos existentes sem `featureSetVersion: 2` mantêm o comportamento e o layout anteriores.
 - Pré-visualização no layout do template.
 - Publicação com slug exclusivo e URL pública.
 - Página pública que consulta apenas convites com status Publicado.
