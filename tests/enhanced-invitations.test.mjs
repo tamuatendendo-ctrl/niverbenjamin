@@ -33,6 +33,15 @@ test("recursos avançados são habilitados somente em pedidos v2", async () => {
   assert.match(app, /setText\("date-icon", "📅"\)/);
   assert.match(app, /setText\("time-icon", "🕒"\)/);
   assert.match(app, /setText\("location-icon", "📍"\)/);
+  assert.match(app, /--rsvp-button-bg/);
+  assert.match(app, /--rsvp-button-text/);
+  assert.match(app, /--map-button-bg/);
+  assert.match(app, /--map-button-text/);
+  assert.match(styles, /#rsvp-button[\\s\\S]*?background:\\s*var\\(--rsvp-button-bg/);
+  assert.match(styles, /#map-button[\\s\\S]*?background:\\s*var\\(--map-button-bg/);
+  assert.match(editor, /rsvpButtonBackground/);
+  assert.match(editor, /mapButtonBackground/);
+
   assert.match(styles, /\.checklist-section\.section-card[\s\S]*?background:\s*var\(--surface\)/);
   assert.match(styles, /\.gift-card,[\s\S]*?background:\s*linear-gradient/);
   assert.match(styles, /\.checklist-section \.checklist-item strong[\s\S]*?color:\s*var\(--primary\)/);
