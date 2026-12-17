@@ -14,19 +14,18 @@ window.CONVITEME_MODELS = [
 ];
 
 
-/* Linguagem visual para os novos pedidos (featureSetVersion 2).
-   Os convites existentes preservam seus ícones e conteúdo anteriores. */
+/* Ícones semânticos dos dados do evento são consistentes em todos os temas. */
 const CONVITEME_VISUALS = {
-  "jardim-encantado": { date:"🌸", time:"🦋", location:"📍", checklist:"🌷", gifts:"🎁" },
-  "classico-elegante": { date:"📅", time:"🕰️", location:"📍", checklist:"✨", gifts:"🎁" },
-  "ceu-de-baloes": { date:"🎈", time:"⏰", location:"📍", checklist:"🎉", gifts:"🎁" },
-  "safari-aventura": { date:"🗓️", time:"⏰", location:"📍", checklist:"🦁", gifts:"🎁" },
-  "princesa-encantada": { date:"👑", time:"🕰️", location:"📍", checklist:"🪄", gifts:"🎁" },
-  "fundo-do-mar": { date:"🐚", time:"🐠", location:"📍", checklist:"🌊", gifts:"🎁" },
-  "espaco-sideral": { date:"🌙", time:"🪐", location:"📍", checklist:"🚀", gifts:"🎁" },
-  "ursinho-carinhoso": { date:"🧸", time:"⏰", location:"📍", checklist:"💛", gifts:"🎁" }
+  "jardim-encantado": { date:"📅", time:"🕒", location:"📍", checklist:"🌷", gifts:"🎁" },
+  "classico-elegante": { date:"📅", time:"🕒", location:"📍", checklist:"✨", gifts:"🎁" },
+  "ceu-de-baloes": { date:"📅", time:"🕒", location:"📍", checklist:"🎉", gifts:"🎁" },
+  "safari-aventura": { date:"📅", time:"🕒", location:"📍", checklist:"🦁", gifts:"🎁" },
+  "princesa-encantada": { date:"📅", time:"🕒", location:"📍", checklist:"🪄", gifts:"🎁" },
+  "fundo-do-mar": { date:"📅", time:"🕒", location:"📍", checklist:"🌊", gifts:"🎁" },
+  "espaco-sideral": { date:"📅", time:"🕒", location:"📍", checklist:"🚀", gifts:"🎁" },
+  "ursinho-carinhoso": { date:"📅", time:"🕒", location:"📍", checklist:"💛", gifts:"🎁" }
 };
 window.CONVITEME_MODELS = window.CONVITEME_MODELS.map(model => ({
   ...model,
-  visual: CONVITEME_VISUALS[model.id] || { date:"📅", time:"⏰", location:"📍", checklist:"📌", gifts:"🎁" }
+  visual: CONVITEME_VISUALS[model.id] || { date:"📅", time:"🕒", location:"📍", checklist:"📌", gifts:"🎁" }
 }));
