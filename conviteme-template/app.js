@@ -101,14 +101,17 @@
       const icon = document.createElement("span");
       icon.className = "feature-icon";
       icon.textContent = gift.icon || "🎁";
+      const copy = document.createElement("div");
+      copy.className = "feature-copy";
       const title = document.createElement("strong");
       title.textContent = gift.title || "Sugestão";
-      item.append(icon, title);
+      copy.appendChild(title);
       if (gift.detail) {
         const detail = document.createElement("small");
         detail.textContent = gift.detail;
-        item.appendChild(detail);
+        copy.appendChild(detail);
       }
+      item.append(icon, copy);
       grid.appendChild(item);
     });
     setVisible("gifts-section",true);
@@ -134,14 +137,17 @@
       const icon = document.createElement("span");
       icon.className = "feature-icon";
       icon.textContent = entry.icon || "✨";
+      const copy = document.createElement("div");
+      copy.className = "feature-copy";
       const title = document.createElement("strong");
       title.textContent = entry.title || "";
-      card.append(icon, title);
+      copy.appendChild(title);
       if (entry.detail) {
         const detail = document.createElement("small");
         detail.textContent = entry.detail;
-        card.appendChild(detail);
+        copy.appendChild(detail);
       }
+      card.append(icon, copy);
       grid.appendChild(card);
     });
     setVisible("checklist-section", true);
