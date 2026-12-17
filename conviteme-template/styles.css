@@ -664,3 +664,16 @@ footer { letter-spacing: .025em; }
   .checklist-section .checklist-item:hover{transform:none}
 }
 
+/* Corrige a hierarquia: seção usa a cor dos cartões; cards internos usam uma variação clara dela. */
+.gifts-section.section-card,
+.checklist-section.section-card{
+  background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--accent) 48%,var(--surface));
+}
+.gifts-section .gift-card,
+.checklist-section .checklist-item{
+  background:color-mix(in srgb,var(--surface) 34%,#ffffff 66%);
+  border:1.5px solid color-mix(in srgb,var(--accent) 72%,var(--primary));
+  box-shadow:0 5px 14px color-mix(in srgb,var(--primary) 12%,transparent);
+}
+
