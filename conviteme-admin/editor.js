@@ -43,7 +43,7 @@
 
   const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
   const themePresets = Object.fromEntries(models.map(model => [model.name, model.colors]));
-  const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground", "rsvpButtonBackground", "rsvpButtonText", "mapButtonBackground", "mapButtonText"];
+  const themeFields = ["introBackground", "background", "surface", "headingColor", "contentTitleColor", "introTextColor", "eyebrowColor", "textColor", "accent", "envelopeColor", "highlightColor", "closingBackground"];
   const enhancedEnabled = () => Number(eventConfig.featureSetVersion) >= 2;
   const BLOCK_ICONS = ["✨","🎉","🎈","🎁","🧸","👕","👟","🩱","🧴","📍","🕒","🎂","🌸","🦋","🚗","🍰","📸","💡","🎨","🎮","📚","🧢","🧥","🧦","🧻","🍼","🧸","🌷","⭐","💛"];
   const parseStructuredLines = (value, limit = 8) => String(value || "").split(/\r?\n/)
