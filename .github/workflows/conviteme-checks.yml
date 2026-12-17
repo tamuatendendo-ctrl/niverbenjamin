@@ -8,6 +8,7 @@ on:
       - conviteme-enhancements-v2-fix
       - conviteme-v2-panel-discovery
       - conviteme-consolidated
+      - conviteme-v2-ux-main
   pull_request:
     branches:
       - main
