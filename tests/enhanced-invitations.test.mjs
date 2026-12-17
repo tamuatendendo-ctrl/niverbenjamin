@@ -12,7 +12,9 @@ test("novos modelos possuem identidade visual completa", async () => {
   const models = context.window.CONVITEME_MODELS;
   assert.ok(models.length >= 8);
   for (const model of models) {
-    assert.ok(model.visual?.date && model.visual?.time && model.visual?.location);
+    assert.equal(model.visual?.date, "📅");
+    assert.equal(model.visual?.time, "🕒");
+    assert.equal(model.visual?.location, "📍");
     assert.ok(model.visual?.checklist && model.visual?.gifts);
   }
 });
@@ -27,6 +29,9 @@ test("recursos avançados são habilitados somente em pedidos v2", async () => {
   assert.match(app, /sections\.checklist/);
   assert.match(app, /sections\.giftCards/);
   assert.match(app, /sections\.customSections/);
+  assert.match(app, /setText\("date-icon", "📅"\)/);
+  assert.match(app, /setText\("time-icon", "🕒"\)/);
+  assert.match(app, /setText\("location-icon", "📍"\)/);
 });
 
 test("convites antigos continuam com caminho legado e conteúdo seguro", async () => {
