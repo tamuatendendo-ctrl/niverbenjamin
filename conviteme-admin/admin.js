@@ -15,6 +15,7 @@
     status === "Em produção" ? "progress" :
     status === "Aguardando aprovação" ? "review" : "";
   const showError = (message) => { $("login-error").textContent = message || ""; };
+  const PUBLIC_SITE_ORIGIN = "https://conviteme.pages.dev";
   const publicInvitationUrl = (item) => {
     if (item.status !== "Publicado") return "";
     let slug = String(item.public_slug || "").trim();
@@ -30,7 +31,7 @@
     }
     slug = slug.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    return slug ? location.origin + "/i/" + encodeURIComponent(slug) : "";
+    return slug ? PUBLIC_SITE_ORIGIN + "/i/" + encodeURIComponent(slug) : "";
   };
 
   const models = Array.isArray(window.CONVITEME_MODELS) ? window.CONVITEME_MODELS : [];
@@ -313,7 +314,7 @@
           <option>Aguardando aprovação</option><option value="Publicado" disabled>Publicado</option>
         </select>
       </div>
-      <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${(() => { const slug = (item.public_slug || "").trim(); const savedUrl = (item.published_url || "").trim(); let savedSlug = ""; try { const parsed = new URL(savedUrl, location.origin); savedSlug = parsed.searchParams.get("slug") || (parsed.pathname.split("/")[1] === "i" ? decodeURIComponent(parsed.pathname.split("/")[2] || "") : ""); } catch (_) {} const finalSlug = slug || savedSlug; const publicUrl = finalSlug ? location.origin + "/i/" + encodeURIComponent(finalSlug) : ""; return publicUrl ? '<div class="published-link"><code>' + escapeHtml(publicUrl) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicUrl) + '">Copiar link</button><a href="' + escapeHtml(publicUrl) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."; })()}</div>
+      <div class="detail-row"><b>LINK PARA COMPARTILHAR</b>${(() => { const slug = (item.public_slug || "").trim(); const savedUrl = (item.published_url || "").trim(); let savedSlug = ""; try { const parsed = new URL(savedUrl, location.origin); savedSlug = parsed.searchParams.get("slug") || (parsed.pathname.split("/")[1] === "i" ? decodeURIComponent(parsed.pathname.split("/")[2] || "") : ""); } catch (_) {} const finalSlug = slug || savedSlug; const publicUrl = finalSlug ? PUBLIC_SITE_ORIGIN + "/i/" + encodeURIComponent(finalSlug) : ""; return publicUrl ? '<div class="published-link"><code>' + escapeHtml(publicUrl) + '</code><button type="button" class="button secondary" id="copy-public-link" data-copy-url="' + escapeHtml(publicUrl) + '">Copiar link</button><a href="' + escapeHtml(publicUrl) + '" target="_blank" rel="noopener">Abrir convite ↗</a></div>' : "Link indisponível. Abra a personalização e publique novamente."; })()}</div>
       <div class="detail-actions"><button type="button" class="button secondary" id="rename-order">Renomear pedido</button><button type="button" class="button danger" id="delete-order" data-order-id="${escapeHtml(item.id)}">Excluir pedido</button><a class="button primary" href="editor.html?v=20261217-v2-ux&id=${encodeURIComponent(item.id)}">Personalizar convite →</a>${Number(item.event_config?.featureSetVersion) >= 2 ? '<a class="button secondary" href="editor.html?v=20261217-v2-ux&id=' + encodeURIComponent(item.id) + '#enhanced-content-section">✦ Abrir recursos novos</a>' : ""}</div>`;
     const renameOrderButton = $("rename-order");
     if (renameOrderButton) renameOrderButton.addEventListener("click", () => renameOrder(item));
