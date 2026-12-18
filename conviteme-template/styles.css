@@ -868,3 +868,40 @@ footer { letter-spacing: .025em; }
   color:var(--feature-card-text,var(--primary)) !important;
   line-height:1.35;
 }
+
+/* Override definitivo das regras antigas de alinhamento que empurravam o título para a direita. */
+.gifts-section .gift-grid.gift-grid-enhanced .gift-card .feature-copy,
+.checklist-section .checklist-grid .checklist-item .feature-copy{
+  flex:1 1 0 !important;
+  width:100% !important;
+  min-width:0 !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  text-align:left !important;
+}
+.gifts-section .gift-grid.gift-grid-enhanced .gift-card .feature-copy > strong,
+.gifts-section .gift-grid.gift-grid-enhanced .gift-card .feature-copy > small,
+.checklist-section .checklist-grid .checklist-item .feature-copy > strong,
+.checklist-section .checklist-grid .checklist-item .feature-copy > small{
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  align-self:flex-start !important;
+  justify-self:start !important;
+  display:block !important;
+  width:auto !important;
+  max-width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+  transform:none !important;
+}
+.gifts-section .gift-grid.gift-grid-enhanced .gift-card .feature-copy > strong,
+.checklist-section .checklist-grid .checklist-item .feature-copy > strong{
+  color:var(--feature-card-text,var(--primary)) !important;
+}
+.gifts-section .gift-grid.gift-grid-enhanced .gift-card .feature-copy > small,
+.checklist-section .checklist-grid .checklist-item .feature-copy > small{
+  color:var(--feature-card-text,var(--primary)) !important;
+  opacity:.82;
+}
+
