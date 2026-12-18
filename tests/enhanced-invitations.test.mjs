@@ -37,6 +37,9 @@ test("recursos avançados são habilitados somente em pedidos v2", async () => {
   assert.match(app, /--rsvp-button-text/);
   assert.match(app, /--map-button-bg/);
   assert.match(app, /--map-button-text/);
+  assert.match(app, /--feature-card-text/);
+  assert.match(editor, /featureTextColor/);
+  assert.ok(styles.includes("flex-direction:row !important") && styles.includes("var(--feature-card-text"));
   assert.ok(styles.includes("#rsvp-button") && styles.includes("background:var(--rsvp-button-bg"));
   assert.ok(styles.includes("#map-button") && styles.includes("background:var(--map-button-bg"));
   assert.match(editor, /rsvpButtonBackground/);
