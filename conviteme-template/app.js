@@ -197,6 +197,9 @@
     });
   }
 
+  // Só revela a página depois que a configuração e todos os componentes foram aplicados.
+  $("page").style.visibility = "visible";
+
   $("open-invite").addEventListener("click", () => {
     const button = $("open-invite");
     if (button.disabled) return;
