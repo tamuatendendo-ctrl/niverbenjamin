@@ -7,7 +7,7 @@
 
   const theme = cfg.theme || {};
   const root = document.documentElement;
-  [["--primary",theme.primary],["--heading-color",theme.heading],["--intro-text",theme.introText],["--eyebrow-color",theme.eyebrow],["--accent",theme.accent],["--highlight",theme.highlight],["--background",theme.background],["--text",theme.text],["--intro-background",theme.introBackground],["--surface",theme.surface],["--envelope",theme.envelope],["--closing-background",theme.closingBackground],["--rsvp-button-bg",theme.rsvpButtonBackground || theme.accent || "#d98779"],["--rsvp-button-text",theme.rsvpButtonText || "#ffffff"],["--map-button-bg",theme.mapButtonBackground || theme.surface || "#fffdf9"],["--map-button-text",theme.mapButtonText || theme.primary || "#18243d"]]
+  [["--primary",theme.primary],["--heading-color",theme.heading],["--intro-text",theme.introText],["--eyebrow-color",theme.eyebrow],["--accent",theme.accent],["--highlight",theme.highlight],["--background",theme.background],["--text",theme.text],["--intro-background",theme.introBackground],["--surface",theme.surface],["--envelope",theme.envelope],["--closing-background",theme.closingBackground],["--feature-card-text",theme.featureText],["--rsvp-button-bg",theme.rsvpButtonBackground || theme.accent || "#d98779"],["--rsvp-button-text",theme.rsvpButtonText || "#ffffff"],["--map-button-bg",theme.mapButtonBackground || theme.surface || "#fffdf9"],["--map-button-text",theme.mapButtonText || theme.primary || "#18243d"]]
     .forEach(([key,value]) => { if (value) root.style.setProperty(key,value); });
   if (theme.fontHeading) root.style.setProperty("--heading", '"' + theme.fontHeading + '", Georgia, serif');
   if (theme.fontBody) root.style.setProperty("--body", '"' + theme.fontBody + '", Arial, sans-serif');
