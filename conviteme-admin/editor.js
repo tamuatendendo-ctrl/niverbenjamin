@@ -157,6 +157,7 @@
         background: val("background"),
         surface: val("surface"),
         text: val("textColor"),
+        featureText: val("featureTextColor"),
         envelope: val("envelopeColor"),
         closingBackground: val("closingBackground"),
         rsvpButtonBackground: val("rsvpButtonBackground"),
@@ -305,6 +306,7 @@
     set("background", t.background || preset[1] || "#f6f1e9");
     set("surface", t.surface || preset[2] || "#fffdf9");
     set("textColor", t.text || preset[7] || "#263247");
+    set("featureTextColor", t.featureText || t.primary || preset[4] || "#b000d4");
     set("envelopeColor", t.envelope || t.accent || preset[9] || "#d98779");
     set("closingBackground", t.closingBackground || t.primary || preset[11] || "#18243d");
     set("rsvpButtonBackground", t.rsvpButtonBackground || t.accent || preset[8] || "#d98779");
